@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' data:; connect-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+  /><title>米桌 · 角色工作台</title
+  ><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2235%22%3E%20%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%234169ed%22%20/%3E%20%3Cpath%20d%3D%22M9%2028V13l11%209%2011-9v15M20%208v6%22%20stroke%3D%22white%22%20fill%3D%22none%22%20stroke-width%3D%223.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <aside>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="35">
+          <rect width="40" height="40" rx="12" fill="#4169ed" />
+          <path
+            d="M9 28V13l11 9 11-9v15M20 8v6"
+            stroke="white"
+            fill="none"
+            stroke-width="3.6"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          /></svg
+        >米桌
+      </div>
+      <label>我的游戏</label>
+      <nav id="games" aria-label="游戏"></nav>
+      <div class="foot">
+        <button data-act="settings" title="设置"></button>
+        <button data-act="sign" title="每日签到"></button>
+        <small>本机存储　·　v0.1</small>
+      </div>
+    </aside>
+    <section id="side">
+      <header>
+        <h2 id="heading"></h2>
+        <span id="count"></span>
+      </header>
+      <div id="search">
+        <input
+          id="query"
+          placeholder="搜索角色、武器或装备"
+          type="search"
+          aria-label="搜索角色、武器或装备"
+        />
+      </div>
+      <div id="tabs"></div>
+      <div id="list"></div>
+    </section>
+    <main>
+      <div id="top"></div>
+      <article id="detail"></article>
+    </main>
+    <dialog id="modal"><div id="panel"></div></dialog>
+    <output hidden></output>
+    <script src="data.js"></script>
+    <script src="achievements.js"></script>
+    <script src="game-achievements.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
