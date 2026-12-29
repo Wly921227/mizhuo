@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
     for (const file of ["build/米桌.app/Contents/Resources/web/index.html","build/米桌离线版.html"]) {
       const page = await browser.newPage();
       page.setDefaultTimeout(4000);
-      await page.goto("file://" + process.cwd() + "/" + file);
+      await page.goto(require("node:url").pathToFileURL(file).href);
       const open = () => page.click("[data-act=achievements]");
       await open();
       const items = page.locator(".ach-item");

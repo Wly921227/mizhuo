@@ -31,3 +31,12 @@ playwright-report/
 .swiftpm/
 .build/
 DerivedData/
+/src-tauri/target/
+/src-tauri/gen/
+/src-tauri/icons/
+*.db
+*.db-*
+*.sqlite3
+*.dmg
+*.msi
+*.exe

@@ -13,7 +13,7 @@ const assert = require("node:assert/strict");
         if (cmd === "init") window.receive(cmd, "", null);
       }}}};
     });
-    await page.goto("file://" + process.cwd() + "/web/index.html");
+    await page.goto(require("node:url").pathToFileURL("web/index.html").href);
     await page.click("[data-act=settings]");
     await page.check("#auto");
     await page.click("[data-act=save]");

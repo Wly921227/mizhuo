@@ -35,9 +35,10 @@ const games = {
   sr: ["崩坏：星穹铁道", "sr1409", "星魂", "光锥", "遗器", 6, 80, 15],
 };
 const slots = ["生之花", "死之羽", "时之沙", "空之杯", "理之冠"];
-const bridge = window.webkit?.messageHandlers?.mizhuo;
+const bridge = window.desktop ?? window.webkit?.messageHandlers?.mizhuo;
 const load = (k, v) => {
   try {
+    if (window.desktop) return window.desktop.values[k] ?? v;
     return JSON.parse(localStorage.getItem("mz." + k)) ?? v;
   } catch {
     return v;
@@ -45,6 +46,7 @@ const load = (k, v) => {
 };
 function save(k, v) {
   try {
+    if (window.desktop) return window.desktop.save(k, v);
     localStorage.setItem("mz." + k, JSON.stringify(v));
   } catch {
     toast("无法写入本地偏好设置");
@@ -430,7 +432,7 @@ function action(a) {
   if (a === "source")
     modal(
       "数据来源",
-      "<p>原神使用米游社养成计算器的已拥有清单。绝区零和崩坏：星穹铁道为本机历史展示快照，仅覆盖部分角色。未获取的属性不会补零。</p><p>使用 macOS 应用可重新同步原神清单并查询签到。</p>",
+      "<p>原神使用米游社养成计算器的已拥有清单。绝区零和崩坏：星穹铁道为本机历史展示快照，仅覆盖部分角色。未获取的属性不会补零。</p><p>使用桌面应用可重新同步原神清单并查询签到。</p>",
     );
   if (a === "sign" && !busy) {
     modal(
@@ -438,7 +440,7 @@ function action(a) {
       "<p>" +
         (bridge
           ? "正在查询已启用游戏的签到状态…"
-          : "离线版不访问账号，请在 macOS 应用中签到。") +
+          : "离线版不访问账号，请在桌面应用中签到。") +
         "</p>",
     );
     if (bridge) request("status");
