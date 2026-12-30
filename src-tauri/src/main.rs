@@ -113,9 +113,9 @@ async fn desktop(
                 println!("MIZHUO_READY");
                 app.exit(0);
             }
-            Ok(json!({"msg":"","payload":null}))
+            Ok(json!({"msg":"","payload":{"resume":account::has_session(&window)}}))
         }
-        "login" => account::login(app),
+        "login" | "switch" => account::login(&window, cmd == "switch").await,
         "refresh" | "status" | "sign" | "auto" => {
             if app.get_webview_window("login").is_some() {
                 return Err("请先关闭登录窗口");

@@ -113,7 +113,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
     ui.frame = win.contentView!.bounds
     ui.autoresizingMask = [.width, .height]
     win.contentView!.addSubview(ui)
-    login.title = "米游社登录 · 完成后关闭此窗口并刷新"
+    login.title = "米游社登录 · 确认成功后自动关闭"
     login.isReleasedWhenClosed = false
 
     let root = Bundle.main.resourceURL!.appendingPathComponent("web")
@@ -141,7 +141,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
   func userContentController(_ controller: WKUserContentController, didReceive m: WKScriptMessage) {
     guard m.webView === ui, m.frameInfo.isMainFrame, m.frameInfo.request.url?.isFileURL == true,
       let cmd = m.body as? String,
-      ["init", "refresh", "login", "sign", "status", "auto"].contains(cmd), !busy
+      ["init", "refresh", "login", "switch", "sign", "status", "auto"].contains(cmd), !busy
     else { return }
     busy = true
     Task {
@@ -158,9 +158,28 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
         }
         return
       }
-      if cmd == "login" {
+      if cmd == "login" || cmd == "switch" {
+        let endpoint = "https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie"
+        var previous = Set<String>()
+        if cmd == "switch", let old = data(await call(endpoint))?["list"] as? [Obj] {
+          previous = Set(old.compactMap { $0["game_uid"] as? String })
+        }
         showLogin()
-        await reply(cmd, "请在官方窗口完成登录")
+        let deadline = Date().addingTimeInterval(300)
+        while Date() < deadline {
+          try? await Task.sleep(nanoseconds: 2_000_000_000)
+          if let roles = data(await call(endpoint))?["list"] as? [Obj],
+            previous.isEmpty || Set(roles.compactMap({ $0["game_uid"] as? String })) != previous {
+            login.orderOut(nil)
+            win.makeKeyAndOrderFront(nil)
+            busy = false
+            await reply(cmd, "", ["authenticated": true])
+            return
+          }
+          if !login.isVisible { break }
+        }
+        login.orderOut(nil)
+        await reply(cmd, "未确认新的登录，请重试或检查网络")
         return
       }
       if login.isVisible {
@@ -171,7 +190,6 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
       let binding = await call("https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie")
       guard let roles = data(binding)?["list"] as? [Obj] else {
         await reply(cmd, "未确认登录，请在「游戏设置」中登录米游社或检查网络。")
-        if cmd == "refresh", binding["retcode"] != nil { showLogin() }
         return
       }
       if cmd == "refresh" {

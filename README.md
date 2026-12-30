@@ -26,7 +26,7 @@ Mac 使用 python3 替代 py -3。前端在 web，Rust 后端在 src-tauri。修
 ## 本地资源
 
 - 可以跳过成就下载直接构建，未下载时成就页显示提示。下载脚本需要网络，数据源格式改变时需更新脚本。数据来自 [genshin-db](https://github.com/theBowja/genshin-db)、[SEELIE](https://zzz.seelie.me/achievements)、[星铁 SEELIE](https://hsr.seelie.me/achievements)、[黎愔](https://github.com/Ticca-Liyin/zzz.liyin.space) 和 [Firefly](https://github.com/Natrium0521/Firefly)。
-- 游戏一级菜单显示账号总览，二级菜单包含角色和成就。登录后关闭官方窗口，在对应游戏点击「刷新米游社」。仅处理唯一绑定。米游社战绩需要有效登录和相应的访问权限，服务端可能限制访问或只返回一部分角色。没有返回的统计显示为横线。账号与角色仅保存在当前会话，重启后需要重新刷新。
+- 游戏一级菜单显示账号总览，二级菜单包含角色和成就。米游社确认登录后，弹窗自动关闭并加载所选游戏。切换到未加载的游戏时会自动请求战绩。可点击「刷新米游社」重试。仅处理唯一绑定。米游社战绩需要有效登录和相应的访问权限，服务端可能限制访问或只返回一部分角色。没有返回的统计显示为横线。账号与角色仅保存在当前会话，Tauri 版启动时如有登录会话会自动重新请求。
 - 头像直接使用返回的官方 HTTPS 图片地址，加载失败时显示首字。离线页面仅提供成就记录，手动勾选不会同步到游戏。
 - 桌面版自动签到需主动开启，应用运行时按北京时间每日尝试，失败时显示红点。
 - Tauri 版在应用数据目录 local.mizhuo.tauri 下使用 mizhuo.sqlite3 保存设置和成就进度。退出后可单独复制到新机对应目录。Windows 默认位于 %APPDATA%，Mac 默认位于 ~/Library/Application Support。登录会话由系统 WebView 保存，换机后需要重新登录。

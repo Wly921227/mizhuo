@@ -2,6 +2,7 @@ name: Desktop
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,3 +51,28 @@ jobs:
           path: ${{ matrix.output }}
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mizhuo-*
+          merge-multiple: true
+          path: packages
+      - name: Publish desktop packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd packages
+          test -s mizhuo-macos.zip
+          test -s *.exe
+          sha256sum *.zip *.exe > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "米桌 $GITHUB_REF_NAME" \
+            --notes "macOS（Apple 芯片）请下载 ZIP，Windows x64 请下载 EXE。安装包未经开发者证书签名。支持账号总览、角色、成就与签到。已知问题：原神战绩及角色接口可能返回 5003，此时仅显示绑定信息。" \
+            *.zip *.exe SHA256SUMS.txt

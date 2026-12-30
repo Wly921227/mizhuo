@@ -46,6 +46,8 @@ function save(k, v) {
 let enabled = load("enabled", Object.keys(games));
 let game = enabled[0], page = "home", busy = false, timer;
 const profiles = {};
+const syncErrors = {};
+let requestedGame;
 const badges = {gi:"原",zz:"绝",sr:"星"};
 const labels = {home:"账号总览",characters:"角色",achievements:"成就"};
 const levels = {gi:"冒险等阶",zz:"绳网等级",sr:"开拓等级"};
@@ -85,10 +87,10 @@ function summary(profile) {
   const done = new Set(load(game+"Achievements",[]));
   const account = profile ? `<h2>${esc(profile.nickname || games[game][0])}</h2>
     <p>UID ${esc(profile.uid)}　·　${esc(profile.server)}</p>` :
-    `<h2>尚未同步账号</h2><p>${bridge ? "登录米游社后，刷新当前游戏的账号和角色。" : "请在桌面应用中登录米游社。离线版可查看成就。"}</p>`;
+    `<h2>尚未同步账号</h2><p>${bridge ? "登录后将自动获取当前游戏的账号和角色。" : "请在桌面应用中登录米游社。离线版可查看成就。"}</p>`;
   const metrics = [[levels[game],profile?.level],["活跃天数",profile?.days],["拥有角色",profile?.count],["游戏内成就",profile?.achievements]];
   $("#content").innerHTML = `<section class="account">
-    <div>${account}</div>
+    <div>${account}${syncErrors[game] ? `<p role="alert">${esc(syncErrors[game])}</p>` : ""}</div>
     ${!profile && bridge ? '<button class="primary" data-native="login">登录米游社</button>' : ""}
     </section>
     <div class="metrics">${metrics.map(([name,n])=>`<div><small>${name}</small><b>${esc(n ?? "—")}</b></div>`).join("")}</div>
@@ -157,25 +159,44 @@ function updateSignBadge() {
 }
 function lock() {
   document
-    .querySelectorAll("[data-native],[data-act=refresh],[data-act=sign],[data-act=save]")
+    .querySelectorAll("[data-game],[data-native],[data-act=refresh],[data-act=sign],[data-act=save]")
     .forEach((b) => (b.disabled = busy));
 }
 function request(cmd) {
   if (!bridge || busy) return;
   busy = true;
+  requestedGame = game;
   lock();
-  if (cmd === "refresh") toast("正在读取米游社战绩…");
+  if (["login","switch","refresh"].includes(cmd)) {
+    const status = $("#syncStatus");
+    status.textContent = cmd === "refresh" ? "正在加载" + games[game][0] + "账号和角色…" : "正在等待米游社确认登录…";
+    status.hidden = false;
+    $("main").setAttribute("aria-busy", "true");
+  }
   bridge.postMessage(cmd);
 }
 window.receive = (cmd, msg, payload) => {
   busy = false;
+  $("#syncStatus").hidden = true;
+  $("main").removeAttribute("aria-busy");
   lock();
-  if (cmd === "login") {
-    for (const k of Object.keys(profiles)) delete profiles[k];
-    render();
+  if (cmd === "init" && payload?.resume && !window.testOnly) {
+    setTimeout(() => request("refresh"), 0);
   }
-  if (cmd === "refresh" && payload?.game) {
-    profiles[payload.game] = payload;
+  if ((cmd === "login" || cmd === "switch") && payload?.authenticated) {
+    for (const k of Object.keys(profiles)) delete profiles[k];
+    for (const k of Object.keys(syncErrors)) delete syncErrors[k];
+    render();
+    setTimeout(() => request("refresh"), 0);
+    return;
+  }
+  if (cmd === "refresh") {
+    if (payload?.game) {
+      profiles[payload.game] = payload;
+      delete syncErrors[payload.game];
+    } else {
+      syncErrors[requestedGame || game] = msg;
+    }
     if (page !== "achievements") render();
   }
   if (cmd === "auto") save("day", pendingDay);
@@ -231,7 +252,7 @@ function action(a) {
           .join("") +
         "<p>" +
         (bridge
-          ? "米游社登录保存在这台设备 上。开启后立即检查，之后每天按北京时间在应用运行时检查。签到未完成时，“签到”会显示红点。"
+          ? "米游社登录保存在这台设备上。开启后立即检查，之后每天按北京时间在应用运行时检查。签到未完成时，“签到”会显示红点。"
           : "离线版仅提供成就记录。") +
         "</p>" +
         (bridge
@@ -270,14 +291,15 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || b.disabled) return;
   const d = b.dataset;
-  if (d.game) {
+  if (d.game && !busy) {
     game = d.game;
     page = "home";
     render();
+    if (Object.keys(profiles).length && !profiles[game]) request("refresh");
   }
   if (d.native) {
     if (d.native === "login") $("#modal").close();
-    request(d.native);
+    request(d.native === "login" && b.closest("#panel") && Object.keys(profiles).length ? "switch" : d.native);
   }
   if (d.act) action(d.act);
 });
