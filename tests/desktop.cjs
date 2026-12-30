@@ -26,7 +26,7 @@ const { pathToFileURL } = require("node:url");
     });
     await page.goto(pathToFileURL("build/desktop/index.html").href);
     await page.waitForSelector("[data-act=sign]:enabled");
-    assert.deepEqual(requests[0], {cmd:"init",selected:["gi","zz"]});
+    assert.deepEqual(requests[0], {cmd:"init",game:"gi",selected:["gi","zz"]});
     await page.evaluate(() => autoSign());
     await page.waitForSelector("[data-act=sign].failed");
     await page.reload();

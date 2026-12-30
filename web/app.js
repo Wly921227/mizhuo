@@ -9,17 +9,13 @@ const esc = (x) =>
       ],
   );
 const paths = {
-  search: "M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0",
   refresh:
     "M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6m-5 5a8 8 0 0 0 14 4l3-3m0 6v-6h-6",
-  star: "M12 2l3.1 6.3 7 .95-5.05 5 1.2 7L12 18l-6.25 3.25 1.2-7-5.05-5 7-.95Z",
   characters: "M16 21v-2a6 6 0 0 0-12 0v2M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4a4 4 0 0 1 0 7m1 3q4 1 4 7",
   achievements: "M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 6 5 6m9-6h4q0 6-5 6m-4 3v6m-5 1h10",
-  plan: "M3 18l7-7 4 4 7-10m-7 0h7v7",
   sign: "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5",
   settings:
     "M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
-  back: "M15 5l-7 7 7 7",
   close: "M5 5l14 14M5 19 19 5",
   gem: "M7 4h10l5 6-10 11L2 10ZM2 10h20m-10 11-4-11 4-6 4 6-4 11",
 };
@@ -29,12 +25,7 @@ const icon = (key, fill = false) =>
   '" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
   paths[key] +
   '"/></svg>';
-const games = {
-  gi: ["原神", "10000089", "命座", "武器", "圣遗物", 5, 90, 20],
-  zz: ["绝区零", "zz1091", "影画", "音擎", "驱动盘", 6, 60, 15],
-  sr: ["崩坏：星穹铁道", "sr1409", "星魂", "光锥", "遗器", 6, 80, 15],
-};
-const slots = ["生之花", "死之羽", "时之沙", "空之杯", "理之冠"];
+const games = {gi:["原神","命座"],zz:["绝区零","影画"],sr:["崩坏：星穹铁道","星魂"]};
 const bridge = window.desktop ?? window.webkit?.messageHandlers?.mizhuo;
 const load = (k, v) => {
   try {
@@ -52,304 +43,94 @@ function save(k, v) {
     toast("无法写入本地偏好设置");
   }
 }
-let enabled = load("enabled", Object.keys(games)),
-  fav = new Set(load("star", [])),
-  game = enabled[0],
-  mode = "all",
-  id,
-  records = [],
-  busy = false,
-  timer;
-const data = window.seed ?? { gi: { 角色列表: [] }, zz: [], sr: [] };
-function normalize() {
-  records = data.gi.角色列表.map((c) => ({
-    id: String(c.角色ID),
-    name: c.角色,
-    level: c.等级,
-    rank: c.命座,
-    weapon: c.武器,
-    wl: c.武器等级,
-    skills: ["普通攻击", "元素战技", "元素爆发"].map((x) => [
-      x,
-      c[x],
-      c[x + "名称"],
-    ]),
-    gear: c.圣遗物.map((e) => [
-      slots[e.slot - 1],
-      e.name,
-      e.level,
-      null,
-      null,
-      e.id,
-      e.max,
-    ]),
-  }));
-}
-normalize();
-const current = () => (game === "gi" ? records : data[game]);
-const key = (c) => game + "-" + c.id;
-const pinned = (c) => fav.has(key(c));
-function advice(c) {
-  const [, , , weapon, gear, slots, cap, lim] = games[game];
-  const gap = slots - c.gear.length;
-  const under = c.gear
-    .filter((e) => e[2] < (e[6] || lim))
-    .sort((a, b) => a[2] - b[2]);
-  const tasks = [];
-  if (gap > 0)
-    tasks.push("清单中缺少 " + gap + " 件" + gear + "，先确认是否已穿戴。");
-  if (c.wl < c.level && c.wl < cap)
-    tasks.push(
-      "将" +
-        weapon +
-        "「" +
-        c.weapon +
-        "」从 " +
-        c.wl +
-        " 级提升到 " +
-        Math.min(cap, c.level) +
-        " 级，优先补足基础属性。",
-    );
-  if (under.length)
-    tasks.push(
-      "先检查「" +
-        under[0][1] +
-        "」的主属性，合适再从 +" +
-        under[0][2] +
-        " 强化到 +" +
-        (under[0][6] || lim) +
-        "。",
-    );
-  if (!tasks.length && game === "gi") {
-    const s = c.skills
-      .slice(1)
-      .filter((x) => x[1] < 8)
-      .sort((a, b) => a[1] - b[1])[0];
-    if (s && c.level >= 70)
-      tasks.push(
-        "若「" +
-          (s[2] || s[0]) +
-          "」是常用技能，可先从 " +
-          s[1] +
-          " 级升至 8 级，突破条件以游戏内为准。",
-      );
-  }
-  return {
-    text:
-      tasks.join(" ") ||
-      "当前清单未发现明显的装备等级缺口。可按常用队伍检查套装效果和关键属性。",
-    score: tasks.length
-      ? c.level * 10 + gap * 8 + under.length * 3 + Math.max(0, c.level - c.wl)
-      : 0,
-  };
-}
-function asset(id) {
-  return window.pictures?.[id] || "images/" + encodeURIComponent(id) + ".png";
-}
-function image(id, name, i = 0) {
-  return (
-    '<span class="pic" data-tone="' +
-    i +
-    '"><img alt="" src="' +
-    asset(id) +
-    '" data-alt="' +
-    esc(name[0]) +
-    '"></span>'
-  );
-}
-document.addEventListener(
-  "error",
-  (e) => {
-    const im = e.target;
-    if (im.tagName === "IMG") {
-      if (im.dataset.alt) im.parentElement.textContent = im.dataset.alt;
-      else if (im.closest("[data-game]")) im.replaceWith(im.closest("button").title[0]);
-      else im.remove();
-    }
-  },
-  true,
-);
-const gameMenu = [
-  { key: "characters", label: "角色", mode: "all" },
-  { key: "plan", label: "培养计划", mode: "plan" },
-  { key: "achievements", label: "成就", open: showAchievements },
-];
-let expanded = true;
+let enabled = load("enabled", Object.keys(games));
+let game = enabled[0], page = "home", busy = false, timer;
+const profiles = {};
+const badges = {gi:"原",zz:"绝",sr:"星"};
+const labels = {home:"账号总览",characters:"角色",achievements:"成就"};
+const levels = {gi:"冒险等阶",zz:"绳网等级",sr:"开拓等级"};
+const achievementRows = () => game === "gi" ? window.achievements : window.gameAchievements?.[game];
+
 function nav() {
-  const active = gameMenu.find(item => item.mode === mode)?.key ?? "characters";
   $("#games").innerHTML = enabled.map(k => {
-    const [name, image] = games[k];
-    const open = game === k && expanded;
-    const items = gameMenu.map(item => {
-      const disabled = item.available && !item.available.includes(k);
-      const title = name + " · " + item.label + (disabled ? "（暂未收录）" : "");
-      return `<button data-act="${item.key}" title="${title}" aria-label="${title}"
-        ${disabled ? "disabled" : ""} ${active === item.key ? 'aria-current="page"' : ""}>
-        ${icon(item.key)}<span>${item.label}</span></button>`;
-    }).join("");
-    return `<button data-game="${k}" title="${name}" aria-label="${name}"
-      aria-expanded="${open}" aria-controls="menu-${k}" class="${game === k ? "on" : ""}">
-      <img src="${asset(image)}" alt=""><span>${name}</span></button>
-      <div class="submenu" id="menu-${k}" ${open ? "" : "hidden"}>${open ? items : ""}</div>`;
+    const name = games[k][0], active = game === k;
+    return `<button data-game="${k}" aria-expanded="${active}" class="${active ? "on" : ""}" title="${name}">
+      <b class="badge ${k}">${badges[k]}</b><span>${name}</span></button>
+      ${active ? `<div class="submenu">${["characters","achievements"].map(key =>
+        `<button data-act="${key}" ${page === key ? 'aria-current="page"' : ""}>${icon(key)}<span>${labels[key]}</span></button>`
+      ).join("")}</div>` : ""}`;
   }).join("");
-  $("[data-act=settings]").innerHTML = icon("settings") + "<span>设置</span>";
-  $("[data-act=sign]").innerHTML = icon("sign") + "<span>签到</span>";
+  for (const [key,label] of [["settings","设置"],["sign","签到"]]) {
+    $(`[data-act=${key}]`).innerHTML = icon(key) + "<span>" + label + "</span>";
+  }
   updateSignBadge();
 }
-function render(reset = false) {
+
+function portrait(c) {
+  let src = "";
+  try {
+    const url = new URL(c.icon);
+    if (url.protocol === "https:" && !url.username && !url.password &&
+        /\.(mihoyo\.com|miyoushe\.com|hoyoverse\.com|hoyolab\.com|yuanshen\.com)$/.test(url.hostname)) src = url.href;
+  } catch {}
+  return `<div class="portrait">${esc(c.name[0])}${src ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(src)}" alt="">` : ""}</div>`;
+}
+document.addEventListener("error",e => {
+  if (e.target.matches?.(".portrait img")) e.target.remove();
+},true);
+
+function summary(profile) {
+  const rows = achievementRows() || [];
+  const goals = new Set(rows.map(a=>a.choice ? "branch-"+a.choice : a.id));
+  const done = new Set(load(game+"Achievements",[]));
+  const account = profile ? `<h2>${esc(profile.nickname || games[game][0])}</h2>
+    <p>UID ${esc(profile.uid)}　·　${esc(profile.server)}</p>` :
+    `<h2>尚未同步账号</h2><p>${bridge ? "登录米游社后，刷新当前游戏的账号和角色。" : "请在桌面应用中登录米游社。离线版可查看成就。"}</p>`;
+  const metrics = [[levels[game],profile?.level],["活跃天数",profile?.days],["拥有角色",profile?.count],["游戏内成就",profile?.achievements]];
+  $("#content").innerHTML = `<section class="account">
+    <div>${account}</div>
+    ${!profile && bridge ? '<button class="primary" data-native="login">登录米游社</button>' : ""}
+    </section>
+    <div class="metrics">${metrics.map(([name,n])=>`<div><small>${name}</small><b>${esc(n ?? "—")}</b></div>`).join("")}</div>
+    <section><div class="title"><h2>角色</h2><button data-act="characters">查看全部 ›</button></div>
+    ${profile?.characters.length ? `<div class="preview">${profile.characters.slice(0,7).map(c=>`<div>${portrait(c)}${esc(c.name)}</div>`).join("")}</div>` :
+      '<p>暂无米游社角色数据</p>'}</section>
+    <section><div class="title"><h2>成就</h2><button data-act="achievements">全成就列表 ›</button></div>
+      <p>本机手动记录　${done.size} / ${goals.size || "—"}</p>
+      <progress max="${goals.size || 1}" value="${done.size}" aria-label="本机成就"></progress>
+      <small>本机勾选进度与米游社成就总数分别统计。</small></section>`;
+}
+
+function characters(profile) {
+  const rows = profile?.characters || [];
+  $("#content").innerHTML = `<div class="row"><input type="search" id="query" aria-label="搜索角色" placeholder="搜索角色名称">
+    <span id="count"></span></div><div class="cards" id="list"></div>`;
+  function filter() {
+    const q = $("#query").value.trim().toLowerCase();
+    const matches = rows.filter(c=>c.name.toLowerCase().includes(q));
+    $("#count").textContent = matches.length + " 位角色";
+    $("#list").innerHTML = matches.map(c=>`<section>${portrait(c)}<b>${esc(c.name)}</b>
+      <small>${[c.level != null ? "Lv. "+c.level : "",c.rank != null ? games[game][1]+" "+c.rank : ""].filter(Boolean).map(esc).join(" · ")}</small></section>`).join("") ||
+      `<p>${q ? "未找到匹配角色" : "暂无角色，请刷新米游社数据。"}</p>`;
+  }
+  $("#query").oninput = filter;
+  filter();
+}
+
+function render() {
   nav();
-  const q = $("#query").value.trim().toLowerCase();
-  let rows = current().filter((c) =>
-    [c.name, c.weapon, ...c.gear.map((a) => a[1])]
-      .join(" ")
-      .toLowerCase()
-      .includes(q),
-  );
-  if (mode === "fav") rows = rows.filter(pinned);
-  if (mode === "plan")
-    rows = rows
-      .filter((c) => advice(c).score)
-      .sort((x, y) => advice(y).score - advice(x).score);
-  if (mode === "level")
-    rows.sort((a, b) => b.level - a.level || b.rank - a.rank);
-  if (reset || !rows.some((c) => c.id === id)) id = rows[0]?.id;
-  $("#heading").textContent = mode === "plan" ? "培养计划" : "角色库";
-  $("#count").textContent = rows.length;
-  $("#tabs").innerHTML = [
-    ["all", "全部"],
-    ["fav", "收藏"],
-    ["level", "等级优先"],
-  ]
-    .map(
-      ([k, n]) =>
-        '<button data-mode="' +
-        k +
-        '" class="' +
-        (mode === k ? "on" : "") +
-        '">' +
-        n +
-        "</button>",
-    )
-    .join("");
-  $("#list").innerHTML =
-    rows
-      .map(
-        (c, i) =>
-          '<button data-id="' +
-          esc(c.id) +
-          '" class="' +
-          (c.id === id ? "on" : "") +
-          '">' +
-          image(c.id, c.name, Number(c.id.slice(-2)) % 3) +
-          '<div class="grow"><b>' +
-          esc(c.name) +
-          (pinned(c) ? " ★" : "") +
-          "</b><small>" +
-          esc(c.weapon || "装备未知") +
-          '</small></div><span class="lv">Lv. ' +
-          esc(c.level) +
-          "</span></button>",
-      )
-      .join("") ||
-    '<div class="empty">' +
-      (q
-        ? "没有匹配的角色"
-        : mode === "fav"
-          ? "点击角色旁的星标收藏"
-          : "当前没有待提升项") +
-      "</div>";
-  if (reset) $("#list").scrollTop = 0;
-  const gi = game === "gi",
-    when = new Date(gi ? data.gi.同步时间 : "2026-12-28T15:45:00+08:00");
-  $("#top").innerHTML =
-    '<button class="back" data-act="back" aria-label="返回列表">' +
-    icon("back") +
-    '</button><time class="' +
-    (gi ? "" : "old") +
-    '">' +
-    (current().length ? (gi ? "已拥有清单" : "展示快照") +
-    " · " +
-    when.toLocaleString("zh-CN", {
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }) : "暂无角色数据") +
-    "</time>" +
-    (gi && bridge
-      ? '<button data-act="refresh">' + icon("refresh") + "刷新角色</button>"
-      : '<button data-act="source">数据来源</button>');
-  const c = rows.find((c) => c.id === id);
-  $("#detail").innerHTML = c
-    ? detail(c)
-    : '<div class="empty">没有可展示的角色</div>';
+  const profile = profiles[game];
+  $("main").className = game;
+  $("main").innerHTML = `<header><div><small>${games[game][0]}</small><h1>${labels[page]}</h1></div>
+    ${bridge && page !== "achievements" ? `<button class="outline" data-act="refresh">${icon("refresh")}刷新米游社</button>` : ""}</header>
+    <div id="content"></div>`;
+  if (page === "home") summary(profile);
+  if (page === "characters") characters(profile);
+  if (page === "achievements") showAchievements();
+  $("main").scrollTop = 0;
   lock();
 }
-function detail(c) {
-  const [name, , rank, weapon, gear, total] = games[game];
-  const gi = game === "gi",
-    weaponImg = gi
-      ? image("w" + c.id, c.weapon || weapon)
-      : '<span class="pic">' + icon("gem") + "</span>";
-  const gearCards = c.gear
-    .map(
-      ([slot, n, l, m, sub, aid]) =>
-        '<div class="item">' +
-        (gi
-          ? image("a" + aid, n)
-          : '<span class="pic">' + icon("gem") + "</span>") +
-        '<div class="grow"><small>' +
-        esc(slot) +
-        '</small><b title="' +
-        esc(n) +
-        '">' +
-        esc(n) +
-        "</b>" +
-        (m ? "<p>" + esc(m) + "<br>" + esc(sub.join(" · ")) + "</p>" : "") +
-        '</div><span class="badge">+' +
-        esc(l) +
-        "</span></div>",
-    )
-    .join("");
-  const suggest =
-    '<div class="suggest">' +
-    icon("plan") +
-    "<div><b>培养建议</b>" +
-    esc(advice(c).text) +
-    "</div></div>";
-  return `<div class="hero ${game}"><svg class="sky" viewBox="0 0 510 205" aria-hidden="true"><g fill="none" stroke="white" opacity=".28"><circle cx="381" cy="136" r="125"/><circle cx="381" cy="136" r="151" stroke-dasharray="2 6"/><path d="M46 187L169 94L216 114L283 40L341 148L486 34M121 0L204 50L283 40L238 202"/></g><g fill="#fff" opacity=".75">${[
-    [169, 94],
-    [216, 114],
-    [283, 40],
-    [204, 50],
-    [486, 34],
-    [238, 190],
-    [134, 163],
-    [445, 17],
-  ]
-    .map(
-      ([x, y]) =>
-        '<path transform="translate(' +
-        x +
-        " " +
-        y +
-        ')" d="M0-6L1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z"/>',
-    )
-    .join("")}</g></svg>
- <img src="${asset(c.id)}" alt=""><small>${name}　/　角色档案</small>
- <h1>${esc(c.name)}<button class="pin ${pinned(c) ? "fav" : ""}" data-act="star" aria-label="${pinned(c) ? "取消收藏" : "收藏"}">${icon("star", pinned(c))}</button></h1>
- <div class="row"><span>Lv. ${esc(c.level)}</span><span>${rank} ${esc(c.rank)}</span></div>
- <footer>${gear}　${c.gear.length} / ${total}　 ·　${weapon} Lv. ${esc(c.wl)}</footer></div>
- ${mode === "plan" ? suggest : ""}
- <div class="title"><h3>${gi ? "天赋" : "技能"}等级</h3><small>${gi ? "养成计算器记录" : "历史展示记录"}</small></div>
- <div class="skills">${c.skills.map(([k, v, t]) => '<div title="' + esc(t || k) + '"><small>' + esc(k) + "</small><b>" + esc(v ?? "—") + "</b></div>").join("")}</div>
- <div class="title"><h3>${weapon}</h3></div>
- <div class="item">${weaponImg}<div class="grow"><b>${esc(c.weapon || "暂无记录")}</b></div><span class="badge">Lv. ${esc(c.wl)}</span></div>
- <div class="title"><h3>${gear} <small>　${c.gear.length} / ${total}</small></h3><small>${gi ? "未提供主副词条" : "历史词条"}</small></div>
- <div class="grid">${gearCards || "<small>本次清单未返回装备</small>"}</div>${mode === "plan" ? "" : suggest}
- <p class="help">${mode === "plan" ? "优先列出等级较高且有装备或技能缺口的角色。" : ""}建议根据清单生成，不含词条评分。${gi ? "" : "仅展示 2026 年 12 月 28 日的公开快照。"}</p>`;
-}
+
 function modal(title, html) {
   $("#panel").innerHTML =
     '<div class="title"><h2>' +
@@ -383,16 +164,19 @@ function request(cmd) {
   if (!bridge || busy) return;
   busy = true;
   lock();
-  if (cmd === "refresh") toast("正在同步原神角色…");
+  if (cmd === "refresh") toast("正在读取米游社战绩…");
   bridge.postMessage(cmd);
 }
 window.receive = (cmd, msg, payload) => {
   busy = false;
   lock();
-  if (payload?.角色列表?.length) {
-    data.gi = payload;
-    normalize();
+  if (cmd === "login") {
+    for (const k of Object.keys(profiles)) delete profiles[k];
     render();
+  }
+  if (cmd === "refresh" && payload?.game) {
+    profiles[payload.game] = payload;
+    if (page !== "achievements") render();
   }
   if (cmd === "auto") save("day", pendingDay);
   if (["auto", "sign", "status"].includes(cmd)) {
@@ -412,28 +196,12 @@ window.receive = (cmd, msg, payload) => {
 };
 window.activeGames = () => enabled.join(",");
 function action(a) {
-  const item = gameMenu.find(entry => entry.key === a);
-  if (item) {
-    if (item.open) return item.open();
-    mode = item.mode;
-    $("#query").value = "";
-    render(true);
-    return;
-  }
-  if (a === "back") document.body.classList.remove("focus");
-  if (a === "close") $("#modal").close();
-  if (a === "star") {
-    const k = game + "-" + id;
-    fav.has(k) ? fav.delete(k) : fav.add(k);
-    save("star", [...fav]);
+  if (a === "characters" || a === "achievements") {
+    page = a;
     render();
   }
+  if (a === "close") $("#modal").close();
   if (a === "refresh") request(a);
-  if (a === "source")
-    modal(
-      "数据来源",
-      "<p>原神使用米游社养成计算器的已拥有清单。绝区零和崩坏：星穹铁道为本机历史展示快照，仅覆盖部分角色。未获取的属性不会补零。</p><p>使用桌面应用可重新同步原神清单并查询签到。</p>",
-    );
   if (a === "sign" && !busy) {
     modal(
       "每日签到",
@@ -463,8 +231,8 @@ function action(a) {
           .join("") +
         "<p>" +
         (bridge
-          ? "米游社登录保存在这台 Mac 上。开启后立即检查，之后每天按北京时间在应用运行时检查。签到未完成时，“签到”会显示红点。"
-          : "离线版仅查看本机快照。") +
+          ? "米游社登录保存在这台设备 上。开启后立即检查，之后每天按北京时间在应用运行时检查。签到未完成时，“签到”会显示红点。"
+          : "离线版仅提供成就记录。") +
         "</p>" +
         (bridge
           ? '<label class="row">自动签到<input id="auto" type="checkbox" ' +
@@ -491,11 +259,9 @@ function action(a) {
     if ($("#auto")) save("auto", $("#auto").checked);
     if (!enabled.includes(game)) {
       game = enabled[0];
-      mode = "all";
-      expanded = true;
+      page = "home";
     }
     $("#modal").close();
-    $("#query").value = "";
     render(true);
     autoSign();
   }
@@ -504,24 +270,10 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || b.disabled) return;
   const d = b.dataset;
-  if (d.game === game) {
-    expanded = !expanded;
-    nav();
-    $(`[data-game="${game}"]`).focus();
-    return;
-  }
-  if (d.game || d.mode) {
-    expanded = true;
-    game = d.game || game;
-    mode = d.mode || "all";
-    $("#query").value = "";
-    render(true);
-  }
-  if (d.id) {
-    id = d.id;
+  if (d.game) {
+    game = d.game;
+    page = "home";
     render();
-    document.body.classList.add("focus");
-    $("main").scrollTop = 0;
   }
   if (d.native) {
     if (d.native === "login") $("#modal").close();
@@ -529,8 +281,7 @@ document.addEventListener("click", (e) => {
   }
   if (d.act) action(d.act);
 });
-$("#query").oninput = () => render(true);
-$("#search").insertAdjacentHTML("afterbegin", icon("search"));
+window.currentGame = () => game;
 let pendingDay;
 function autoSign() {
   const today = new Date().toLocaleDateString("zh-CN", {
@@ -568,7 +319,7 @@ function showAchievements() {
   const excluded = a => a.choice && !done.has(a.id) && choices.get(a.choice).some(id => done.has(id));
   const groups = [...new Set(rows.map(a => a.group))];
   const versions = [...new Set(rows.map(a => a.version))].sort().reverse();
-  modal(games[game][0] + "成就", `
+  $("#content").innerHTML = `
     <div id="ach">
       <div class="ach-summary"><b id="achProgress"></b><span id="achReward"></span></div>
       <progress max="${goals.size}" aria-label="成就完成进度"></progress>
@@ -582,7 +333,7 @@ function showAchievements() {
       <small id="achCount"></small>
       <div id="achList"></div>
       <small>${games[game][0]} ${versions[0]} · ${game === "gi" ? "genshin-db" : "SEELIE · 互斥成就任选一项，改选将替换原选择"} · 本机保存</small>
-    </div>`);
+    </div>`;
   const list = $("#achList");
   function updateProgress() {
     const earned = rows.reduce((sum,a) => sum + (done.has(a.id) ? a.reward : 0), 0);

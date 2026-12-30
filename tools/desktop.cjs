@@ -18,13 +18,7 @@ fs.writeFileSync(out+"/index.html",html);
 for (const file of ["app.js","desktop.js","style.css","genshin-db-LICENSE.txt"]) {
   fs.copyFileSync("web/"+file, out+"/"+file);
 }
-for (const file of ["data.js","achievements.js","game-achievements.js"]) {
+for (const file of ["achievements.js","game-achievements.js"]) {
   const src = "web/"+file;
   fs.writeFileSync(out+"/"+file, fs.existsSync(src) ? fs.readFileSync(src) : "");
-}
-if (fs.existsSync("web/images")) {
-  fs.mkdirSync(out+"/images");
-  for (const file of fs.readdirSync("web/images")) {
-    if (/^[\w-]+\.png$/.test(file)) fs.copyFileSync("web/images/"+file,out+"/images/"+file);
-  }
 }

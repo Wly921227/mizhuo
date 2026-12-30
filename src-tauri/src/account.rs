@@ -215,3 +215,99 @@ fn requires_unique_binding() {
     assert!(binding(&[role.clone(), role], "hk4e_cn").is_err());
     assert!(binding(&[], "nap_cn").is_err());
 }
+
+// Only forward account totals and basic roster fields, never equipment or full responses.
+fn summarize(game: &str, role: &Value, index: &Value, list: &Value) -> Value {
+    let stats = &index["stats"];
+    let first = |keys: &[&str]| keys.iter().find_map(|k| stats[*k].as_u64());
+    let characters: Vec<_> = [list, index]
+        .into_iter()
+        .flat_map(|source| {
+            ["list", "avatar_list", "avatars"]
+                .into_iter()
+                .filter_map(move |key| source[key].as_array())
+        })
+        .find(|rows| !rows.is_empty())
+        .into_iter()
+        .flatten()
+        .filter_map(|item| {
+            let name = ["name", "full_name", "avatar_name"]
+                .iter()
+                .filter_map(|k| item[*k].as_str())
+                .find(|s| !s.is_empty())?;
+            let icon = [
+                "icon",
+                "avatar_icon",
+                "square_icon",
+                "image_url",
+                "icon_url",
+            ]
+            .iter()
+            .filter_map(|k| item[*k].as_str())
+            .find(|s| s.starts_with("https://"));
+            let rank = if game == "gi" {
+                item["actived_constellation_num"].as_u64()
+            } else {
+                item["rank"].as_u64()
+            };
+            Some(json!({"name":name,"icon":icon,"level":item["level"].as_u64(),"rank":rank}))
+        })
+        .collect();
+    json!({"game":game,"uid":role["game_uid"],"nickname":role["nickname"],
+           "server":role.get("region_name").unwrap_or(&role["region"]),"level":role["level"],
+           "days":first(&["active_day_number","active_days","active_day"]),
+           "count":first(&["avatar_number","avatar_count","avatar_num"]),
+           "achievements":first(&["achievement_number","achievement_count","achievement_num","achievement"]),
+           "characters":characters})
+}
+
+pub async fn profile(window: &WebviewWindow, game: &str, roles: &[Value]) -> Reply<Value> {
+    let g = GAMES.iter().find(|g| g.id == game).ok_or("请选择游戏")?;
+    let (uid, region) = binding(roles, g.biz)?;
+    let role = roles
+        .iter()
+        .find(|r| r["game_biz"] == g.biz)
+        .ok_or("未找到绑定")?;
+    let path = match game {
+        "gi" => "genshin",
+        "sr" => "hkrpg",
+        _ => "zzz",
+    };
+    let base = format!("https://api-takumi-record.mihoyo.com/game_record/app/{path}/api");
+    let query = format!("role_id={uid}&server={region}");
+    let index = call(window, &format!("{base}/index?{query}"), "", None)
+        .await
+        .unwrap_or(Value::Null);
+    let list = if game == "gi" {
+        call(
+            window,
+            &format!("{base}/character/list"),
+            "",
+            Some(json!({"role_id":uid,"server":region})),
+        )
+        .await
+    } else {
+        call(window, &format!("{base}/avatar/basic?{query}"), "", None).await
+    }
+    .unwrap_or(Value::Null);
+    let payload = summarize(game, role, &index, &list);
+    let msg = if payload["characters"].as_array().is_none_or(Vec::is_empty) {
+        "已读取绑定信息，米游社未返回角色列表"
+    } else if list.is_null() {
+        "仅显示米游社战绩页返回的角色"
+    } else {
+        "已刷新米游社战绩"
+    };
+    Ok(json!({"msg":msg,"payload":payload}))
+}
+
+#[test]
+fn limits_profile_fields() {
+    let data = json!({"stats":{"active_day_number":12,"achievement_number":30},
+        "avatars":[{"name":"示例","level":42,"weapon":{"name":"不应展示"}}]});
+    let p = summarize("gi", &Value::Null, &data, &Value::Null);
+    assert_eq!(p["characters"][0]["level"], 42);
+    assert_eq!(p["days"], 12);
+    assert!(p["count"].is_null());
+    assert!(!p.to_string().contains("weapon"));
+}

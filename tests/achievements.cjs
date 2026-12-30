@@ -7,7 +7,7 @@ const assert = require("node:assert/strict");
       const page = await browser.newPage();
       page.setDefaultTimeout(4000);
       await page.goto(require("node:url").pathToFileURL(file).href);
-      const open = () => page.click("[data-act=achievements]");
+      const open = () => page.click(".submenu [data-act=achievements]");
       await open();
       const items = page.locator(".ach-item");
       assert.equal(await items.count(),1923);
@@ -28,8 +28,8 @@ const assert = require("node:assert/strict");
       assert.equal(await items.count(),1046);
       assert.equal(await page.locator(".condition-label").count(),1046);
       await page.setViewportSize({width:390,height:844});
-      assert.ok(await page.locator("dialog").evaluate(el=>el.scrollWidth<=el.clientWidth));
-      await page.click("[data-act=close]");
+      assert.ok(await page.locator("main").evaluate(el=>el.scrollWidth<=el.clientWidth));
+      await page.click("[data-game=gi]");
       for (const [game,count,goal,reward] of [["zz",864,852,"菲林"],["sr",2024,1959,"星琼"]]) {
         await page.click("[data-game="+game+"]");
         await open();
@@ -61,7 +61,7 @@ const assert = require("node:assert/strict");
         await page.click("[data-game="+game+"]");
         await open();
         assert(await box(ids[1]).isChecked());
-        await page.click("[data-act=close]");
+        await page.click("[data-game=gi]");
       }
       await page.close();
     }

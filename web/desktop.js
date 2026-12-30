@@ -13,7 +13,7 @@
       },
       async postMessage(cmd) {
         try {
-          const reply = await invoke("desktop", {cmd, selected: window.activeGames().split(",")});
+          const reply = await invoke("desktop", {cmd, game: window.currentGame(), selected: window.activeGames().split(",")});
           window.receive(cmd, reply.msg, reply.payload);
         } catch (error) {
           window.receive(cmd, String(error), null);

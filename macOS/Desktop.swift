@@ -49,7 +49,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
     let url = action.request.url
     let ok =
       url?.scheme == "https"
-      && ["api-takumi.mihoyo.com", "act-nap-api.mihoyo.com"].contains(url?.host ?? "")
+      && ["api-takumi.mihoyo.com", "act-nap-api.mihoyo.com", "api-takumi-record.mihoyo.com"].contains(url?.host ?? "")
     decisionHandler(ok ? .allow : .cancel)
   }
   func webView(_ v: WKWebView, didFinish n: WKNavigation!) {
@@ -90,9 +90,6 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
   let ui = WKWebView(frame: .zero)
   var busy = false
   var attempted = Set<String>()
-  let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-    .appendingPathComponent("Mizhuo")
-  var snapshot: URL { folder.appendingPathComponent("genshin.json") }
   func applicationDidFinishLaunching(_ n: Notification) {
     let menu = NSMenu()
     let app = NSMenu()
@@ -150,13 +147,10 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
     Task {
       defer { busy = false }
       if cmd == "init" {
-        let stored = (try? Data(contentsOf: snapshot)).flatMap {
-          try? JSONSerialization.jsonObject(with: $0) as? Obj
-        }
-        await reply(cmd, "", stored)
+        await reply(cmd, "")
         if CommandLine.arguments.contains("--smoke-test") {
           let result = try? await ui.evaluateJavaScript(
-            "document.querySelector('#count').textContent+' '+document.querySelector('h1').textContent+' '+document.querySelectorAll('.grid .item').length"
+            "document.querySelector('h1').textContent"
           )
           print(result ?? "failed")
           fflush(stdout)
@@ -173,6 +167,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
         await reply(cmd, "请先关闭登录窗口")
         return
       }
+      let current = (try? await ui.evaluateJavaScript("window.currentGame()")) as? String ?? ""
       let binding = await call("https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie")
       guard let roles = data(binding)?["list"] as? [Obj] else {
         await reply(cmd, "未确认登录，请在「游戏设置」中登录米游社或检查网络。")
@@ -180,25 +175,7 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
         return
       }
       if cmd == "refresh" {
-        if web.window !== win {
-          login.contentView = NSView()
-          web.frame = NSMakeRect(0, 0, 1000, 580)
-          win.contentView!.addSubview(web, positioned: .below, relativeTo: ui)
-        }
-        guard roles.filter({ $0["game_biz"] as? String == "hk4e_cn" }).count == 1 else {
-          await reply(cmd, "未找到唯一的原神国服绑定")
-          return
-        }
-        do {
-          guard let snap = try await readOwned(), let rows = snap["角色列表"] as? [Obj] else {
-            await reply(cmd, "角色清单不完整，已保留上次数据")
-            return
-          }
-          try FileManager.default.createDirectory(
-            at: folder, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
-          try JSONSerialization.data(withJSONObject: snap).write(to: snapshot, options: .atomic)
-          await reply(cmd, "已更新原神 · " + String(rows.count) + " 个角色条目", snap)
-        } catch { await reply(cmd, "同步未完成，已保留上次数据") }
+        await refresh(current, roles)
         return
       }
       let selected = (try? await ui.evaluateJavaScript("window.activeGames()") as? String) ?? ""

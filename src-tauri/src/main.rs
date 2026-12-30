@@ -1,6 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod account;
-mod calculator;
 
 use rusqlite::{params, Connection};
 use serde_json::{json, Value};
@@ -31,6 +30,7 @@ impl Database {
         conn.execute_batch(
             "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
         )?;
+        conn.execute("DELETE FROM settings WHERE key IN ('snapshot','star')", [])?;
         Ok(Self(Mutex::new(conn)))
     }
     fn put(&self, key: &str, value: &Value) -> Reply<()> {
@@ -96,20 +96,24 @@ async fn store(
 }
 
 #[tauri::command]
-async fn desktop(window: WebviewWindow, cmd: String, selected: Vec<String>) -> Reply<Value> {
+async fn desktop(
+    window: WebviewWindow,
+    cmd: String,
+    game: String,
+    selected: Vec<String>,
+) -> Reply<Value> {
     authorize(&window)?;
     let app = window.app_handle();
     let state = app.state::<AsyncMutex<account::Session>>();
     let mut session = state.try_lock().map_err(|_| "请等待当前任务完成")?;
-    let db = app.state::<Database>();
+
     match cmd.as_str() {
         "init" => {
-            let payload = db.read(true)?;
             if std::env::args().any(|arg| arg == "--smoke-test") {
                 println!("MIZHUO_READY");
                 app.exit(0);
             }
-            Ok(json!({"msg":"","payload":payload.get("snapshot")}))
+            Ok(json!({"msg":"","payload":null}))
         }
         "login" => account::login(app),
         "refresh" | "status" | "sign" | "auto" => {
@@ -118,12 +122,7 @@ async fn desktop(window: WebviewWindow, cmd: String, selected: Vec<String>) -> R
             }
             let roles = account::roles(&window).await?;
             if cmd == "refresh" {
-                if roles.iter().filter(|r| r["game_biz"] == "hk4e_cn").count() != 1 {
-                    return Err("未找到唯一的原神国服绑定");
-                }
-                let snapshot = calculator::refresh(app).await?;
-                db.put("snapshot", &snapshot)?;
-                Ok(json!({"msg":"已更新原神角色清单","payload":snapshot}))
+                account::profile(&window, &game, &roles).await
             } else {
                 session
                     .check(&window, &roles, &selected, cmd != "status")

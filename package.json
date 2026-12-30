@@ -1,7 +1,7 @@
 {
   "name": "mizhuo",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "scripts": {
     "prepare:desktop": "node tools/desktop.cjs",
     "dev": "npm run prepare:desktop && tauri dev --no-dev-server",
