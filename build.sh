@@ -5,6 +5,7 @@ out="build/米桌.app/Contents"
 mkdir -p "$out/MacOS" "$out/Resources/web"
 
 cp macOS/Info.plist "$out/"
+cp shared/official.js "$out/Resources/"
 cp web/{index.html,style.css,app.js,genshin-db-LICENSE.txt} "$out/Resources/web/"
 for file in achievements game-achievements; do
   if [ -f "web/$file.js" ]; then cp "web/$file.js" "$out/Resources/web/"

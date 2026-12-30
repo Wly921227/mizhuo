@@ -4,7 +4,7 @@ use serde_json::{json, Value};
 use std::{collections::HashSet, time::Duration};
 use tauri::{AppHandle, Manager, Url, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 
-const LOGIN_ERROR: &str = "未确认登录，请在设置中登录米游社或检查网络。";
+const LOGIN_ERROR: &str = "未确认登录，请点击左下角账号登录米游社或检查网络。";
 const NETWORK: &str = "连接米游社失败，请检查网络后重试";
 
 fn show_login(app: &AppHandle) -> Reply<()> {
@@ -85,7 +85,9 @@ pub async fn login(main: &WebviewWindow, switching: bool) -> Reply<Value> {
                 popup.destroy().map_err(|_| "请关闭登录窗口后刷新")?;
             }
             let _ = main.set_focus();
-            return Ok(json!({"msg":"","payload":{"authenticated":true}}));
+            return Ok(
+                json!({"msg":"","payload":{"authenticated":true,"accountId":identity(main).1}}),
+            );
         }
         if popup.is_none() || app.get_webview_window("login").is_none() {
             return Err(last_error);
@@ -178,8 +180,76 @@ fn session_header(window: &WebviewWindow, url: &Url) -> Reply<String> {
     }
 }
 
-pub fn has_session(w: &WebviewWindow) -> bool {
-    session_header(w, &Url::parse(BINDING).unwrap()).is_ok()
+pub fn identity(w: &WebviewWindow) -> (bool, Option<String>) {
+    let Ok(header) = session_header(w, &Url::parse(BINDING).unwrap()) else {
+        return (false, None);
+    };
+    let signed_in = header
+        .split("; ")
+        .filter_map(|p| p.split_once('='))
+        .any(|(key, value)| {
+            matches!(
+                key,
+                "cookie_token_v2" | "cookie_token" | "ltoken_v2" | "ltoken"
+            ) && !value.is_empty()
+        });
+    (
+        signed_in,
+        public_id(&header).filter(|_| signed_in).map(str::to_owned),
+    )
+}
+
+// Account IDs are distinct from game UIDs. Never pass session credentials to the UI.
+fn public_id(header: &str) -> Option<&str> {
+    ["account_id_v2", "account_id", "ltuid_v2", "ltuid"]
+        .into_iter()
+        .find_map(|name| {
+            header
+                .split("; ")
+                .filter_map(|p| p.split_once('='))
+                .find_map(|(key, value)| {
+                    (key == name
+                        && !value.is_empty()
+                        && value.len() <= 20
+                        && value.bytes().all(|b| b.is_ascii_digit()))
+                    .then_some(value)
+                })
+        })
+}
+
+fn is_account_domain(domain: &str) -> bool {
+    ["mihoyo.com", "miyoushe.com"]
+        .iter()
+        .any(|root| domain == *root || domain.ends_with(&format!(".{root}")))
+}
+
+pub fn logout(w: &WebviewWindow) -> Reply<()> {
+    if w.app_handle().get_webview_window("login").is_some() {
+        return Err("请先关闭登录窗口");
+    }
+    let error = "未能清除本机米游社登录，请重试";
+    for cookie in w.cookies().map_err(|_| error)? {
+        if cookie.domain().is_some_and(is_account_domain) {
+            w.delete_cookie(cookie).map_err(|_| error)?;
+        }
+    }
+    if identity(w).0 {
+        return Err(error);
+    }
+    Ok(())
+}
+
+#[test]
+fn account_fields_and_logout_scope() {
+    assert_eq!(
+        public_id("cookie_token_v2=secret; ltuid=123; account_id_v2=456"),
+        Some("456")
+    );
+    assert_eq!(public_id("cookie_token=123; account_id=not-an-id"), None);
+    assert!(is_account_domain(".mihoyo.com"));
+    assert!(is_account_domain("user.mihoyo.com"));
+    assert!(!is_account_domain("notmihoyo.com"));
+    assert!(!is_account_domain("tauri.localhost"));
 }
 
 // Only fixed official endpoints receive matching WebView cookies. No redirects or cookie export.
@@ -196,10 +266,16 @@ async fn fetch(
         .timeout(Duration::from_secs(15))
         .build()
         .map_err(|_| NETWORK)?;
+    let is_record = url.host_str() == Some("api-takumi-record.mihoyo.com");
     let mut request = match body {
         Some(data) => client.post(url).json(&data),
         None => client.get(url),
     };
+    if is_record {
+        request = request
+            .header("x-rpc-client_type", "5")
+            .header("x-rpc-language", "zh-cn");
+    }
     if !tag.is_empty() {
         request = request.header("x-rpc-signgame", tag)
     }
@@ -365,7 +441,127 @@ fn requires_unique_binding() {
     assert!(binding(&[], "nap_cn").is_err());
 }
 
-// Only forward account totals and basic roster fields, never equipment or full responses.
+fn character_id(item: &Value) -> Option<u64> {
+    let id = &item["id"];
+    id.as_u64()
+        .or_else(|| id.as_str()?.parse().ok())
+        .filter(|id| *id > 0)
+}
+
+// Forward only the fields used by the character panel.
+fn rarity(item: &Value) -> Value {
+    match &item["rarity"] {
+        v @ (Value::Number(_) | Value::String(_)) => v.clone(),
+        _ => Value::Null,
+    }
+}
+
+fn equipment_details(game: &str, row: &Value, properties: &Value) -> Value {
+    let stat = |p: &Value| {
+        let key = &p["property_type"];
+        let key = key
+            .as_str()
+            .map(str::to_owned)
+            .unwrap_or_else(|| key.to_string());
+        let name = properties[&key]["name"]
+            .as_str()
+            .or_else(|| p["property_name"].as_str())
+            .or_else(|| p["name"].as_str())?;
+        let value = ["value", "final", "base"]
+            .iter()
+            .map(|k| &p[*k])
+            .find(|v| v.is_number() || v.as_str().is_some_and(|s| !s.is_empty()))?;
+        Some(json!({"name":name,"value":value}))
+    };
+    let gear = |item: &Value| {
+        let name = item["name"].as_str().filter(|s| !s.is_empty())?;
+        let subs: Vec<_> = item
+            .get("sub_property")
+            .into_iter()
+            .chain(
+                item[if game == "gi" {
+                    "sub_property_list"
+                } else {
+                    "properties"
+                }]
+                .as_array()
+                .into_iter()
+                .flatten(),
+            )
+            .filter_map(stat)
+            .collect();
+        let main = item["main_properties"]
+            .as_array()
+            .and_then(|a| a.first())
+            .unwrap_or(&item["main_property"]);
+        let refinement = match game {
+            "sr" => "rank",
+            "zz" => "star",
+            _ => "affix_level",
+        };
+        let slot = match game {
+            "zz" => item["equipment_type"].as_u64().map(|n| format!("{n} 号位")),
+            "sr" => item["pos"].as_u64().and_then(|n| {
+                ["", "头部", "手部", "躯干", "脚部", "位面球", "连结绳"]
+                    .get(n as usize)
+                    .map(|s| s.to_string())
+            }),
+            _ => item["pos_name"].as_str().map(str::to_owned),
+        };
+        let set = item["set"]["name"]
+            .as_str()
+            .or_else(|| item["set_name"].as_str())
+            .or_else(|| item["equip_suit"]["name"].as_str());
+        Some(
+            json!({"id":item["id"].as_u64(),"name":name,"icon":item["icon"].as_str(),"level":item["level"].as_u64(),
+            "rarity":rarity(item),"refinement":item[refinement].as_u64(),
+            "slot":slot,"set":set,"main":stat(main),"subs":subs}),
+        )
+    };
+    let weapon = gear(&row[if game == "sr" { "equip" } else { "weapon" }]);
+    let pieces = row[if game == "zz" { "equip" } else { "relics" }].as_array();
+    let ornaments = row["ornaments"].as_array().filter(|_| game == "sr");
+    let relics = pieces.or(ornaments).map(|_| {
+        pieces
+            .into_iter()
+            .flatten()
+            .chain(ornaments.into_iter().flatten())
+            .filter_map(gear)
+            .collect::<Vec<_>>()
+    });
+    let stats: Vec<_> = row[if game == "gi" {
+        "selected_properties"
+    } else {
+        "properties"
+    }]
+    .as_array()
+    .into_iter()
+    .flatten()
+    .filter_map(stat)
+    .collect();
+    let skills: Vec<_> = row["skill_list"].as_array().into_iter().flatten().filter_map(|s|{
+        Some(json!({"group":s["group"].as_u64()?,"level":s["level"].as_u64()?,"name":s["name"].as_str()}))
+    }).collect();
+    json!({"weapon":weapon,"relics":relics,"stats":stats,"skills":skills})
+}
+
+fn merge_details(roster: &mut [Value], data: &Value) -> usize {
+    for row in data["list"].as_array().into_iter().flatten() {
+        let base = row.get("base").unwrap_or(row);
+        let Some(id) = character_id(base) else {
+            continue;
+        };
+        let Some(c) = roster.iter_mut().find(|c| c["id"] == id) else {
+            continue;
+        };
+        if c["icon"].is_null() {
+            c["icon"] = json!(base["icon"].as_str());
+        }
+        c["detail"] = equipment_details("gi", row, &data["property_map"]);
+    }
+    roster.iter().filter(|c| c["detail"].is_object()).count()
+}
+
 fn summarize(game: &str, role: &Value, index: &Value, list: &Value) -> Value {
     let stats = &index["stats"];
     let first = |keys: &[&str]| keys.iter().find_map(|k| stats[*k].as_u64());
@@ -380,11 +576,13 @@ fn summarize(game: &str, role: &Value, index: &Value, list: &Value) -> Value {
         .into_iter()
         .flatten()
         .filter_map(|item| {
-            let name = ["name", "full_name", "avatar_name"]
+            let name = ["name_mi18n","name", "full_name_mi18n","full_name", "avatar_name"]
                 .iter()
                 .filter_map(|k| item[*k].as_str())
                 .find(|s| !s.is_empty())?;
             let icon = [
+                "role_square_url",
+                "hollow_icon_path",
                 "icon",
                 "avatar_icon",
                 "square_icon",
@@ -399,7 +597,12 @@ fn summarize(game: &str, role: &Value, index: &Value, list: &Value) -> Value {
             } else {
                 item["rank"].as_u64()
             };
-            Some(json!({"name":name,"icon":icon,"level":item["level"].as_u64(),"rank":rank}))
+            let mut c = json!({"id":character_id(item),"name":name,"icon":icon,"level":item["level"].as_u64(),"rank":rank,
+                "rarity":rarity(item),"friendship":item["fetter"].as_u64(),"element":item["element"].as_str(),"elementType":item["element_type"].as_u64()});
+            if game=="sr" && ["equip","relics","ornaments"].iter().any(|k|item.get(*k).is_some()) {
+                c["detail"] = equipment_details(game,item,&list["property_info"]);
+            }
+            Some(c)
         })
         .collect();
     json!({"game":game,"uid":role["game_uid"],"nickname":role["nickname"],
@@ -417,6 +620,7 @@ fn record_data(status: reqwest::StatusCode, result: Value) -> Result<Value, Stri
     match result["retcode"].as_i64() {
         Some(0) if !result["data"].is_null() => Ok(result["data"].clone()),
         Some(0) => Err("未返回数据".into()),
+        Some(-100 | -10001) => Err("登录状态失效，请点击左下角账号重新登录米游社".into()),
         Some(code) => Err(format!("米游社返回错误码 {code}")),
         None => Err("响应格式异常".into()),
     }
@@ -446,6 +650,46 @@ fn distinguishes_record_errors() {
     );
 }
 
+const ZZZ_API: &str = "https://api-takumi-record.mihoyo.com/event/game_record_zzz/api/zzz";
+pub async fn agent(window: &WebviewWindow, roles: &[Value], game: &str, cmd: &str) -> Reply<Value> {
+    let biz = match game {
+        "sr" => "hkrpg_cn",
+        "zz" => "nap_cn",
+        _ => return Err("未知游戏"),
+    };
+    let (uid, region) = binding(roles, biz)?;
+    let (expected, raw) = cmd
+        .strip_prefix("agent:")
+        .or_else(|| cmd.strip_prefix("guide:"))
+        .and_then(|s| s.split_once(':'))
+        .ok_or("缺少代理人编号")?;
+    if expected != uid {
+        return Err("账号已变更，请刷新米游社");
+    }
+    let id = raw
+        .parse::<u64>()
+        .ok()
+        .filter(|n| *n > 0)
+        .ok_or("代理人编号无效")?;
+    let url = format!("{ZZZ_API}/avatar/info?role_id={uid}&server={region}&id_list%5B%5D={id}");
+    let data = if game == "zz" && cmd.starts_with("agent:") {
+        record(window, &url, None).await
+    } else {
+        crate::official::read(window, game, uid, region, Some(id)).await
+    };
+    let data = match data {
+        Ok(data) => data,
+        Err(msg) => return Ok(json!({"msg":msg})),
+    };
+    let row = data["avatar_list"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|r| character_id(r) == Some(id))
+        .ok_or("米游社未返回该角色详情")?;
+    Ok(json!({"msg":"","payload":equipment_details(game,row,&Value::Null)}))
+}
+
 pub async fn profile(window: &WebviewWindow, game: &str, roles: &[Value]) -> Reply<Value> {
     let g = GAMES.iter().find(|g| g.id == game).ok_or("请选择游戏")?;
     let (uid, region) = binding(roles, g.biz)?;
@@ -453,12 +697,11 @@ pub async fn profile(window: &WebviewWindow, game: &str, roles: &[Value]) -> Rep
         .iter()
         .find(|r| r["game_biz"] == g.biz)
         .ok_or("未找到绑定")?;
-    let path = match game {
-        "gi" => "genshin",
-        "sr" => "hkrpg",
-        _ => "zzz",
+    let base = match game {
+        "gi" => "https://api-takumi-record.mihoyo.com/game_record/app/genshin/api",
+        "sr" => "https://api-takumi-record.mihoyo.com/game_record/app/hkrpg/api",
+        _ => ZZZ_API,
     };
-    let base = format!("https://api-takumi-record.mihoyo.com/game_record/app/{path}/api");
     let query = format!("role_id={uid}&server={region}");
     let index_result = record(window, &format!("{base}/index?{query}"), None).await;
     let list_result = if game == "gi" {
@@ -468,10 +711,36 @@ pub async fn profile(window: &WebviewWindow, game: &str, roles: &[Value]) -> Rep
             Some(json!({"role_id":uid,"server":region})),
         )
         .await
+    } else if game == "sr" {
+        record(
+            window,
+            &format!("{base}/avatar/info?{query}&need_wiki=true"),
+            None,
+        )
+        .await
     } else {
         record(window, &format!("{base}/avatar/basic?{query}"), None).await
     };
+    let mut from_page = false;
+    let list_result = if list_result.as_ref().map_or(true, |data| {
+        !["list", "avatar_list", "avatars"]
+            .iter()
+            .any(|k| data[*k].as_array().is_some_and(|a| !a.is_empty()))
+    }) {
+        match crate::official::read(window, game, uid, region, None).await {
+            Ok(data) => {
+                from_page = true;
+                Ok(data)
+            }
+            Err(msg) => Err(msg),
+        }
+    } else {
+        list_result
+    };
     let warning = match (&index_result, &list_result) {
+        (Err(_), Ok(_)) if from_page => {
+            Some("角色已通过官方养成工具同步，部分账号统计暂不可用".into())
+        }
         (Err(a), Err(b)) if a == b => Some(format!("战绩和角色获取失败，{a}")),
         (Err(a), Err(b)) => Some(format!("战绩获取失败（{a}），角色获取失败（{b}）")),
         (Err(a), _) => Some(format!("战绩获取失败，{a}")),
@@ -480,17 +749,110 @@ pub async fn profile(window: &WebviewWindow, game: &str, roles: &[Value]) -> Rep
     };
     let index = index_result.unwrap_or(Value::Null);
     let list = list_result.unwrap_or(Value::Null);
-    let payload = summarize(game, role, &index, &list);
+    let mut payload = summarize(game, role, &index, &list);
+    if from_page {
+        payload["source"] = json!("guide");
+        payload["count"] = json!(payload["characters"].as_array().unwrap().len());
+    }
+    if game == "gi" && from_page {
+        merge_details(payload["characters"].as_array_mut().unwrap(), &list);
+    } else if game == "gi" {
+        let roster = payload["characters"].as_array_mut().unwrap();
+        let ids: Vec<_> = roster.iter().filter_map(character_id).collect();
+        if !ids.is_empty() {
+            let result = record(
+                window,
+                &format!("{base}/character/detail"),
+                Some(json!({"role_id":uid,"server":region,"character_ids":ids})),
+            )
+            .await;
+            let error = match result {
+                Ok(data) => (merge_details(roster, &data) < roster.len())
+                    .then_some("部分角色详情未返回".to_string()),
+                Err(e) => Some(format!("角色详情获取失败，{e}")),
+            };
+            if let Some(reason) = error {
+                payload["detailError"] = json!(reason);
+            }
+        }
+    }
+    if let Some(reason) = &warning {
+        payload["warning"] = json!(reason);
+    }
     let msg = if let Some(reason) = warning.as_deref() {
         reason
     } else if payload["characters"].as_array().is_none_or(Vec::is_empty) {
         "已读取绑定信息，米游社未返回角色列表"
+    } else if let Some(error) = payload["detailError"].as_str() {
+        error
+    } else if from_page {
+        "角色已通过官方养成工具同步"
     } else if list.is_null() {
         "仅显示米游社战绩页返回的角色"
     } else {
         "已刷新米游社战绩"
     };
     Ok(json!({"msg":msg,"payload":payload}))
+}
+
+#[test]
+fn starrail_includes_planar_ornaments_and_light_cone() {
+    let list = json!({"property_info":{"5":{"name":"速度"}},"avatar_list":[{
+        "id":1001,"name":"测试","properties":[{"property_type":5,"final":"141"}],
+        "equip":{"name":"光锥","rank":3,"icon":"https://a.mihoyo.com/cone.png"},
+        "relics":[{"pos":1,"name":"头","properties":[{"property_type":5,"value":"2"}]}],
+        "ornaments":[{"pos":6,"name":"绳","main_property":{"property_name":"攻击力","value":"43%"}}]
+    }]});
+    let profile = summarize("sr", &Value::Null, &Value::Null, &list);
+    let d = &profile["characters"][0]["detail"];
+    assert_eq!(d["weapon"]["refinement"], 3);
+    assert_eq!(d["weapon"]["icon"], "https://a.mihoyo.com/cone.png");
+    assert_eq!(d["stats"][0]["value"], "141");
+    assert_eq!(d["relics"][0]["subs"][0]["name"], "速度");
+    assert_eq!(d["relics"][1]["slot"], "连结绳");
+    assert_eq!(d["relics"][1]["main"]["value"], "43%");
+}
+
+#[test]
+fn zzz_agent_and_discs_preserve_official_fields() {
+    let row = json!({"name_mi18n":"代理人","id":123,"rarity":"S","role_square_url":"https://a.mihoyo.com/head",
+      "properties":[{"property_name":"攻击力","base":"10","final":"12"}],
+      "weapon":{"name":"音擎","rarity":"A","star":4},
+      "equip":[{"equipment_type":5,"name":"驱动盘","equip_suit":{"name":"套装"},
+        "main_properties":[{"property_name":"生命值","base":"12%"}],
+        "properties":[{"property_name":"防御力","base":"8"}]}]});
+    let p = summarize(
+        "zz",
+        &Value::Null,
+        &Value::Null,
+        &json!({"avatar_list":[row]}),
+    );
+    assert_eq!(p["characters"][0]["icon"], "https://a.mihoyo.com/head");
+    let d = equipment_details("zz", &row, &Value::Null);
+    assert_eq!(d["weapon"]["rarity"], "A");
+    assert_eq!(d["weapon"]["refinement"], 4);
+    assert_eq!(d["stats"][0]["value"], "12");
+    assert_eq!(d["relics"][0]["slot"], "5 号位");
+    assert_eq!(d["relics"][0]["main"]["value"], "12%");
+    assert_eq!(d["relics"][0]["subs"][0]["value"], "8");
+    assert_eq!(d["relics"][0]["set"], "套装");
+}
+
+#[test]
+fn matches_equipment_by_id_and_resolves_stats() {
+    let mut roster = vec![json!({"id":1}), json!({"id":2})];
+    let data = json!({"property_map":{"9":{"name":"暴击率"}},"list":[
+        {"base":{"id":"2"},"weapon":{"name":"剑","affix_level":2,"secret":"private"},
+         "relics":[{"name":"花","main_property":{"property_type":9,"value":"3%"},
+         "sub_property_list":[{"property_type":9,"value":"2%"}]}]},
+        {"base":{"id":3},"weapon":{"name":"其他"}}]});
+    assert_eq!(merge_details(&mut roster, &data), 1);
+    assert!(roster[0]["detail"].is_null());
+    let detail = &roster[1]["detail"];
+    assert_eq!(detail["weapon"]["refinement"], 2);
+    assert_eq!(detail["relics"][0]["main"]["name"], "暴击率");
+    assert_eq!(detail["relics"][0]["subs"][0]["value"], "2%");
+    assert!(!detail.to_string().contains("private"));
 }
 
 #[test]

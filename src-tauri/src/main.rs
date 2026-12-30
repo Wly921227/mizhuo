@@ -1,10 +1,13 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod account;
+mod official;
+mod updates;
 
 use rusqlite::{params, Connection};
 use serde_json::{json, Value};
 use std::{collections::BTreeMap, sync::Mutex};
 use tauri::{Manager, WebviewWindow, WindowEvent};
+use tauri_plugin_autostart::ManagerExt;
 use tokio::sync::Mutex as AsyncMutex;
 
 struct Database(Mutex<Connection>);
@@ -30,7 +33,7 @@ impl Database {
         conn.execute_batch(
             "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
         )?;
-        conn.execute("DELETE FROM settings WHERE key IN ('snapshot','star')", [])?;
+        conn.execute("DELETE FROM settings WHERE key='snapshot'", [])?;
         Ok(Self(Mutex::new(conn)))
     }
     fn put(&self, key: &str, value: &Value) -> Reply<()> {
@@ -44,15 +47,13 @@ impl Database {
             .map_err(|_| DB_ERROR)?;
         Ok(())
     }
-    fn read(&self, snapshot: bool) -> Reply<BTreeMap<String, Value>> {
+    fn read(&self) -> Reply<BTreeMap<String, Value>> {
         let db = self.0.lock().map_err(|_| DB_ERROR)?;
         let mut query = db
-            .prepare("SELECT key,value FROM settings WHERE (key='snapshot')=?1")
+            .prepare("SELECT key,value FROM settings WHERE key!='snapshot'")
             .map_err(|_| DB_ERROR)?;
         let rows = query
-            .query_map([snapshot], |r| {
-                Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
-            })
+            .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))
             .map_err(|_| DB_ERROR)?;
         let mut values = BTreeMap::new();
         for row in rows {
@@ -69,7 +70,7 @@ async fn preferences(
     db: tauri::State<'_, Database>,
 ) -> Reply<BTreeMap<String, Value>> {
     authorize(&window)?;
-    db.read(false)
+    db.read()
 }
 #[tauri::command]
 async fn store(
@@ -82,9 +83,12 @@ async fn store(
     if !matches!(
         key.as_str(),
         "star"
+            | "giScanOwner"
             | "enabled"
             | "auto"
             | "day"
+            | "reminderDay"
+            | "signedDay"
             | "signFailed"
             | "giAchievements"
             | "zzAchievements"
@@ -113,20 +117,50 @@ async fn desktop(
                 println!("MIZHUO_READY");
                 app.exit(0);
             }
-            Ok(json!({"msg":"","payload":{"resume":account::has_session(&window)}}))
+            let (resume, id) = account::identity(&window);
+            Ok(json!({"msg":"","payload":{
+                "version":app.package_info().version.to_string(),
+                "resume":resume,
+                "accountId":id,
+                "startup":app.autolaunch().is_enabled().ok()
+            }}))
+        }
+        "startup:on" | "startup:off" => {
+            let startup = app.autolaunch();
+            let enabled = cmd == "startup:on";
+            let result = if enabled {
+                startup.enable()
+            } else {
+                startup.disable()
+            };
+            result.map_err(|_| "无法修改开机启动，请检查系统登录项权限")?;
+            if startup.is_enabled().ok() != Some(enabled) {
+                return Err("无法确认开机启动状态，请检查系统登录项");
+            }
+            Ok(json!({"msg":"","payload":{"startup":enabled}}))
+        }
+        "logout" => {
+            account::logout(&window)?;
+            *session = account::Session::default();
+            Ok(json!({"msg":"已退出米游社","payload":{"loggedOut":true}}))
         }
         "login" | "switch" => account::login(&window, cmd == "switch").await,
-        "refresh" | "status" | "sign" | "auto" => {
+        op if matches!(op, "refresh" | "status" | "sign" | "auto")
+            || (game == "zz" && op.starts_with("agent:"))
+            || op.starts_with("guide:") =>
+        {
             if app.get_webview_window("login").is_some() {
                 return Err("请先关闭登录窗口");
             }
             let roles = account::roles(&window).await?;
-            if cmd == "refresh" {
-                account::profile(&window, &game, &roles).await
-            } else {
-                session
-                    .check(&window, &roles, &selected, cmd != "status")
-                    .await
+            match op {
+                "refresh" => account::profile(&window, &game, &roles).await,
+                "status" | "sign" | "auto" => {
+                    session
+                        .check(&window, &roles, &selected, op != "status")
+                        .await
+                }
+                _ => account::agent(&window, &roles, &game, op).await,
             }
         }
         _ => Err("不支持的操作"),
@@ -135,6 +169,11 @@ async fn desktop(
 
 fn main() {
     tauri::Builder::default()
+        .plugin(
+            tauri_plugin_autostart::Builder::new()
+                .app_name("米桌")
+                .build(),
+        )
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;
@@ -149,7 +188,13 @@ fn main() {
                 window.app_handle().exit(0)
             }
         })
-        .invoke_handler(tauri::generate_handler![preferences, store, desktop])
+        .invoke_handler(tauri::generate_handler![
+            preferences,
+            store,
+            desktop,
+            updates::check_update,
+            updates::open_release
+        ])
         .run(tauri::generate_context!())
         .expect("无法启动米桌");
 }
@@ -162,7 +207,6 @@ mod tests {
         let db = Database::open(Connection::open_in_memory().unwrap()).unwrap();
         db.put("star", &json!(["gi-1"])).unwrap();
         db.put("snapshot", &json!({"角色列表":[]})).unwrap();
-        assert_eq!(db.read(false).unwrap().len(), 1);
-        assert_eq!(db.read(true).unwrap()["snapshot"]["角色列表"], json!([]));
+        assert_eq!(db.read().unwrap().len(), 1);
     }
 }

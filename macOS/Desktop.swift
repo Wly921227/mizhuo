@@ -1,4 +1,5 @@
 import Cocoa
+import ServiceManagement
 import WebKit
 
 typealias Obj = [String: Any]
@@ -62,6 +63,10 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
   func call(_ url: String, _ tag: String = "", _ body: Obj? = nil) async -> Obj {
     guard let u = URL(string: url) else { return [:] }
     var req = URLRequest(url: u, timeoutInterval: 10)
+    if u.host == "api-takumi-record.mihoyo.com" {
+      req.setValue("5", forHTTPHeaderField: "x-rpc-client_type")
+      req.setValue("zh-cn", forHTTPHeaderField: "x-rpc-language")
+    }
     if !tag.isEmpty { req.setValue(tag, forHTTPHeaderField: "x-rpc-signgame") }
     if let body {
       req.httpMethod = "POST"
@@ -138,16 +143,32 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
     login.center()
     login.makeKeyAndOrderFront(nil)
   }
+  func accountState() async -> Obj {
+    let cookies = await web.configuration.websiteDataStore.httpCookieStore.allCookies()
+      .filter { $0.domain == "mihoyo.com" || $0.domain.hasSuffix(".mihoyo.com") }
+    let signedIn = cookies.contains { ["cookie_token_v2","cookie_token","ltoken_v2","ltoken"].contains($0.name) && !$0.value.isEmpty }
+    var state: Obj = ["resume":signedIn]
+    for key in ["account_id_v2","account_id","ltuid_v2","ltuid"] {
+      if let id = cookies.first(where: { $0.name == key })?.value, UInt64(id) != nil {
+        state["accountId"] = id
+        break
+      }
+    }
+    if #available(macOS 13.0, *) { state["startup"] = SMAppService.mainApp.status == .enabled }
+    return state
+  }
   func userContentController(_ controller: WKUserContentController, didReceive m: WKScriptMessage) {
     guard m.webView === ui, m.frameInfo.isMainFrame, m.frameInfo.request.url?.isFileURL == true,
       let cmd = m.body as? String,
-      ["init", "refresh", "login", "switch", "sign", "status", "auto"].contains(cmd), !busy
+      (["init", "refresh", "login", "switch", "logout", "startup:on", "startup:off", "sign", "status", "auto"].contains(cmd)
+        || cmd.hasPrefix("agent:") || cmd.hasPrefix("guide:")), !busy
     else { return }
     busy = true
     Task {
       defer { busy = false }
       if cmd == "init" {
-        await reply(cmd, "")
+        let state = await accountState()
+        await reply(cmd, "", state)
         if CommandLine.arguments.contains("--smoke-test") {
           let result = try? await ui.evaluateJavaScript(
             "document.querySelector('h1').textContent"
@@ -155,6 +176,38 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
           print(result ?? "failed")
           fflush(stdout)
           NSApp.terminate(nil)
+        }
+        return
+      }
+      if cmd.hasPrefix("startup:") {
+        if #available(macOS 13.0, *) {
+          do {
+            let service = SMAppService.mainApp
+            let enabled = cmd == "startup:on"
+            if enabled { try service.register() } else { try await service.unregister() }
+            if (service.status == .enabled) == enabled {
+              await reply(cmd, "", ["startup":enabled])
+              return
+            }
+          } catch {}
+        }
+        await reply(cmd, "无法修改开机启动，请检查系统设置中的登录项")
+        return
+      }
+      if cmd == "logout" {
+        login.orderOut(nil)
+        web.stopLoading()
+        let store = web.configuration.websiteDataStore.httpCookieStore
+        for cookie in await store.allCookies() {
+          if ["mihoyo.com","miyoushe.com"].contains(where: { cookie.domain == $0 || cookie.domain.hasSuffix("." + $0) }) {
+            await store.deleteCookie(cookie)
+          }
+        }
+        let state = await accountState()
+        if state["resume"] as? Bool == true {
+          await reply(cmd, "未能清除本机登录，请重试")
+        } else {
+          await reply(cmd, "已退出米游社", ["loggedOut":true])
         }
         return
       }
@@ -173,7 +226,9 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
             login.orderOut(nil)
             win.makeKeyAndOrderFront(nil)
             busy = false
-            await reply(cmd, "", ["authenticated": true])
+            var state = await accountState()
+            state["authenticated"] = true
+            await reply(cmd, "", state)
             return
           }
           if !login.isVisible { break }
@@ -189,7 +244,11 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
       let current = (try? await ui.evaluateJavaScript("window.currentGame()")) as? String ?? ""
       let binding = await call("https://api-takumi.mihoyo.com/binding/api/getUserGameRolesByCookie")
       guard let roles = data(binding)?["list"] as? [Obj] else {
-        await reply(cmd, "未确认登录，请在「游戏设置」中登录米游社或检查网络。")
+        await reply(cmd, "未确认登录，请点击左下角账号登录米游社或检查网络。")
+        return
+      }
+      if cmd.hasPrefix("agent:") || cmd.hasPrefix("guide:") {
+        await agentDetail(current, cmd, roles)
         return
       }
       if cmd == "refresh" {

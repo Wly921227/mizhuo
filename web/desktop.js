@@ -6,6 +6,8 @@
     let writes = Promise.resolve();
     window.desktop = {
       values,
+      checkUpdate: login => invoke("check_update", {login}),
+      openRelease: () => invoke("open_release"),
       save(key, value) {
         values[key] = value;
         writes = writes.then(() => invoke("store", {key, value}))
@@ -17,7 +19,7 @@
           window.receive(cmd, reply.msg, reply.payload);
         } catch (error) {
           window.receive(cmd, String(error), null);
-          if (cmd === "init") window.toast("读取角色快照失败");
+          if (cmd === "init") window.toast("读取桌面设置失败");
         }
       }
     };
