@@ -71,8 +71,9 @@ jobs:
           cd packages
           test -s mizhuo-macos.zip
           test -s *.exe
+          mv -- *.exe mizhuo-windows-x64-setup.exe
           sha256sum *.zip *.exe > SHA256SUMS.txt
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "米桌 $GITHUB_REF_NAME" \
-            --notes "macOS（Apple 芯片）请下载 ZIP，Windows x64 请下载 EXE。安装包未经开发者证书签名。支持账号总览、角色、成就与签到。已知问题：原神战绩及角色接口可能返回 5003，此时仅显示绑定信息。" \
+            --notes-file "$GITHUB_WORKSPACE/docs/releases/$GITHUB_REF_NAME.md" \
             *.zip *.exe SHA256SUMS.txt
