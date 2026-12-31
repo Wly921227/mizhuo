@@ -1,0 +1,37 @@
+name: Publish verified v0.4.0 packages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-040.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v0.4.0
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = 40ea7c2aff1289b21a1424905ecb1f67aeb0b692
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52875946560
+          pattern: mizhuo-*
+          merge-multiple: true
+          path: packages
+      - name: Publish desktop packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd packages
+          test -s mizhuo-macos.zip
+          test -s *.exe
+          mv -- *.exe mizhuo-windows-x64-setup.exe
+          sha256sum *.zip *.exe > SHA256SUMS.txt
+          gh release create "v0.4.0" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "米桌 v0.4.0" \
+            --notes-file "$GITHUB_WORKSPACE/docs/releases/v0.4.0.md" \
+            *.zip *.exe SHA256SUMS.txt
