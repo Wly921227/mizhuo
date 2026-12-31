@@ -13,6 +13,9 @@ const { pathToFileURL } = require("node:url");
     await page.route("https://launcher-webstatic.mihoyo.com/**", route=>route.fulfill({
       contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'
     }));
+    await page.route("https://launcher-webstatic.mihoyo.com/face.png", route=>route.fulfill({
+      contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="80" height="120"><rect width="80" height="120" fill="teal"/></svg>'
+    }));
     await page.goto(pathToFileURL(process.cwd() + (process.argv[2] || "/web/index.html")).href);
     for (const game of ["gi","sr","zz"]) {
       assert.equal(await page.locator('#games .badge img[src^="https://launcher-webstatic.mihoyo.com/"]').count(),3);
@@ -23,26 +26,67 @@ const { pathToFileURL } = require("node:url");
       await page.evaluate(game=>receive("refresh","",{
         game, nickname:"示例", uid:"100",level:52,server:"测试",days:14,
         characters:[{name:"测试甲",level:50,icon:"https://example.org/image.png"},
-          {name:"测试乙",level:60,icon:"https://upload-bbs.mihoyo.com/test.png",
+          {name:"测试乙",level:60,icon:"https://launcher-webstatic.mihoyo.com/art.png",
+           listIcon:"https://launcher-webstatic.mihoyo.com/wide.png",portraitIcon:"https://launcher-webstatic.mihoyo.com/face.png",
            detail:game==="gi" ? {stats:[{name:"攻击力",value:"1234"}],
              weapon:{name:"测试剑",level:90,refinement:2,subs:[],icon:"https://example.org/bad.png"},
              relics:[{name:"测试花",slot:"生之花",level:20,set:"测试套装",
                main:{name:"生命值",value:"4780"},subs:[{name:"暴击率",value:"7%"}],
                icon:"https://launcher-webstatic.mihoyo.com/flower.png"}]} : {
                 stats:[],weapon:{name:"示例装备",refinement:3,subs:[],icon:"https://launcher-webstatic.mihoyo.com/gear.png"},
-                relics:[{name:"示例部件",slot:game==="sr"?"位面球":"4 号位",subs:[]}]}}],
+                relics:game==="sr" ? [{name:"示例部件",slot:"位面球",subs:[]}] : [
+                  {name:"示例部件",slot:"4 号位",level:0,subs:[]},
+                  {name:"折枝剑歌[1]",set:"折枝剑歌",slot:"1 号位",rarity:"S",level:15,
+                   main:{name:"生命值",value:"2200"},subs:[
+                     {name:"暴击率",value:"7.2%",upgrades:2},
+                     {name:"攻击力",value:19,upgrades:0},
+                     {name:"超长属性名称测试能量自动回复",value:"12%"}]}]}}],
       }),game);
       assert.equal(await page.locator(".metrics b").last().textContent(),"—");
+      async function checkAvatar(selector) {
+        const img = page.locator(selector+" .portrait img").first();
+        const agent = game==="zz";
+        assert((await img.getAttribute("src")).endsWith(agent ? (selector==="#list" ? "/wide.png" : "/face.png") : "/art.png"));
+        assert.equal(await img.evaluate(i=>getComputedStyle(i).objectFit),agent ? "contain" : "cover");
+      }
+      await checkAvatar(".preview");
       await page.click(".preview button:first-child");
       if (game==="gi") assert.match(await page.textContent("#detail"),/未返回.*装备详情/);
       assert(await page.isVisible("#side"));
       await page.click(".submenu [data-act=characters]");
       assert.equal(await page.locator("#list button").count(),2);
       assert.equal(await page.locator('img[src*="example.org"]').count(),0);
+      await checkAvatar("#list");
       await page.fill("#query","乙");
       assert.equal(await page.locator("#list button").count(),1);
       await page.click("#list button");
       assert.equal(await page.textContent("#detail h1"),"测试乙");
+      if (game==="zz") {
+        assert((await page.locator(".hero > img").getAttribute("src")).endsWith("/art.png"));
+        const cards = page.locator(".disc");
+        assert.equal(await cards.count(),2);
+        assert.match(await cards.first().innerText(),/1 号位/);
+        assert.match(await cards.last().innerText(),/Lv. 0/);
+        assert.equal(await cards.last().locator("table").count(),0);
+        assert.deepEqual(await cards.locator(".disc-count").allTextContents(),["+2","0","—"]);
+        assert.equal(await cards.locator(".disc-main strong").textContent(),"2200");
+        assert.match(await page.innerText("#detail"),/2、3、5、6 号位未返回/);
+        assert.match(await page.evaluate(()=>driveDiscs([])),/未装备/);
+        assert.match(await page.evaluate(()=>driveDiscs(null)),/未返回/);
+        for (const width of [1280,820]) {
+          await page.setViewportSize({width,height:680});
+          assert(await cards.evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth)));
+          const first = await cards.first().boundingBox(), last = await cards.last().boundingBox();
+          assert.equal(first.y===last.y,width===1280);
+        }
+        await checkAvatar("#list");
+        const face = page.locator("#list .portrait");
+        const box = await face.boundingBox();
+        assert(box.width>=2*box.height);
+        await face.locator("img").evaluate(i=>i.dispatchEvent(new Event("error")));
+        assert.equal(await face.innerHTML(),"测");
+        await page.setViewportSize({width:1280,height:720});
+      }
       if (game==="gi") {
         const panel = await page.textContent("#detail");
         for (const s of ["攻击力 1234","测试剑","精炼 2","生之花","测试套装","生命值 4780","暴击率 7%"]) assert(panel.includes(s));

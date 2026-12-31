@@ -264,6 +264,11 @@ progress { width:100%; height:12px; accent-color:var(--blue); margin:10px 0; }
 .preview button { min-width:88px; padding:6px; display:block; }
 .portrait { position:relative; margin:0 auto 10px; width:72px; height:72px; display:grid; place-items:center; color:var(--blue); font-size:24px; border-radius:20px; background:#eef3fc; overflow:hidden; }
 .portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#eef3fc; }
+.agent-avatar img {
+  object-fit: contain;
+  object-position: center;
+  padding: 5%;
+}
 .badge { position:relative; overflow:hidden; flex:none; }
 .badge img { position:absolute; inset:0; width:100%; height:100%; background:white; }
 .identity { display:flex; align-items:center; gap:3px; padding-top:4px; }
@@ -359,6 +364,14 @@ body.library { grid-template-columns:184px clamp(284px,26vw,346px) minmax(0,1fr)
 #side h2 { font-size:19px; }
 #search #query { border:0; background:transparent; }
 #list .portrait { width:48px; height:48px; border-radius:13px; margin:0; flex:none; font-size:20px; }
+#list button:has(.agent-avatar) { gap:8px; padding:8px; }
+#list .agent-avatar { width:112px; height:50px; border-radius:0; background:transparent; }
+#list .agent-avatar img { background:transparent; padding:0; object-fit:contain; }
+#list .agent-avatar:has(img) { color:transparent; }
+@media(max-width:1060px) {
+  #list .agent-avatar { width:92px; height:42px; }
+  #list button:has(.agent-avatar) { padding-inline:4px; gap:6px; }
+}
 #top { display:flex; align-items:center; gap:9px; }
 #top time { font-size:12px; color:var(--muted); }
 #top .back { display:none; }
@@ -656,3 +669,138 @@ h3 {
   .hero h1 { font-size:23px; }
   .hero > img { right:-2%; }
 }
+
+/* 绝区零驱动盘 */
+.disc-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,266px),1fr));
+  gap:12px;
+  align-items:start;
+}
+.disc {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  font-variant-numeric:tabular-nums;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.disc-head {
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+}
+.disc-head .portrait { width:42px; height:42px; border-radius:10px; font-size:17px; }
+.disc-head img { object-fit:contain; }
+.disc-head strong { display:block; font-size:15px; }
+.disc-head .item-level { color:#89571d; background:#fff4df; }
+.disc-main {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin:12px 0 6px;
+  padding:7px 10px;
+  border-radius:8px;
+  color:#126553;
+  background:#eaf7f2;
+  font-size:13px;
+  font-weight:550;
+}
+.disc-main strong { font-size:17px; white-space:nowrap; }
+.disc table { width:100%; border-collapse:collapse; font-size:13px; }
+.disc :is(th,td) { padding:4px 5px; text-align:right; font-weight:550; white-space:nowrap; }
+.disc th:first-child { text-align:left; white-space:normal; font-weight:400; }
+.disc thead th { font-size:12px; color:var(--muted); }
+.disc tr > :last-child { width:54px; text-align:center; }
+.disc tbody tr + tr { border-top:1px solid #edf1f5; }
+.disc-count { display:inline-block; min-width:32px; color:var(--muted); font-size:12px; line-height:20px; }
+.disc-count.raised { border-radius:6px; background:#eaf0ff; color:#3155ae; font-weight:650; }
+
+/* 绝区零内置攻略 */
+.guide-switch:not([hidden]), .guide-options, .guide-team {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.guide-switch { margin-top:18px; }
+.guide-switch button, .guide-options button {
+  flex:1;
+  justify-content:center;
+  background:#f0f4f9;
+  color:#4b5b75;
+  border-radius:10px;
+  padding:9px 12px;
+}
+.guide-options button { display:block; line-height:1.6; }
+.guide-options button small { display:block; color:inherit; font-weight:400; }
+.guide-switch [aria-pressed=true], .guide-options [aria-pressed=true] {
+  background:#146b5c;
+  color:white;
+}
+.guide-card {
+  margin-top:12px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:clamp(12px,2vw,20px);
+  font-size:13px;
+}
+.guide-heading { display:flex; align-items:center; justify-content:space-between; }
+.guide-heading strong { font-size:17px; }
+.guide-card table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; margin-top:10px; }
+.guide-card :is(th,td) { text-align:right; padding:9px 3px; border-bottom:1px solid var(--line); }
+.guide-card th:first-child { text-align:left; }
+.guide-card th small { display:block; }
+.guide-card thead th { color:var(--muted); font-weight:500; font-size:12px; }
+.guide-card td:last-child { color:var(--muted); font-weight:600; }
+.guide-card td.below { color:#ae4819; }
+.guide-card td.met { color:#116e54; }
+.reference-only tr > :is(:nth-child(2),:last-child) { display:none; }
+.guide-card p { color:#52647b; font-size:13px; line-height:1.6; margin:9px 0; }
+.guide-card h4 { font-size:15px; margin:18px 0 8px; }
+.guide-team { align-items:center; color:var(--muted); margin-top:6px; }
+.guide-team span { background:#f2f5fa; color:#314965; padding:6px 10px; border-radius:7px; }
+.guide-team .self { color:#116e54; background:#e6f6ef; font-weight:600; }
+.guide-card footer { margin-top:16px; color:var(--muted); font-size:12px; }
+
+/* 绝区零养成检查 */
+#side:has(.check-tools) #tabs { padding-block:8px; border:0; }
+#check-controls:not(:empty) { padding:0 13px 10px; border-bottom:1px solid var(--line); }
+.check-tools, .check-keys { display:flex; gap:5px; margin-bottom:7px; }
+.check-tools select {
+  flex:1; min-width:0; border:1px solid #d9e2ee; border-radius:8px;
+  padding:6px; font:inherit; font-size:12px; background:white; color:#394e69;
+}
+.check-keys button { flex:1; font-size:12px; padding:5px 2px; color:#52647d; background:#f2f5fa; border-radius:7px; }
+.check-keys button[aria-pressed=true] { color:white; background:#ac4321; }
+#coverage { font-size:11px; display:block; text-align:center; color:#60708b; }
+#list button.rated { display:grid; grid-template-columns:auto minmax(0,1fr) auto; row-gap:4px; }
+.check-badges { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:4px; }
+.check-badges span,.check-report b {
+  font-size:11px; font-weight:550; border-radius:5px; padding:2px 6px;
+  color:#57677e; background:#edf1f6;
+}
+.check-badges .check-fail,.check-report .check-fail { color:#a43414; background:#ffeadf; }
+.check-badges .check-pass,.check-report .check-pass { color:#10624e; background:#ddf6ec; }
+.check-badges .check-partial { color:#835500; background:#fff2cf; }
+.check-report { margin:12px 0; padding:10px 14px; background:white; border:1px solid var(--line); border-radius:12px; }
+.character-detail .check-report summary { margin:0; font-weight:600; font-size:13px; color:#354663; }
+.check-report .check-badges { display:inline-flex; margin-left:6px; vertical-align:middle; }
+.check-report > div { display:flex; gap:10px; align-items:baseline; margin-top:9px; font-size:13px; }
+.check-report b { flex:none; min-width:52px; text-align:center; }
+.check-report small { display:block; margin-top:10px; }
+
+/* 星穹铁道行迹、遗器与位面饰品 */
+.rail-traces { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:8px; }
+.rail-traces div { background:white; border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; }
+.rail-traces .priority { background:#f4edff; border-color:#ddcff1; color:#67389a; }
+.rail-traces strong { display:block; font-size:18px; }
+.rail-set { display:flex; gap:12px; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--line); }
+.rail-relics .disc tr > :last-child { width:auto; text-align:right; }
+.rail-relics .disc-main { background:#f4edff; color:#633a92; }
+.rail-relics .disc-main strong { white-space:normal; text-align:right; }
+main.sr :is(.guide-switch,.guide-options) [aria-pressed=true] { background:#684195; }
+main.sr .guide-team .self { color:#633a92; background:#f4edff; }

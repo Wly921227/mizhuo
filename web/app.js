@@ -101,8 +101,11 @@ function officialImage(link) {
   } catch {}
   return src ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(src)}" alt="">` : "";
 }
-function portrait(c) {
-  return `<span class="portrait" aria-hidden="true">${esc(c.name[0])}${officialImage(c.icon)}</span>`;
+function portrait(c, character = false, list = false) {
+  const agent = character && game === "zz";
+  const wide = agent && list && officialImage(c.listIcon || c.icon);
+  const image = wide || (agent && officialImage(c.portraitIcon)) || officialImage(c.icon);
+  return `<span class="portrait${agent ? " agent-avatar" : ""}" aria-hidden="true">${esc(c.name[0])}${image}</span>`;
 }
 document.addEventListener("error",e => {
   if (e.target.matches?.(".portrait img,.badge img,.hero img")) e.target.remove();
@@ -163,6 +166,53 @@ function equipment(item, weapon = false) {
     ${item.level != null ? `<span class="item-level">${weapon ? "Lv. " : "+"}${esc(item.level)}</span>` : ""}</article>`;
 }
 
+function relicCard(item) {
+  const subs = item.subs || [];
+  const meta = [item.slot || "槽位未知", rarityLabel(item.rarity)].filter(Boolean);
+  const main = item.main;
+  const rows = subs.map(s=>{
+    const count = s.upgrades;
+    const known = Number.isInteger(count) && count >= 0 && count <= 5;
+    const label = known ? (count ? "+"+count : "0") : "—";
+    return `<tr><th scope="row">${esc(s.name)}</th><td>${esc(s.value)}</td>
+      ${game==="sr" ? "" : `<td><span class="disc-count${known && count ? " raised" : ""}" title="${known ? "强化 "+count+" 次" : "未返回强化次数"}">${label}</span></td>`}</tr>`;
+  }).join("");
+  return `<article class="gear disc">
+    <div class="disc-head">${portrait(item)}<div>
+      <small>${meta.map(esc).join(" · ")}</small>
+      <strong title="${esc(item.name)}">${esc(item.set || item.name)}</strong></div>
+      ${item.level != null ? `<span class="item-level">Lv. ${esc(item.level)}</span>` : ""}</div>
+    ${main || rows ? `<div class="disc-main"><span>${esc(main?.name || "主词条未返回")}</span><strong>${esc(main?.value ?? "—")}</strong></div>
+      ${rows ? `<table><thead><tr><th>副词条</th><th>数值</th>${game==="sr" ? "" : "<th>强化</th>"}</tr></thead><tbody>${rows}</tbody></table>` :
+        "<small>副词条未返回</small>"}` : ""}
+  </article>`;
+}
+
+function railRelics(items) {
+  if (!items) return "<p>未返回遗器信息</p>";
+  if (!items.length) return "<p>未装备遗器或位面饰品</p>";
+  const groups=[["遗器",["头部","手部","躯干","脚部"]],["位面饰品",["位面球","连结绳"]]];
+  const known=groups.flatMap(([,slots])=>slots);
+  const rest=items.filter(r=>!known.includes(r.slot));
+  const grid=list=>`<div class="disc-grid rail-relics">${list.map(relicCard).join("")}</div>`;
+  return groups.map(([name,slots])=>{
+    const pieces=slots.flatMap(slot=>items.filter(r=>r.slot===slot));
+    const missing=slots.filter(slot=>!pieces.some(r=>r.slot===slot));
+    return `<h4>${name} · ${pieces.length}/${slots.length}</h4>${grid(pieces)}
+      ${missing.length ? `<small>${missing.join("、")}未返回装备信息</small>` : ""}`;
+  }).join("")+(rest.length ? "<h4>槽位未知</h4>"+grid(rest) : "");
+}
+
+function driveDiscs(discs) {
+  if (!discs) return "<p>未返回驱动盘信息</p>";
+  if (!discs.length) return "<p>未装备驱动盘</p>";
+  const slot = disc => Number(/^([1-6])\s*号位$/.exec(disc.slot)?.[1] || 7);
+  const sorted = [...discs].sort((a,b)=>slot(a)-slot(b));
+  const missing = [1,2,3,4,5,6].filter(n=>!discs.some(d=>slot(d)===n));
+  return `<div class="disc-grid">${sorted.map(relicCard).join("")}</div>
+    ${missing.length ? `<small>${missing.join("、")} 号位未返回装备信息</small>` : ""}`;
+}
+
 const favorites = new Set(load("star",[]));
 const favoriteKey = c => game+"-"+(c.id ?? c.name);
 const pinned = c => favorites.has(favoriteKey(c));
@@ -213,23 +263,35 @@ function attributes(d) {
   return `<div class="title"><h3>角色属性</h3><small>${d.localStats ? "本机读屏记录" : ""}</small></div>
     ${group(first)}${more.length ? `<details><summary>详细信息 · 进阶与元素属性</summary>${group(more)}</details>` : ""}`;
 }
+function relicSection(items,name,cached) {
+  if (game==="sr") return railRelics(items);
+  const incomplete=game==="gi" && items?.length && !items.some(r=>r.main || r.subs.length);
+  const note=cached ? "本机读屏 · "+cached+" 件" : incomplete ? "暂无匹配的主副词条" : "";
+  const count=items ? items.length+" / "+(game==="gi" ? 5 : 6) : "";
+  const title=`<div class="title"><h3>${name} <small>${count}</small></h3><small>${note}</small></div>`;
+  if (game==="zz") return title+driveDiscs(items);
+  const cards=items?.length ? items.map(r=>equipment(r)).join("") :
+    `<p>${items ? "未装备"+name : "未返回"+name+"信息"}</p>`;
+  return title+`<div class="grid">${cards}</div>`;
+}
+
 function showCharacter(c, error = "") {
   const [weapon,pieces] = gearNames[game];
   const d = c.detail;
-  let html = hero(c);
+  const guides = game==="sr" ? window.railGuides : game==="zz" ? window.agentGuides : null;
+  const guide = guides?.match(c);
+  const report = d && guides?.report ? guides.report(c) : "";
+  let html = hero(c) + report + (guide ? '<div id="guide-view"></div>' : "");
   if (d) {
     const cached = d.relics?.filter(r=>r.local).length;
     if (game === "gi" && profiles.gi.detailError && (!d.stats.length || !d.relics?.length ||
         d.relics.some(r=>!r.main || !r.subs.length))) {
       html += `<p role="alert">${esc(profiles.gi.detailError)}，可刷新米游社重试。</p>`;
     }
-    html += `${attributes(d)}
-      ${talents(d.skills)}
+    html += `${guide ? "" : attributes(d)}
+      ${game==="sr" ? (guides?.traces?.(guide,d.skills) || "") : game==="gi" ? talents(d.skills) : ""}
       <div class="title"><h3>${weapon}</h3></div>${d.weapon ? equipment(d.weapon,true) : `<p>未返回${weapon}信息</p>`}
-      <div class="title"><h3>${pieces} <small>${d.relics ? d.relics.length+" / "+(game==="gi"?5:6) : ""}</small></h3>
-        <small>${cached ? "本机读屏 · "+cached+" 件" : game==="gi" && d.relics?.length && !d.relics.some(r=>r.main || r.subs.length) ? "暂无匹配的主副词条" : ""}</small></div>
-      <div class="grid">${d.relics?.length ? d.relics.map(r=>equipment(r)).join("") :
-        `<p>${d.relics ? "未装备"+pieces : "未返回"+pieces+"信息"}</p>`}</div>`;
+      ${relicSection(d.relics,pieces,cached)}`;
   } else if ((game === "zz" || (game === "sr" && profiles.sr.source === "guide")) && bridge && c.id && !error && !busy) {
     const cmd = `${profiles[game].source === "guide" ? "guide" : "agent"}:${profiles[game].uid}:${c.id}`;
     pendingAgent = {cmd,c,game};
@@ -240,6 +302,7 @@ function showCharacter(c, error = "") {
   }
   if (d && profiles[game].source === "guide") html += game === "gi" ? "<small>角色名单来自官方养成计算器。</small>" : "<small>装备清单来自官方养成工具。</small>";
   $("#detail").innerHTML = html;
+  if (guide) guides.mount($("#guide-view"),guide,c);
   $("#pin").onclick = () => {
     if (pinned(c)) favorites.delete(favoriteKey(c));
     else favorites.add(favoriteKey(c));
@@ -261,12 +324,68 @@ function summary(profile) {
     </section>
     <div class="metrics">${metrics.map(([name,n])=>`<div><small>${name}</small><b>${esc(n ?? "—")}</b></div>`).join("")}</div>
     <section><div class="title"><h2>角色</h2><button data-act="characters">查看全部 ›</button></div>
-    ${profile?.characters.length ? `<div class="preview">${profile.characters.slice(0,7).map((c,i)=>`<button data-character="${i}">${portrait(c)}${esc(c.name)}</button>`).join("")}</div>` :
+    ${profile?.characters.length ? `<div class="preview">${profile.characters.slice(0,7).map((c,i)=>`<button data-character="${i}">${portrait(c,true)}${esc(c.name)}</button>`).join("")}</div>` :
       '<p>暂无米游社角色数据</p>'}</section>
     <section><div class="title"><h2>成就</h2><button data-act="achievements">全成就列表 ›</button></div>
       <p>本机手动记录　${done.size} / ${goals.size || "—"}</p>
       <progress max="${goals.size || 1}" value="${done.size}" aria-label="本机成就"></progress>
       <small>本机勾选进度与米游社成就总数分别统计。</small></section>`;
+}
+
+function setupChecks(rows,guides,refresh) {
+  const {evaluate,labels,badges}=guides;
+  const host=$("#check-controls");
+  host.innerHTML=`<div class="check-tools">
+    <select aria-label="养成筛选" id="check-state">
+      <option value="all">全部状态</option><option value="fail">仅未达标</option>
+      <option value="pending">待检查</option><option value="partial">资料不全</option>
+      <option value="missing">暂无标准</option><option value="pass">已达标</option>
+    </select>
+    <select aria-label="角色排序" id="check-sort">
+      <option value="default">默认排序</option><option value="issues">未达标优先</option>
+      <option value="level">等级优先</option>
+    </select></div>
+    <div class="check-keys">${Object.entries(labels).map(([key,name])=>
+      `<button data-issue="${key}" aria-pressed="false" title="筛选${name}未达标的角色">${name}</button>`).join("")}</div>
+    <small id="coverage"></small>`;
+  const state=$("#check-state"), sort=$("#check-sort");
+  const keys=new Set();
+  const update=()=>{ $("#list").scrollTop=0; refresh(); };
+  state.onchange=()=>{
+    keys.clear();
+    host.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",false));
+    update();
+  };
+  sort.onchange=update;
+  host.onclick=e=>{
+    const key=e.target.dataset.issue;
+    if (!key) return;
+    if (keys.has(key)) keys.delete(key); else keys.add(key);
+    e.target.setAttribute("aria-pressed",keys.has(key));
+    state.value=keys.size ? "fail" : "all";
+    update();
+  };
+  let results;
+  return {
+    apply(matches) {
+      results=new Map(rows.map(c=>[c,evaluate(c)]));
+      const complete=rows.filter(c=>results.get(c).complete).length;
+      $("#coverage").textContent=`已获取详情 ${rows.filter(c=>c.detail).length}/${rows.length} · 可完整判断 ${complete}/${rows.length}`;
+      const filtered=matches.filter(c=>{
+        const r=results.get(c);
+        if (state.value==="fail") return r.issues.some(k=>!keys.size || keys.has(k));
+        if (state.value==="missing") return r.missing;
+        return state.value==="all" || state.value===r.status;
+      });
+      const level=(a,b)=>(b.level||0)-(a.level||0) || (a.id||0)-(b.id||0);
+      if (sort.value==="issues") {
+        const rank=c=>results.get(c).issues.length || (results.get(c).complete ? 0 : -1);
+        filtered.sort((a,b)=>rank(b)-rank(a) || level(a,b));
+      } else if (sort.value==="level") filtered.sort(level);
+      return filtered;
+    },
+    badges:c=>badges(results.get(c))
+  };
 }
 
 function characters(profile) {
@@ -275,29 +394,37 @@ function characters(profile) {
   $("main").insertAdjacentHTML("beforebegin",`<div id="side">
     <header><h2>角色库</h2><span id="count"></span></header>
     <div id="search">${icon("search")}<input type="search" id="query" aria-label="搜索角色、武器或装备" placeholder="搜索角色、武器或装备"></div>
-    <div id="tabs"></div><div id="list"></div></div>`);
+    <div id="tabs"></div><div id="check-controls"></div><div id="list"></div></div>`);
   $("main").innerHTML = `<div id="top"><button class="back" aria-label="返回列表">${icon("back")}</button>
     <time>${rows.length ? "已拥有清单 · "+esc(profile.synced) : "暂无角色数据"}</time>
     ${bridge ? `<button data-act="refresh">${icon("refresh")}刷新角色</button>` : ""}</div>
     <article id="detail" class="character-detail"></article>`;
   $("#top .back").onclick = ()=>document.body.classList.remove("focus");
-  function filter() {
+  const guides=game==="sr" ? window.railGuides : game==="zz" ? window.agentGuides : null;
+  const checks=guides?.evaluate && setupChecks(rows,guides,()=>filter(false));
+  function filter(display=true,keepDetail=false) {
     const q = $("#query").value.trim().toLowerCase();
-    const matches = rows.filter(c=>(mode!=="fav" || pinned(c)) &&
+    let matches = rows.filter(c=>(mode!=="fav" || pinned(c)) &&
       [c.name,c.detail?.weapon?.name,...(c.detail?.relics||[]).map(r=>r.name)].join(" ").toLowerCase().includes(q));
     if (mode==="level") matches.sort((a,b)=>b.level-a.level || b.rank-a.rank);
-    const active = matches.find(c=>selection[game]===c) || matches[0];
-    selection[game] = active;
+    if (checks) matches=checks.apply(matches);
+    const active = matches.find(c=>selection[game]===c) || (display ? matches[0] : null);
+    if (!keepDetail) selection[game] = active;
     $("#count").textContent = matches.length;
-    $("#tabs").innerHTML = [["all","全部"],["fav","收藏"],["level","等级优先"]].map(([key,label])=>
+    const tabs=[["all","全部"],["fav","收藏"]];
+    if (!checks) tabs.push(["level","等级优先"]);
+    $("#tabs").innerHTML = tabs.map(([key,label])=>
       `<button data-mode="${key}" class="${key===mode?"on":""}">${label}</button>`).join("");
-    $("#list").innerHTML = matches.map(c=>`<button data-character="${rows.indexOf(c)}" class="${active===c?"on":""}">
-      ${portrait(c)}<span class="grow"><b>${esc(c.name)}${pinned(c)?" ★":""}</b>
+    const scroll=$("#list").scrollTop;
+    $("#list").innerHTML = matches.map(c=>`<button data-character="${rows.indexOf(c)}" class="${checks ? "rated " : ""}${active===c?"on":""}">
+      ${portrait(c,true,true)}<span class="grow"><b>${esc(c.name)}${pinned(c)?" ★":""}</b>
       <small>${esc(c.detail?.weapon?.name || (c.rank!=null ? games[game][1]+" "+c.rank : "装备未知"))}</small></span>
-      <span class="lv">Lv. ${esc(c.level ?? "—")}</span></button>`).join("") ||
-      `<p class="empty">${q ? "没有匹配的角色" : mode==="fav" ? "点击角色旁的星标收藏" : "暂无角色，请刷新米游社数据。"}</p>`;
+      <span class="lv">Lv. ${esc(c.level ?? "—")}</span>${checks ? checks.badges(c) : ""}</button>`).join("") ||
+      `<p class="empty">${q || (checks && rows.length) ? "没有匹配的角色" : mode==="fav" ? "点击角色旁的星标收藏" : "暂无角色，请刷新米游社数据。"}</p>`;
+    $("#list").scrollTop=scroll;
+    if (keepDetail || (!display && active)) { lock(); return; }
     if (!active) {
-      $("#detail").innerHTML = '<div class="empty">没有可展示的角色</div>';
+      $("#detail").innerHTML = `<div class="empty">${matches.length ? "请选择角色查看详情" : "没有可展示的角色"}</div>`;
       document.body.classList.remove("focus");
     } else if (!matchMedia("(max-width:720px)").matches || document.body.classList.contains("focus")) {
       showCharacter(active);
@@ -311,7 +438,8 @@ function characters(profile) {
     $("#list").scrollTop=0;
     filter();
   };
-  $("#query").oninput = filter;
+  $("#query").oninput = ()=>filter();
+  if (checks) $("#list").refreshChecks=()=>filter(false,true);
   filter();
 }
 
@@ -343,6 +471,7 @@ function modal(title, html) {
   if (!$("#modal").open) $("#modal").showModal();
 }
 function toast(s) {
+  if (!s) return;
   const o = $("output");
   o.hidden = false;
   o.textContent = s;
@@ -386,9 +515,12 @@ window.receive = (cmd, msg, payload) => {
     const {c,game:requested} = pendingAgent;
     pendingAgent = null;
     if (!profiles[requested]?.characters.includes(c)) return;
-    if (payload) c.detail = payload;
-    if (page==="characters" && game===requested && selection[game]) {
+    if (payload) { c.detail = payload; delete c.detailError; }
+    else c.detailError=msg || "未返回角色详情";
+    if (page==="characters" && game===requested) {
       const active=selection[game];
+      $("#list").refreshChecks?.();
+      if (!active) return;
       const row=$(`#list [data-character="${profiles[game].characters.indexOf(c)}"] small`);
       if (row && payload?.weapon) row.textContent=payload.weapon.name;
       showCharacter(active,active===c && !payload ? msg || "未返回角色详情" : "");
@@ -612,6 +744,11 @@ document.addEventListener("click", (e) => {
       $("main").scrollTop=0;
     }
     showCharacter(c);
+    const key=e.target.dataset.check;
+    if (key && $(".check-report")) {
+      $(".check-report").open=true;
+      $(`[data-reason="${key}"]`)?.scrollIntoView({block:"nearest"});
+    }
   }
   if (d.game && !busy) {
     game = d.game;
@@ -628,7 +765,7 @@ document.addEventListener("click", (e) => {
 window.currentGame = () => game;
 matchMedia("(max-width:720px)").addEventListener("change",e=>{
   document.body.classList.remove("focus");
-  if (!e.matches && page==="characters") $("#query").oninput();
+  if (!e.matches && page==="characters" && !$("#detail .hero")) $("#query").oninput();
 });
 let pendingDay;
 function todayInChina() {

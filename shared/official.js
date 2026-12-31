@@ -53,17 +53,17 @@
     const w = data.equipment?.equipment;
     const equipped = data.relics_v2?.dress_relics;
     if (!data.is_login || (!w && !Array.isArray(equipped))) return;
-    const equip = w && {name:w.item_name,level:integer(w.cur_level),icon:w.item_url,rarity:integer(w.rarity)};
+    const equip = w && {id:integer(w.item_id),name:w.item_name,rank:integer(w.rank),level:integer(w.cur_level),icon:w.item_url,rarity:integer(w.rarity)};
     const positions = {HEAD:1,HAND:2,BODY:3,FOOT:4,SIDEBALL:5,ROPE:6};
     const relics = equipped?.map(r=>({
       name:r.item_name || r.set_name,icon:r.icon_url,level:integer(r.level),rarity:integer(r.rarity),
       set_name:r.set_name,pos:positions[r.body_type] ?? integer(r.body_type),
-      main_property:{property_name:"主属性",value:r.main_property_name}
+      main_property:r.main_property ?? {property_name:"主属性",value:r.main_property_name},properties:r.properties
     }));
     const properties = data.avatar_property_v2?.flatMap(group=>group.values.map(p=>({
       property_name:p.name,final:p.cur_num_display || p.cur_num
     })));
-    result = {avatar_list:[{id:agent,equip,relics,properties}]};
+    result = {avatar_list:[{id:agent,equip,relics,properties,skills:data.skills}]};
   }
 
   function zenless(data) {
@@ -74,7 +74,8 @@
       return;
     }
     const row = data.list.find(a=>Number(a.avatar?.id) === agent && !a.teaser?.is_teaser);
-    if (row) result = {avatar_list:[{id:agent,properties:row.avatar.properties,weapon:row.weapon,equip:row.equip}]};
+    if (row) result = {avatar_list:[{id:agent,properties:row.avatar.properties,weapon:row.weapon,equip:row.equip,
+      skills:row.skills ?? row.avatar.skills ?? row.skill_list ?? row.avatar.skill_list}]};
   }
 
   const matches = raw => raw?.split("?")[0] === api;

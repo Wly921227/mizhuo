@@ -30,7 +30,13 @@ private func equipmentDetails(_ game: String, _ row: Obj, _ properties: Obj) -> 
     result["main"] = main.flatMap(stat)
     var subs = item[game == "gi" ? "sub_property_list" : "properties"] as? [Obj] ?? []
     if let sub = item["sub_property"] as? Obj { subs.insert(sub, at: 0) }
-    result["subs"] = subs.compactMap(stat)
+    result["subs"] = subs.compactMap { property -> Obj? in
+      guard var sub = stat(property) else { return nil }
+      if game == "zz", let raw = property["add"], let count = UInt(String(describing: raw)) {
+        sub["upgrades"] = count
+      }
+      return sub
+    }
     return result
   }
   var detail: Obj = [:]
@@ -137,6 +143,11 @@ extension Desktop {
           c["id"] = recordID(row)
           c["icon"] = ["role_square_url","hollow_icon_path","icon","avatar_icon","square_icon","image_url","icon_url"]
             .compactMap { row[$0] as? String }.first { $0.hasPrefix("https://") }
+          if game == "zz" {
+            if let url = row["hollow_icon_path"] as? String, url.hasPrefix("https://") { c["listIcon"] = url }
+            c["portraitIcon"] = ["role_square_url","square_icon","avatar_icon","icon"]
+              .compactMap { row[$0] as? String }.first { $0.hasPrefix("https://") }
+          }
           c["rarity"] = row["rarity"]
           c["element"] = row["element"]
           c["elementType"] = row["element_type"]

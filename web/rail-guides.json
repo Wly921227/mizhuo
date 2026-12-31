@@ -1,0 +1,7984 @@
+{
+  "schemaVersion": 2,
+  "revision": 1,
+  "game": "sr",
+  "level": 80,
+  "ratingEnabled": true,
+  "gameVersion": "4.7",
+  "checks": {
+    "engineLevel": 80,
+    "discLevel": 15,
+    "skillLevel": 8
+  },
+  "teams": {
+    "20-30-67-86": [
+      "黄泉",
+      "椒丘",
+      "佩拉",
+      "砂金"
+    ],
+    "21-63-91-102": [
+      "阿格莱雅",
+      "星期日",
+      "知更鸟",
+      "藿藿"
+    ],
+    "22-85-99-122": [
+      "星神★阿哈",
+      "银狼LV.999",
+      "爻光",
+      "真珠"
+    ],
+    "23-64-106-117": [
+      "那刻夏",
+      "大黑塔",
+      "缇宝",
+      "风堇"
+    ],
+    "24-40-45-100": [
+      "Archer",
+      "花火",
+      "赛飞儿",
+      "丹恒•腾荒"
+    ],
+    "25-63-102-108": [
+      "银枝",
+      "星期日",
+      "停云",
+      "藿藿"
+    ],
+    "26-37-54-108": [
+      "阿兰",
+      "停云",
+      "布洛妮娅",
+      "杰帕德"
+    ],
+    "27-30-49-91": [
+      "不死途",
+      "飞霄",
+      "知更鸟",
+      "砂金"
+    ],
+    "28-32-34-70": [
+      "艾丝妲",
+      "卡芙卡",
+      "黑天鹅",
+      "白露"
+    ],
+    "29-45-47-102": [
+      "耀嘉音",
+      "艾莲",
+      "星期日",
+      "丹恒•腾荒"
+    ],
+    "30-49-91-110": [
+      "砂金",
+      "飞霄",
+      "知更鸟",
+      "托帕&账账"
+    ],
+    "31-85-99-122": [
+      "砂金•戏浪",
+      "银狼LV.999",
+      "爻光",
+      "真珠"
+    ],
+    "28-32-68-108": [
+      "白露",
+      "景元",
+      "停云",
+      "艾丝妲"
+    ],
+    "34-63-65-70": [
+      "黑天鹅",
+      "卡芙卡",
+      "海瑟音",
+      "藿藿"
+    ],
+    "35-37-64-117": [
+      "刃",
+      "布洛妮娅",
+      "缇宝",
+      "风堇"
+    ],
+    "36-37-53-93": [
+      "波提欧",
+      "布洛妮娅",
+      "阮•梅",
+      "加拉赫"
+    ],
+    "38-42-64-77": [
+      "遐蝶",
+      "长夜月",
+      "昔涟",
+      "风堇"
+    ],
+    "39-45-87-102": [
+      "刻律德菈",
+      "白厄",
+      "星期日",
+      "丹恒•腾荒"
+    ],
+    "20-30-40-67": [
+      "赛飞儿",
+      "黄泉",
+      "椒丘",
+      "砂金"
+    ],
+    "41-75-91-108": [
+      "克拉拉",
+      "停云",
+      "知更鸟",
+      "玲可"
+    ],
+    "28-43-83-108": [
+      "丹恒",
+      "停云",
+      "艾丝妲",
+      "娜塔莎"
+    ],
+    "44-74-100-108": [
+      "丹恒•饮月",
+      "花火",
+      "停云",
+      "罗刹"
+    ],
+    "30-46-91-110": [
+      "真理医生",
+      "托帕&账账",
+      "知更鸟",
+      "砂金"
+    ],
+    "48-85-113-122": [
+      "绯英",
+      "爻光",
+      "开拓者·欢愉",
+      "真珠"
+    ],
+    "50-72-93-105": [
+      "流萤",
+      "大丽花",
+      "阮•梅",
+      "灵砂"
+    ],
+    "52-96-98-100": [
+      "符玄",
+      "希儿",
+      "花火",
+      "银狼"
+    ],
+    "50-53-93-114": [
+      "加拉赫",
+      "流萤",
+      "开拓者·同谐",
+      "阮•梅"
+    ],
+    "54-86-108-121": [
+      "杰帕德",
+      "彦卿",
+      "停云",
+      "佩拉"
+    ],
+    "29-45-55-90": [
+      "吉尔伽美什",
+      "远坂凛",
+      "耀嘉音",
+      "丹恒•腾荒"
+    ],
+    "34-56-63-70": [
+      "桂乃芬",
+      "卡芙卡",
+      "黑天鹅",
+      "藿藿"
+    ],
+    "44-57-74-108": [
+      "寒鸦",
+      "丹恒•饮月",
+      "停云",
+      "罗刹"
+    ],
+    "30-59-60-91": [
+      "黑塔",
+      "姬子",
+      "知更鸟",
+      "砂金"
+    ],
+    "61-72-105-109": [
+      "姬子•启行",
+      "大丽花",
+      "忘归人",
+      "灵砂"
+    ],
+    "28-62-83-108": [
+      "虎克",
+      "停云",
+      "艾丝妲",
+      "娜塔莎"
+    ],
+    "64-66-106-117": [
+      "翡翠",
+      "大黑塔",
+      "缇宝",
+      "风堇"
+    ],
+    "63-68-102-108": [
+      "景元",
+      "星期日",
+      "停云",
+      "藿藿"
+    ],
+    "37-64-69-86": [
+      "镜流",
+      "布洛妮娅",
+      "佩拉",
+      "风堇"
+    ],
+    "63-70-73-95": [
+      "卢卡",
+      "卡芙卡",
+      "桑博",
+      "藿藿"
+    ],
+    "41-76-86-108": [
+      "三月七·存护",
+      "克拉拉",
+      "停云",
+      "佩拉"
+    ],
+    "30-49-78-91": [
+      "三月七·巡猎",
+      "飞霄",
+      "知更鸟",
+      "砂金"
+    ],
+    "53-79-86-100": [
+      "米沙",
+      "花火",
+      "佩拉",
+      "加拉赫"
+    ],
+    "20-30-80-86": [
+      "千冶•刃",
+      "黄泉",
+      "佩拉",
+      "砂金"
+    ],
+    "30-49-81-91": [
+      "貊泽",
+      "飞霄",
+      "知更鸟",
+      "砂金"
+    ],
+    "64-82-102-117": [
+      "万敌",
+      "星期日",
+      "缇宝",
+      "风堇"
+    ],
+    "85-99-113-122": [
+      "真珠",
+      "银狼LV.999",
+      "爻光",
+      "开拓者·欢愉"
+    ],
+    "52-88-98-100": [
+      "青雀",
+      "花火",
+      "银狼",
+      "符玄"
+    ],
+    "72-89-105-109": [
+      "乱破",
+      "大丽花",
+      "忘归人",
+      "灵砂"
+    ],
+    "20-45-80-92": [
+      "知更鸟•晴歌",
+      "黄泉",
+      "千冶•刃",
+      "丹恒•腾荒"
+    ],
+    "63-91-94-102": [
+      "Saber",
+      "星期日",
+      "知更鸟",
+      "藿藿"
+    ],
+    "34-63-70-95": [
+      "桑博",
+      "卡芙卡",
+      "黑天鹅",
+      "藿藿"
+    ],
+    "64-97-106-117": [
+      "希露瓦",
+      "大黑塔",
+      "缇宝",
+      "风堇"
+    ],
+    "85-101-113-122": [
+      "火花",
+      "爻光",
+      "开拓者·欢愉",
+      "真珠"
+    ],
+    "53-93-103-114": [
+      "素裳",
+      "阮•梅",
+      "开拓者·同谐",
+      "加拉赫"
+    ],
+    "28-83-108-112": [
+      "开拓者·毁灭",
+      "停云",
+      "艾丝妲",
+      "娜塔莎"
+    ],
+    "20-67-86-115": [
+      "开拓者·存护",
+      "黄泉",
+      "佩拉",
+      "椒丘"
+    ],
+    "38-64-116-117": [
+      "开拓者·记忆",
+      "遐蝶",
+      "缇宝",
+      "风堇"
+    ],
+    "20-30-67-118": [
+      "瓦尔特",
+      "黄泉",
+      "椒丘",
+      "砂金"
+    ],
+    "53-93-114-120": [
+      "雪衣",
+      "阮•梅",
+      "开拓者·同谐",
+      "加拉赫"
+    ],
+    "44-74-100-123": [
+      "驭空",
+      "丹恒•饮月",
+      "花火",
+      "罗刹"
+    ],
+    "63-91-108-124": [
+      "云璃",
+      "停云",
+      "知更鸟",
+      "藿藿"
+    ]
+  },
+  "guides": [
+    {
+      "id": 1308,
+      "otherIds": [],
+      "name": "黄泉",
+      "aliases": [],
+      "build": "虚无 · 黄泉",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2900,
+            3200
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            80,
+            90
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            160,
+            180
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23024,
+          "name": "行于流逝的岸",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21061,
+          "name": "假日浴场大冒险",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "20-30-67-86"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/acheron"
+      ],
+      "traces": [
+        {
+          "id": 1308001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1308002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1308003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1308004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "晨昏交界的翔鹰",
+      "planarSet": "出云显世与高天神国",
+      "keySkill": 1308003,
+      "note": "速度可选基础速度或 134 档，按队伍拉条安排。"
+    },
+    {
+      "id": 1402,
+      "otherIds": [],
+      "name": "阿格莱雅",
+      "aliases": [],
+      "build": "记忆 · 阿格莱雅",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            1900,
+            2200
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            80,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            100,
+            140
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23036,
+          "name": "将光阴织成黄金",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21052,
+          "name": "多流汗，少流泪",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "21-63-91-102"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/aglaea"
+      ],
+      "traces": [
+        {
+          "id": 1402001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1402002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1402003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1402004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1402301,
+          "name": "忆灵技",
+          "goal": 5
+        },
+        {
+          "id": 1402302,
+          "name": "忆灵天赋",
+          "goal": 5
+        }
+      ],
+      "relicSet": "凯歌祝捷的英豪",
+      "planarSet": "奇想蕉乐园",
+      "keySkill": 1402001,
+      "note": "优先培养普攻。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1511,
+      "otherIds": [],
+      "name": "星神★阿哈",
+      "aliases": [],
+      "build": "欢愉 · 星神★阿哈",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 150,
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 140,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23065,
+          "name": "当第一声「阿哈」响起",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21064,
+          "name": "菇菇嘎嘎历险记",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "22-85-99-122"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/aha"
+      ],
+      "traces": [
+        {
+          "id": 1511001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1511002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1511003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1511004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1511420,
+          "name": "欢愉技",
+          "goal": 8
+        }
+      ],
+      "relicSet": "戏梦点星的伶人",
+      "planarSet": "神的瞬息欢愉",
+      "keySkill": 1511004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1405,
+      "otherIds": [],
+      "name": "那刻夏",
+      "aliases": [],
+      "build": "智识 · 那刻夏",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2600,
+            3000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            90,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            100,
+            120
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23041,
+          "name": "生命当付之一炬",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 22004,
+          "name": "宇宙大生意",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "23-64-106-117"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/anaxa"
+      ],
+      "traces": [
+        {
+          "id": 1405001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1405002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1405003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1405004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "星如我见的领航员",
+      "planarSet": "出云显世与高天神国",
+      "keySkill": 1405002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1015,
+      "otherIds": [],
+      "name": "Archer",
+      "aliases": [],
+      "build": "巡猎 · Archer",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2800,
+            3200
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            140,
+            180
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23056,
+          "name": "一场谎言的终幕",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21062,
+          "name": "于那终点再见",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "24-40-45-100"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/archer"
+      ],
+      "traces": [
+        {
+          "id": 1015001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1015002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1015003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1015004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "星如我见的领航员",
+      "planarSet": "天国@直播间",
+      "keySkill": 1015002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1302,
+      "otherIds": [],
+      "name": "银枝",
+      "aliases": [],
+      "build": "智识 · 银枝",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2600,
+            3000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            75,
+            80
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            150,
+            160
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23037,
+          "name": "向着不可追问处",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21034,
+          "name": "今日亦是和平的一日",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "25-63-102-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/argenti"
+      ],
+      "traces": [
+        {
+          "id": 1302001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1302002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1302003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1302004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "识海迷坠的学者",
+      "planarSet": "停转的萨尔索图",
+      "keySkill": 1302003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1008,
+      "otherIds": [],
+      "name": "阿兰",
+      "aliases": [],
+      "build": "毁灭 · 阿兰",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2400,
+            2800
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            60,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            120,
+            140
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 24000,
+          "name": "记一位星神的陨落",
+          "stars": 5,
+          "rarity": 5
+        },
+        {
+          "id": 21012,
+          "name": "秘密誓心",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "26-37-54-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/arlan"
+      ],
+      "traces": [
+        {
+          "id": 1008001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1008002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1008003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1008004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "识海迷坠的学者",
+      "planarSet": "繁星竞技场",
+      "keySkill": 1008002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1504,
+      "otherIds": [],
+      "name": "不死途",
+      "aliases": [],
+      "build": "巡猎 · 不死途",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": 3000,
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            100,
+            150
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23056,
+          "name": "一场谎言的终幕",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21062,
+          "name": "于那终点再见",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "27-30-49-91"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/ashveil"
+      ],
+      "traces": [
+        {
+          "id": 1504001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1504002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1504003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1504004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "毁烬焚骨的大公",
+      "planarSet": "千星荟萃之城",
+      "keySkill": 1504002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1009,
+      "otherIds": [],
+      "name": "艾丝妲",
+      "aliases": [],
+      "build": "同谐 · 艾丝妲",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 21018,
+          "name": "舞！舞！舞！",
+          "stars": 5,
+          "rarity": 4
+        },
+        {
+          "id": 20012,
+          "name": "轮契",
+          "stars": 5,
+          "rarity": 3
+        }
+      ],
+      "teamIds": [
+        "28-32-34-70"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/asta"
+      ],
+      "traces": [
+        {
+          "id": 1009001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1009002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1009003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1009004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "骇域漫游的信使",
+      "planarSet": "生命的翁瓦克",
+      "keySkill": 1009004,
+      "note": "速度可按队伍选择 134、143 或 160 档。"
+    },
+    {
+      "id": 1515,
+      "otherIds": [],
+      "name": "耀嘉音",
+      "aliases": [],
+      "build": "同谐 · 耀嘉音",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 160,
+          "required": true
+        },
+        {
+          "stat": "攻击力",
+          "value": [
+            2500,
+            3500
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23067,
+          "name": "闪亮如她",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21018,
+          "name": "舞！舞！舞！",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "29-45-47-102"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/astra-yao"
+      ],
+      "traces": [
+        {
+          "id": 1515001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1515002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1515003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1515004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "贪噬禁果的异端",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1515003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1304,
+      "otherIds": [],
+      "name": "砂金",
+      "aliases": [],
+      "build": "存护 · 砂金",
+      "targets": [
+        {
+          "stat": "防御力",
+          "value": 4000,
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            60,
+            90
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            110,
+            170
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23023,
+          "name": "命运从未公平",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21053,
+          "name": "愿旅途永远坦然",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "30-49-91-110"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/aventurine"
+      ],
+      "traces": [
+        {
+          "id": 1304001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1304002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1304003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1304004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "自匿星芒的隐士",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1304002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1513,
+      "otherIds": [],
+      "name": "砂金•戏浪",
+      "aliases": [],
+      "build": "欢愉 · 砂金•戏浪",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 160,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 120,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23064,
+          "name": "向浪花掷下盛夏",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21065,
+          "name": "今日好手气",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "31-85-99-122"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/aventurine-waveflair"
+      ],
+      "traces": [
+        {
+          "id": 1513001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1513002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1513003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1513004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1513420,
+          "name": "欢愉技",
+          "goal": 8
+        }
+      ],
+      "relicSet": "闪耀功勋的魔法少女",
+      "planarSet": "零号关卡朋克洛德",
+      "keySkill": 1513420,
+      "note": "优先培养欢愉技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1211,
+      "otherIds": [],
+      "name": "白露",
+      "aliases": [],
+      "build": "丰饶 · 白露",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            5600,
+            6400
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23017,
+          "name": "惊魂夜",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21000,
+          "name": "一场术后对话",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "28-32-68-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/bailu"
+      ],
+      "traces": [
+        {
+          "id": 1211001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1211002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1211003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1211004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "烈阳惊雷的女武神",
+      "planarSet": "不老者的仙舟",
+      "keySkill": 1211004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1307,
+      "otherIds": [],
+      "name": "黑天鹅",
+      "aliases": [],
+      "build": "虚无 · 黑天鹅",
+      "targets": [
+        {
+          "stat": "效果命中",
+          "value": 120,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "攻击力",
+          "value": 3100,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23022,
+          "name": "重塑时光之忆",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21008,
+          "name": "猎物的视线",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "34-63-65-70"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/black-swan"
+      ],
+      "traces": [
+        {
+          "id": 1307001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1307002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1307003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1307004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11307001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11307002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11307003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11307004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "幽锁深牢的系囚",
+      "planarSet": "沉欢醉饮的海隅",
+      "keySkill": 1307004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1205,
+      "otherIds": [],
+      "name": "刃",
+      "aliases": [],
+      "build": "毁灭 · 刃",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            6000,
+            7200
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            80,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            150,
+            180
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 135,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23009,
+          "name": "到不了的彼岸",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21012,
+          "name": "秘密誓心",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "35-37-64-117"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/blade"
+      ],
+      "traces": [
+        {
+          "id": 1205001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1205002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1205003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1205004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11205001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11205002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11205003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11205004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "宝命长存的莳者",
+      "planarSet": "谧宁拾骨地",
+      "keySkill": 1205001,
+      "note": "优先培养普攻。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1315,
+      "otherIds": [],
+      "name": "波提欧",
+      "aliases": [],
+      "build": "巡猎 · 波提欧",
+      "targets": [
+        {
+          "stat": "击破特攻",
+          "value": [
+            260,
+            340
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 145,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23027,
+          "name": "驶向第二次生命",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21047,
+          "name": "黑夜如影随行",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "36-37-53-93"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/boothill"
+      ],
+      "traces": [
+        {
+          "id": 1315001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1315002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1315003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1315004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "荡除蠹灾的铁骑",
+      "planarSet": "盗贼公国塔利亚",
+      "keySkill": 1315004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1101,
+      "otherIds": [],
+      "name": "布洛妮娅",
+      "aliases": [],
+      "build": "同谐 · 布洛妮娅",
+      "targets": [
+        {
+          "stat": "暴击伤害",
+          "value": [
+            175,
+            210
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23034,
+          "name": "回到大地的飞行",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21025,
+          "name": "过往未来",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "35-37-64-117"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/bronya"
+      ],
+      "traces": [
+        {
+          "id": 1101001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1101002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1101003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1101004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "重循苦旅的司铎",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1101002,
+      "note": "常规拉条玩法可比主输出慢 1 至 2 点速度。"
+    },
+    {
+      "id": 1407,
+      "otherIds": [],
+      "name": "遐蝶",
+      "aliases": [],
+      "build": "记忆 · 遐蝶",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            7000,
+            8000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            80,
+            100
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            200,
+            220
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23040,
+          "name": "让告别，更美一些",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21057,
+          "name": "花儿不会忘记",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "38-42-64-77"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/castorice"
+      ],
+      "traces": [
+        {
+          "id": 1407001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1407002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1407003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1407004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1407301,
+          "name": "忆灵技",
+          "goal": 5
+        },
+        {
+          "id": 1407302,
+          "name": "忆灵天赋",
+          "goal": 5
+        }
+      ],
+      "relicSet": "哀歌覆国的诗人",
+      "planarSet": "谧宁拾骨地",
+      "keySkill": 1407301,
+      "note": "低速方案注意遐蝶的速度上限，暴击率需计入套装。"
+    },
+    {
+      "id": 1412,
+      "otherIds": [],
+      "name": "刻律德菈",
+      "aliases": [],
+      "build": "同谐 · 刻律德菈",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": 4000,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 140,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23048,
+          "name": "金血铭刻的时代",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 22005,
+          "name": "永远的迷境饭",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "39-45-87-102"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/cerydra"
+      ],
+      "traces": [
+        {
+          "id": 1412001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1412002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1412003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1412004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "重循苦旅的司铎",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1412004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1406,
+      "otherIds": [],
+      "name": "赛飞儿",
+      "aliases": [],
+      "build": "虚无 · 赛飞儿",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 170,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        },
+        {
+          "stat": "攻击力",
+          "value": [
+            2200,
+            2700
+          ],
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击率",
+          "value": 50,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23043,
+          "name": "谎言在风中飘扬",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21015,
+          "name": "决心如汗珠般闪耀",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "20-30-40-67"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/cipher"
+      ],
+      "traces": [
+        {
+          "id": 1406001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1406002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1406003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1406004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "骇域漫游的信使（2 件混搭）",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1406004,
+      "note": "170 为战斗中速度，攻击和双暴按副输出玩法选取。"
+    },
+    {
+      "id": 1107,
+      "otherIds": [],
+      "name": "克拉拉",
+      "aliases": [],
+      "build": "毁灭 · 克拉拉",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            3200,
+            3600
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            60,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            120,
+            140
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23044,
+          "name": "黎明恰如此燃烧",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 23030,
+          "name": "落日时起舞",
+          "stars": 1,
+          "rarity": 5
+        }
+      ],
+      "teamIds": [
+        "41-75-91-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/clara"
+      ],
+      "traces": [
+        {
+          "id": 1107001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1107002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1107003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1107004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "哀歌覆国的诗人",
+      "planarSet": "奔狼的都蓝王朝",
+      "keySkill": 1107004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1415,
+      "otherIds": [],
+      "name": "昔涟",
+      "aliases": [],
+      "build": "记忆 · 昔涟",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": 5000,
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 50,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            100,
+            160
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 180,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23052,
+          "name": "爱如此刻永恒",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 23042,
+          "name": "愿虹光永驻天空",
+          "stars": 1,
+          "rarity": 5
+        }
+      ],
+      "teamIds": [
+        "38-42-64-77"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/cyrene"
+      ],
+      "traces": [
+        {
+          "id": 1415001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1415002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1415003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1415004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1415301,
+          "name": "忆灵技",
+          "goal": 5
+        },
+        {
+          "id": 1415302,
+          "name": "忆灵天赋",
+          "goal": 5
+        }
+      ],
+      "relicSet": "骇域漫游的信使（2 件混搭）",
+      "planarSet": "生命的翁瓦克",
+      "keySkill": 1415301,
+      "note": "优先培养忆灵技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1002,
+      "otherIds": [],
+      "name": "丹恒",
+      "aliases": [],
+      "build": "巡猎 · 丹恒",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2100,
+            2500
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            65,
+            75
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            130,
+            150
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23001,
+          "name": "于夜色中",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21010,
+          "name": "论剑",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "28-43-83-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/dan-heng"
+      ],
+      "traces": [
+        {
+          "id": 1002001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1002002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1002003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1002004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "死水深潜的先驱",
+      "planarSet": "繁星竞技场",
+      "keySkill": 1002002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1213,
+      "otherIds": [],
+      "name": "丹恒•饮月",
+      "aliases": [],
+      "build": "毁灭 · 丹恒•饮月",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2200,
+            2600
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            75,
+            85
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            145,
+            165
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23066,
+          "name": "雨天请勿排班",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 23015,
+          "name": "比阳光更明亮的",
+          "stars": 1,
+          "rarity": 5
+        }
+      ],
+      "teamIds": [
+        "44-74-100-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/imbibitor-lunae"
+      ],
+      "traces": [
+        {
+          "id": 1213001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1213002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1213003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1213004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "贪噬禁果的异端",
+      "planarSet": "天国@直播间",
+      "keySkill": 1213001,
+      "note": "优先培养普攻。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1414,
+      "otherIds": [],
+      "name": "丹恒•腾荒",
+      "aliases": [],
+      "build": "存护 · 丹恒•腾荒",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            3000,
+            4000
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23051,
+          "name": "纵然山河万程",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21053,
+          "name": "愿旅途永远坦然",
+          "stars": 1,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "39-45-87-102"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/dan-heng-permansor-terrae"
+      ],
+      "traces": [
+        {
+          "id": 1414001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1414002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1414003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1414004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "自匿星芒的隐士",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1414002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1305,
+      "otherIds": [],
+      "name": "真理医生",
+      "aliases": [],
+      "build": "巡猎 · 真理医生",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2700,
+            3100
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            90,
+            100
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            180,
+            200
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23020,
+          "name": "纯粹思维的洗礼",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21003,
+          "name": "唯有沉默",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "30-46-91-110"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/dr-ratio"
+      ],
+      "traces": [
+        {
+          "id": 1305001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1305002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1305003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1305004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "死水深潜的先驱",
+      "planarSet": "奔狼的都蓝王朝",
+      "keySkill": 1305004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1514,
+      "otherIds": [],
+      "name": "艾莲",
+      "aliases": [],
+      "build": "毁灭 · 艾莲",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": 2500,
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 150,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23066,
+          "name": "雨天请勿排班",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 23062,
+          "name": "所见即我",
+          "stars": 1,
+          "rarity": 5
+        }
+      ],
+      "teamIds": [
+        "29-45-47-102"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/ellen"
+      ],
+      "traces": [
+        {
+          "id": 1514001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1514002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1514003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1514004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "贪噬禁果的异端",
+      "planarSet": "奇想蕉乐园",
+      "keySkill": 1514001,
+      "note": "优先培养普攻。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1505,
+      "otherIds": [],
+      "name": "绯英",
+      "aliases": [],
+      "build": "欢愉 · 绯英",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 134,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 220,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23058,
+          "name": "邂逅于下一个花季",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21065,
+          "name": "今日好手气",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "48-85-113-122"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/evanescia"
+      ],
+      "traces": [
+        {
+          "id": 1505001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1505002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1505003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1505004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1505420,
+          "name": "欢愉技",
+          "goal": 8
+        }
+      ],
+      "relicSet": "闪耀功勋的魔法少女",
+      "planarSet": "零号关卡朋克洛德",
+      "keySkill": 1505004,
+      "note": "按队友与增益选择基础速度或 134 档。"
+    },
+    {
+      "id": 1220,
+      "otherIds": [],
+      "name": "飞霄",
+      "aliases": [],
+      "build": "巡猎 · 飞霄",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2700,
+            3300
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            85,
+            95
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            134,
+            154
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23031,
+          "name": "我将，巡征追猎",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21010,
+          "name": "论剑",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "30-49-91-110"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/feixiao"
+      ],
+      "traces": [
+        {
+          "id": 1220001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1220002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1220003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1220004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "风举云飞的勇烈",
+      "planarSet": "奔狼的都蓝王朝",
+      "keySkill": 1220003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1310,
+      "otherIds": [],
+      "name": "流萤",
+      "aliases": [],
+      "build": "毁灭 · 流萤",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 157,
+          "required": true
+        },
+        {
+          "stat": "击破特攻",
+          "value": 300,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23025,
+          "name": "梦应归于何处",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21042,
+          "name": "铭记于心的约定",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "50-72-93-105"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/firefly"
+      ],
+      "traces": [
+        {
+          "id": 1310001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1310002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1310003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1310004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11310001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11310002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11310003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11310004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "荡除蠹灾的铁骑",
+      "planarSet": "劫火莲灯铸炼宫",
+      "keySkill": 1310003,
+      "note": "击破与速度受队友和波次影响，请结合实际循环。"
+    },
+    {
+      "id": 1208,
+      "otherIds": [],
+      "name": "符玄",
+      "aliases": [],
+      "build": "存护 · 符玄",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            6500,
+            8000
+          ],
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "防御力",
+          "value": [
+            1400,
+            1600
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23011,
+          "name": "她已闭上双眼",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21002,
+          "name": "余生的第一天",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "52-96-98-100"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/fu-xuan"
+      ],
+      "traces": [
+        {
+          "id": 1208001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1208002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1208003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1208004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "烈阳惊雷的女武神",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1208004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1301,
+      "otherIds": [],
+      "name": "加拉赫",
+      "aliases": [],
+      "build": "丰饶 · 加拉赫",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            4300,
+            4700
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        },
+        {
+          "stat": "击破特攻",
+          "value": 60,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23032,
+          "name": "唯有香如故",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21021,
+          "name": "等价交换",
+          "stars": 1,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "50-53-93-114"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/gallagher"
+      ],
+      "traces": [
+        {
+          "id": 1301001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1301002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1301003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1301004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "烈阳惊雷的女武神",
+      "planarSet": "劫火莲灯铸炼宫",
+      "keySkill": 1301004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1104,
+      "otherIds": [],
+      "name": "杰帕德",
+      "aliases": [],
+      "build": "存护 · 杰帕德",
+      "targets": [
+        {
+          "stat": "防御力",
+          "value": [
+            2400,
+            2900
+          ],
+          "required": true
+        },
+        {
+          "stat": "生命值",
+          "value": [
+            3000,
+            3500
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 21053,
+          "name": "愿旅途永远坦然",
+          "stars": 5,
+          "rarity": 4
+        },
+        {
+          "id": 21002,
+          "name": "余生的第一天",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "54-86-108-121"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/gepard"
+      ],
+      "traces": [
+        {
+          "id": 1104001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1104002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1104003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1104004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "自匿星芒的隐士",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1104003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1509,
+      "otherIds": [],
+      "name": "吉尔伽美什",
+      "aliases": [],
+      "build": "毁灭 · 吉尔伽美什",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            3000,
+            3500
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            90,
+            100
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 120,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23062,
+          "name": "所见即我",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21058,
+          "name": "一行往日的血",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "29-45-55-90"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/gilgamesh"
+      ],
+      "traces": [
+        {
+          "id": 1509001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1509002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1509003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1509004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "繁星璀璨的天才",
+      "planarSet": "寰宇生研院",
+      "keySkill": 1509004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1210,
+      "otherIds": [],
+      "name": "桂乃芬",
+      "aliases": [],
+      "build": "虚无 · 桂乃芬",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2600,
+            3000
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": 67,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23043,
+          "name": "谎言在风中飘扬",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21015,
+          "name": "决心如汗珠般闪耀",
+          "stars": 1,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "34-56-63-70"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/guinaifen"
+      ],
+      "traces": [
+        {
+          "id": 1210001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1210002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1210003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1210004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "骇域漫游的信使（2 件混搭）",
+      "planarSet": "不老者的仙舟",
+      "keySkill": 1210002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1215,
+      "otherIds": [],
+      "name": "寒鸦",
+      "aliases": [],
+      "build": "同谐 · 寒鸦",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": [
+            165,
+            175
+          ],
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 21018,
+          "name": "舞！舞！舞！",
+          "stars": 5,
+          "rarity": 4
+        },
+        {
+          "id": 20012,
+          "name": "轮契",
+          "stars": 5,
+          "rarity": 3
+        }
+      ],
+      "teamIds": [
+        "44-57-74-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/hanya"
+      ],
+      "traces": [
+        {
+          "id": 1215001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1215002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1215003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1215004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "骇域漫游的信使",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1215003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1013,
+      "otherIds": [],
+      "name": "黑塔",
+      "aliases": [],
+      "build": "智识 · 黑塔",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2000,
+            2400
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            65,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            130,
+            150
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23010,
+          "name": "拂晓之前",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21020,
+          "name": "天才们的休憩",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "30-59-60-91"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/herta"
+      ],
+      "traces": [
+        {
+          "id": 1013001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1013002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1013003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1013004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "毁烬焚骨的大公",
+      "planarSet": "无主荒星茨冈尼亚",
+      "keySkill": 1013002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1003,
+      "otherIds": [],
+      "name": "姬子",
+      "aliases": [],
+      "build": "智识 · 姬子",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2500,
+            2900
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            65,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            130,
+            140
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23010,
+          "name": "拂晓之前",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21020,
+          "name": "天才们的休憩",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "30-59-60-91"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/himeko"
+      ],
+      "traces": [
+        {
+          "id": 1003001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1003002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1003003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1003004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "毁烬焚骨的大公",
+      "planarSet": "无主荒星茨冈尼亚",
+      "keySkill": 1003002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1510,
+      "otherIds": [],
+      "name": "姬子•启行",
+      "aliases": [],
+      "build": "智识 · 姬子•启行",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            3500,
+            4000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 100,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23060,
+          "name": "当一颗星照亮夜空",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21034,
+          "name": "今日亦是和平的一日",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "61-72-105-109"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/himeko-nova"
+      ],
+      "traces": [
+        {
+          "id": 1510001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1510002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1510003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1510004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "星如我见的领航员",
+      "planarSet": "坠星启航地",
+      "keySkill": 1510004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1109,
+      "otherIds": [],
+      "name": "虎克",
+      "aliases": [],
+      "build": "毁灭 · 虎克",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2400,
+            2800
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            60,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            120,
+            140
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 24000,
+          "name": "记一位星神的陨落",
+          "stars": 5,
+          "rarity": 5
+        },
+        {
+          "id": 21026,
+          "name": "汪！散步时间！",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "28-62-83-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/hook"
+      ],
+      "traces": [
+        {
+          "id": 1109001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1109002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1109003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1109004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "死水深潜的先驱",
+      "planarSet": "苍穹战线格拉默",
+      "keySkill": 1109002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1217,
+      "otherIds": [],
+      "name": "藿藿",
+      "aliases": [],
+      "build": "丰饶 · 藿藿",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            5600,
+            6400
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23017,
+          "name": "惊魂夜",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21000,
+          "name": "一场术后对话",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "34-63-65-70"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/huohuo"
+      ],
+      "traces": [
+        {
+          "id": 1217001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1217002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1217003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1217004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11217001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11217002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11217003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11217004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "烈阳惊雷的女武神",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1217003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1409,
+      "otherIds": [],
+      "name": "风堇",
+      "aliases": [],
+      "build": "记忆 · 风堇",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            4300,
+            5000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            100,
+            120
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 200,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23042,
+          "name": "愿虹光永驻天空",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21054,
+          "name": "故事的下一页",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "38-42-64-77"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/hyacine"
+      ],
+      "traces": [
+        {
+          "id": 1409001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1409002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1409003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1409004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1409301,
+          "name": "忆灵技",
+          "goal": 5
+        },
+        {
+          "id": 1409302,
+          "name": "忆灵天赋",
+          "goal": 5
+        }
+      ],
+      "relicSet": "烈阳惊雷的女武神",
+      "planarSet": "渊思寂虑的巨树",
+      "keySkill": 1409003,
+      "note": "200 为战斗内速度，队友或技能加速单独计算。"
+    },
+    {
+      "id": 1410,
+      "otherIds": [],
+      "name": "海瑟音",
+      "aliases": [],
+      "build": "虚无 · 海瑟音",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            3000,
+            3500
+          ],
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": 120,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23047,
+          "name": "海洋为何而歌",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21008,
+          "name": "猎物的视线",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "34-63-65-70"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/hysilens"
+      ],
+      "traces": [
+        {
+          "id": 1410001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1410002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1410003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1410004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "幽锁深牢的系囚",
+      "planarSet": "沉欢醉饮的海隅",
+      "keySkill": 1410003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1314,
+      "otherIds": [],
+      "name": "翡翠",
+      "aliases": [],
+      "build": "智识 · 翡翠",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2700,
+            3000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            75,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            100,
+            120
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23028,
+          "name": "偏偏希望无价",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21034,
+          "name": "今日亦是和平的一日",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "64-66-106-117"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/jade"
+      ],
+      "traces": [
+        {
+          "id": 1314001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1314002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1314003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1314004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "哀歌覆国的诗人",
+      "planarSet": "出云显世与高天神国",
+      "keySkill": 1314004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1218,
+      "otherIds": [],
+      "name": "椒丘",
+      "aliases": [],
+      "build": "虚无 · 椒丘",
+      "targets": [
+        {
+          "stat": "效果命中",
+          "value": 140,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "攻击力",
+          "value": 4000,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23029,
+          "name": "那无数个春天",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21008,
+          "name": "猎物的视线",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "20-30-67-86"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/jiaoqiu"
+      ],
+      "traces": [
+        {
+          "id": 1218001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1218002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1218003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1218004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "晨昏交界的翔鹰",
+      "planarSet": "生命的翁瓦克",
+      "keySkill": 1218004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1204,
+      "otherIds": [],
+      "name": "景元",
+      "aliases": [],
+      "build": "智识 · 景元",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2600,
+            3000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            90,
+            100
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            140,
+            160
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 135,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23060,
+          "name": "当一颗星照亮夜空",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21060,
+          "name": "氤氲麦香的梦",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "63-68-102-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/jing-yuan"
+      ],
+      "traces": [
+        {
+          "id": 1204001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1204002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1204003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1204004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "毁烬焚骨的大公",
+      "planarSet": "奇想蕉乐园",
+      "keySkill": 1204004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1212,
+      "otherIds": [],
+      "name": "镜流",
+      "aliases": [],
+      "build": "毁灭 · 镜流",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            6000,
+            7400
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 50,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            110,
+            150
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 135,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23039,
+          "name": "血火啊，燃烧前路",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21058,
+          "name": "一行往日的血",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "37-64-69-86"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/jingliu"
+      ],
+      "traces": [
+        {
+          "id": 1212001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1212002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1212003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1212004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11212001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11212002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11212003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11212004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "识海迷坠的学者",
+      "planarSet": "谧宁拾骨地",
+      "keySkill": 1212002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1005,
+      "otherIds": [],
+      "name": "卡芙卡",
+      "aliases": [],
+      "build": "虚无 · 卡芙卡",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2500,
+            3000
+          ],
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": 75,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 160,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 22000,
+          "name": "新手任务开始前",
+          "stars": 1,
+          "rarity": 4
+        },
+        {
+          "id": 21015,
+          "name": "决心如汗珠般闪耀",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "34-63-65-70"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/kafka"
+      ],
+      "traces": [
+        {
+          "id": 1005001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1005002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1005003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1005004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11005001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11005002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11005003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11005004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "晨昏交界的翔鹰",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1005003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1222,
+      "otherIds": [],
+      "name": "灵砂",
+      "aliases": [],
+      "build": "丰饶 · 灵砂",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2000,
+            2200
+          ],
+          "required": true
+        },
+        {
+          "stat": "击破特攻",
+          "value": 100,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": [
+            151,
+            160
+          ],
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23032,
+          "name": "唯有香如故",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21021,
+          "name": "等价交换",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "50-72-93-105"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/lingsha"
+      ],
+      "traces": [
+        {
+          "id": 1222001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1222002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1222003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1222004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "荡除蠹灾的铁骑",
+      "planarSet": "亚空异容所",
+      "keySkill": 1222003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1111,
+      "otherIds": [],
+      "name": "卢卡",
+      "aliases": [],
+      "build": "虚无 · 卢卡",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2400,
+            2800
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": 67,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23043,
+          "name": "谎言在风中飘扬",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21001,
+          "name": "晚安与睡颜",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "63-70-73-95"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/luka"
+      ],
+      "traces": [
+        {
+          "id": 1111001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1111002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1111003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1111004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "幽锁深牢的系囚",
+      "planarSet": "沉欢醉饮的海隅",
+      "keySkill": 1111002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1203,
+      "otherIds": [],
+      "name": "罗刹",
+      "aliases": [],
+      "build": "丰饶 · 罗刹",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2400,
+            2600
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23008,
+          "name": "棺的回响",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21014,
+          "name": "此时恰好",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "44-74-100-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/luocha"
+      ],
+      "traces": [
+        {
+          "id": 1203001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1203002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1203003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1203004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "烈阳惊雷的女武神",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1203004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1110,
+      "otherIds": [],
+      "name": "玲可",
+      "aliases": [],
+      "build": "丰饶 · 玲可",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            5000,
+            5700
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23017,
+          "name": "惊魂夜",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21000,
+          "name": "一场术后对话",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "41-75-91-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/lynx"
+      ],
+      "traces": [
+        {
+          "id": 1110001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1110002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1110003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1110004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "烈阳惊雷的女武神",
+      "planarSet": "不老者的仙舟",
+      "keySkill": 1110003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1001,
+      "otherIds": [],
+      "name": "三月七·存护",
+      "aliases": [],
+      "build": "存护 · 三月七·存护",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": 3000,
+          "required": true
+        },
+        {
+          "stat": "防御力",
+          "value": [
+            1800,
+            2200
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": [
+            64,
+            92
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23023,
+          "name": "命运从未公平",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21053,
+          "name": "愿旅途永远坦然",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "41-76-86-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/march-7th"
+      ],
+      "traces": [
+        {
+          "id": 1001001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1001002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1001003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1001004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "自匿星芒的隐士",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1001002,
+      "note": "按冻结流整理，纯护盾流可降低命中、提高防御。"
+    },
+    {
+      "id": 1413,
+      "otherIds": [],
+      "name": "长夜月",
+      "aliases": [],
+      "build": "记忆 · 长夜月",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            7000,
+            8000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 65,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            160,
+            180
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23049,
+          "name": "致长夜的星光",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21052,
+          "name": "多流汗，少流泪",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "38-42-64-77"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/march-7th-evernight"
+      ],
+      "traces": [
+        {
+          "id": 1413001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1413002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1413003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1413004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1413301,
+          "name": "忆灵技",
+          "goal": 5
+        },
+        {
+          "id": 1413302,
+          "name": "忆灵天赋",
+          "goal": 5
+        }
+      ],
+      "relicSet": "再创天地的救世主",
+      "planarSet": "谧宁拾骨地",
+      "keySkill": 1413003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1224,
+      "otherIds": [],
+      "name": "三月七·巡猎",
+      "aliases": [],
+      "build": "巡猎 · 三月七·巡猎",
+      "targets": [
+        {
+          "stat": "暴击率",
+          "value": [
+            75,
+            85
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            150,
+            170
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 123,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23001,
+          "name": "于夜色中",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21010,
+          "name": "论剑",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "30-49-78-91"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/march-7th-swordmaster"
+      ],
+      "traces": [
+        {
+          "id": 1224001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1224002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1224003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1224004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "野穗伴行的快枪手",
+      "planarSet": "繁星竞技场",
+      "keySkill": 1224001,
+      "note": "按双暴玩法整理，击破玩法需另配属性。"
+    },
+    {
+      "id": 1312,
+      "otherIds": [],
+      "name": "米沙",
+      "aliases": [],
+      "build": "毁灭 · 米沙",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2000,
+            2400
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            65,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            120,
+            130
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23044,
+          "name": "黎明恰如此燃烧",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21012,
+          "name": "秘密誓心",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "53-79-86-100"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/misha"
+      ],
+      "traces": [
+        {
+          "id": 1312001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1312002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1312003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1312004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "识海迷坠的学者",
+      "planarSet": "苍穹战线格拉默",
+      "keySkill": 1312003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1507,
+      "otherIds": [],
+      "name": "千冶•刃",
+      "aliases": [],
+      "build": "虚无 · 千冶•刃",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": 6000,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 130,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23059,
+          "name": "灼尽炼狱的新骸",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 22000,
+          "name": "新手任务开始前",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "20-30-80-86"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/blade-mortenax"
+      ],
+      "traces": [
+        {
+          "id": 1507001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1507002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1507003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1507004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "叩问天工的名冶",
+      "planarSet": "生命的翁瓦克",
+      "keySkill": 1507003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1223,
+      "otherIds": [],
+      "name": "貊泽",
+      "aliases": [],
+      "build": "巡猎 · 貊泽",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2400,
+            2600
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            80,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            120,
+            140
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23016,
+          "name": "烦恼着，幸福着",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21010,
+          "name": "论剑",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "30-49-81-91"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/moze"
+      ],
+      "traces": [
+        {
+          "id": 1223001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1223002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1223003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1223004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "死水深潜的先驱",
+      "planarSet": "奔狼的都蓝王朝",
+      "keySkill": 1223004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1404,
+      "otherIds": [],
+      "name": "万敌",
+      "aliases": [],
+      "build": "毁灭 · 万敌",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": 8000,
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            90,
+            100
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 160,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23039,
+          "name": "血火啊，燃烧前路",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21012,
+          "name": "秘密誓心",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "64-82-102-117"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/mydei"
+      ],
+      "traces": [
+        {
+          "id": 1404001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1404002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1404003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1404004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "识海迷坠的学者",
+      "planarSet": "谧宁拾骨地",
+      "keySkill": 1404002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1105,
+      "otherIds": [],
+      "name": "娜塔莎",
+      "aliases": [],
+      "build": "丰饶 · 娜塔莎",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            5200,
+            6100
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23017,
+          "name": "惊魂夜",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21000,
+          "name": "一场术后对话",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "28-43-83-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/natasha"
+      ],
+      "traces": [
+        {
+          "id": 1105001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1105002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1105003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1105004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "烈阳惊雷的女武神",
+      "planarSet": "不老者的仙舟",
+      "keySkill": 1105003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1503,
+      "otherIds": [],
+      "name": "真珠",
+      "aliases": [],
+      "build": "欢愉 · 真珠",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": [
+            160,
+            180
+          ],
+          "required": true
+        },
+        {
+          "stat": "效果抵抗",
+          "value": 50,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23055,
+          "name": "献给明日的色彩",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21064,
+          "name": "菇菇嘎嘎历险记",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "85-99-113-122"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/pearl"
+      ],
+      "traces": [
+        {
+          "id": 1503001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1503002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1503003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1503004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1503420,
+          "name": "欢愉技",
+          "goal": 8
+        }
+      ],
+      "relicSet": "戏梦点星的伶人",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1503420,
+      "note": "优先培养欢愉技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1106,
+      "otherIds": [],
+      "name": "佩拉",
+      "aliases": [],
+      "build": "虚无 · 佩拉",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": 67,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23043,
+          "name": "谎言在风中飘扬",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21015,
+          "name": "决心如汗珠般闪耀",
+          "stars": 1,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "20-30-67-86"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/pela"
+      ],
+      "traces": [
+        {
+          "id": 1106001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1106002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1106003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1106004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "晨昏交界的翔鹰",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1106003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1408,
+      "otherIds": [],
+      "name": "白厄",
+      "aliases": [],
+      "build": "毁灭 · 白厄",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2200,
+            2600
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            90,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            160,
+            180
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23044,
+          "name": "黎明恰如此燃烧",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21058,
+          "name": "一行往日的血",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "39-45-87-102"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/phainon"
+      ],
+      "traces": [
+        {
+          "id": 1408001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1408002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1408003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1408004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "星如我见的领航员",
+      "planarSet": "妖精织梦的乐园",
+      "keySkill": 1408002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1201,
+      "otherIds": [],
+      "name": "青雀",
+      "aliases": [],
+      "build": "智识 · 青雀",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2500,
+            2900
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            65,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            130,
+            140
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23028,
+          "name": "偏偏希望无价",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21020,
+          "name": "天才们的休憩",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "52-88-98-100"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/qingque"
+      ],
+      "traces": [
+        {
+          "id": 1201001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1201002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1201003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1201004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "哀歌覆国的诗人",
+      "planarSet": "繁星竞技场",
+      "keySkill": 1201001,
+      "note": "优先培养普攻。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1317,
+      "otherIds": [],
+      "name": "乱破",
+      "aliases": [],
+      "build": "智识 · 乱破",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": 3200,
+          "required": true
+        },
+        {
+          "stat": "击破特攻",
+          "value": [
+            160,
+            240
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": [
+            145,
+            150
+          ],
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23033,
+          "name": "忍法帖•缭乱破魔",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21045,
+          "name": "谐乐静默之后",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "72-89-105-109"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/rappa"
+      ],
+      "traces": [
+        {
+          "id": 1317001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1317002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1317003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1317004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "荡除蠹灾的铁骑",
+      "planarSet": "盗贼公国塔利亚",
+      "keySkill": 1317001,
+      "note": "优先培养普攻。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1508,
+      "otherIds": [],
+      "name": "远坂凛",
+      "aliases": [],
+      "build": "智识 · 远坂凛",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2500,
+            3000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            90,
+            100
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 120,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23061,
+          "name": "星火悄然闪耀",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21034,
+          "name": "今日亦是和平的一日",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "29-45-55-90"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/rin-tohsaka"
+      ],
+      "traces": [
+        {
+          "id": 1508001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1508002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1508003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1508004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "繁星璀璨的天才",
+      "planarSet": "梦想之地匹诺康尼",
+      "keySkill": 1508004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1309,
+      "otherIds": [],
+      "name": "知更鸟",
+      "aliases": [],
+      "build": "同谐 · 知更鸟",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            3000,
+            4400
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 120,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23026,
+          "name": "夜色流光溢彩",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 22002,
+          "name": "为了明日的旅途",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "30-49-91-110"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/robin"
+      ],
+      "traces": [
+        {
+          "id": 1309001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1309002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1309003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1309004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "野穗伴行的快枪手（2 件混搭）",
+      "planarSet": "生命的翁瓦克",
+      "keySkill": 1309003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1512,
+      "otherIds": [],
+      "name": "知更鸟•晴歌",
+      "aliases": [],
+      "build": "记忆 · 知更鸟•晴歌",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 160,
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 50,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23063,
+          "name": "你将起身歌唱",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21054,
+          "name": "故事的下一页",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "20-45-80-92"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/robin-summeretto"
+      ],
+      "traces": [
+        {
+          "id": 1512001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1512002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1512003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1512004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1512301,
+          "name": "忆灵技",
+          "goal": 5
+        },
+        {
+          "id": 1512302,
+          "name": "忆灵天赋",
+          "goal": 5
+        }
+      ],
+      "relicSet": "再创天地的救世主",
+      "planarSet": "永恒之地翁法罗斯",
+      "keySkill": 1512003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1303,
+      "otherIds": [],
+      "name": "阮•梅",
+      "aliases": [],
+      "build": "同谐 · 阮•梅",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 134,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        },
+        {
+          "stat": "击破特攻",
+          "value": 180,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23019,
+          "name": "镜中故我",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21056,
+          "name": "追逐风的时候",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "50-72-93-105"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/ruan-mei"
+      ],
+      "traces": [
+        {
+          "id": 1303001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1303002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1303003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1303004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "机心戏梦的钟表匠",
+      "planarSet": "生命的翁瓦克",
+      "keySkill": 1303003,
+      "note": "击破特攻需计入行迹加成，按队伍需求选择速度档位。"
+    },
+    {
+      "id": 1014,
+      "otherIds": [],
+      "name": "Saber",
+      "aliases": [],
+      "build": "毁灭 · Saber",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2600,
+            3000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            150,
+            180
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 135,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23045,
+          "name": "没有回报的加冕",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21058,
+          "name": "一行往日的血",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "63-91-94-102"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/saber"
+      ],
+      "traces": [
+        {
+          "id": 1014001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1014002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1014003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1014004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "恶海逐波的船长",
+      "planarSet": "寰宇生研院",
+      "keySkill": 1014003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1108,
+      "otherIds": [],
+      "name": "桑博",
+      "aliases": [],
+      "build": "虚无 · 桑博",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2800,
+            3200
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": [
+            67,
+            80
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23043,
+          "name": "谎言在风中飘扬",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21001,
+          "name": "晚安与睡颜",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "34-63-70-95"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/sampo"
+      ],
+      "traces": [
+        {
+          "id": 1108001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1108002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1108003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1108004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "幽锁深牢的系囚",
+      "planarSet": "沉欢醉饮的海隅",
+      "keySkill": 1108004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1102,
+      "otherIds": [],
+      "name": "希儿",
+      "aliases": [],
+      "build": "巡猎 · 希儿",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2900,
+            3300
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 80,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 160,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23046,
+          "name": "理想燃烧的地狱",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 23001,
+          "name": "于夜色中",
+          "stars": 1,
+          "rarity": 5
+        }
+      ],
+      "teamIds": [
+        "52-96-98-100"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/seele"
+      ],
+      "traces": [
+        {
+          "id": 1102001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1102002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1102003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1102004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11102001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11102002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11102003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11102004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "星如我见的领航员",
+      "planarSet": "繁星竞技场",
+      "keySkill": 1102002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1103,
+      "otherIds": [],
+      "name": "希露瓦",
+      "aliases": [],
+      "build": "智识 · 希露瓦",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2200,
+            2600
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            65,
+            75
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            130,
+            150
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23000,
+          "name": "银河铁道之夜",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21020,
+          "name": "天才们的休憩",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "64-97-106-117"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/serval"
+      ],
+      "traces": [
+        {
+          "id": 1103001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1103002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1103003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1103004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "死水深潜的先驱",
+      "planarSet": "苍穹战线格拉默",
+      "keySkill": 1103002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1006,
+      "otherIds": [],
+      "name": "银狼",
+      "aliases": [],
+      "build": "虚无 · 银狼",
+      "targets": [
+        {
+          "stat": "效果命中",
+          "value": [
+            50,
+            67
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 160,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23043,
+          "name": "谎言在风中飘扬",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21015,
+          "name": "决心如汗珠般闪耀",
+          "stars": 1,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "52-96-98-100"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/silver-wolf"
+      ],
+      "traces": [
+        {
+          "id": 1006001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1006002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1006003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1006004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11006001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11006002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11006003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11006004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "晨昏交界的翔鹰",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1006003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1506,
+      "otherIds": [],
+      "name": "银狼LV.999",
+      "aliases": [],
+      "build": "欢愉 · 银狼LV.999",
+      "targets": [
+        {
+          "stat": "暴击率",
+          "value": [
+            84,
+            92
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            80,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": [
+            160,
+            200
+          ],
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23057,
+          "name": "欢迎来到银河城",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21065,
+          "name": "今日好手气",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "85-99-113-122"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/silver-wolf-lv-999"
+      ],
+      "traces": [
+        {
+          "id": 1506001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1506002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1506003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1506004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1506420,
+          "name": "欢愉技",
+          "goal": 8
+        }
+      ],
+      "relicSet": "闪耀功勋的魔法少女",
+      "planarSet": "零号关卡朋克洛德",
+      "keySkill": 1506001,
+      "note": "优先培养普攻。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1306,
+      "otherIds": [],
+      "name": "花火",
+      "aliases": [],
+      "build": "同谐 · 花火",
+      "targets": [
+        {
+          "stat": "暴击伤害",
+          "value": [
+            175,
+            210
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23067,
+          "name": "闪亮如她",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21018,
+          "name": "舞！舞！舞！",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "44-74-100-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/sparkle"
+      ],
+      "traces": [
+        {
+          "id": 1306001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1306002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1306003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1306004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11306001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11306002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11306003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11306004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "重循苦旅的司铎",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1306002,
+      "note": "高速拉条或配速玩法有不同要求，未设置统一速度门槛。"
+    },
+    {
+      "id": 1501,
+      "otherIds": [],
+      "name": "火花",
+      "aliases": [],
+      "build": "欢愉 · 火花",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": 3600,
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            140,
+            180
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23053,
+          "name": "花花世界迷人眼",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21065,
+          "name": "今日好手气",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "85-101-113-122"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/sparxie"
+      ],
+      "traces": [
+        {
+          "id": 1501001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1501002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1501003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1501004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1501420,
+          "name": "欢愉技",
+          "goal": 8
+        }
+      ],
+      "relicSet": "闪耀功勋的魔法少女",
+      "planarSet": "天国@直播间",
+      "keySkill": 1501420,
+      "note": "优先培养欢愉技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1313,
+      "otherIds": [],
+      "name": "星期日",
+      "aliases": [],
+      "build": "同谐 · 星期日",
+      "targets": [
+        {
+          "stat": "暴击伤害",
+          "value": [
+            180,
+            220
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23034,
+          "name": "回到大地的飞行",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21025,
+          "name": "过往未来",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "63-68-102-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/sunday"
+      ],
+      "traces": [
+        {
+          "id": 1313001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1313002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1313003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1313004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "重循苦旅的司铎",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1313002,
+      "note": "常规可比主输出慢 1 点速度，高速方案可考虑 160 档。"
+    },
+    {
+      "id": 1206,
+      "otherIds": [],
+      "name": "素裳",
+      "aliases": [],
+      "build": "巡猎 · 素裳",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            1900,
+            2700
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            60,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            120,
+            140
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23027,
+          "name": "驶向第二次生命",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21010,
+          "name": "论剑",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "53-93-103-114"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/sushang"
+      ],
+      "traces": [
+        {
+          "id": 1206001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1206002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1206003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1206004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "街头出身的拳王",
+      "planarSet": "盗贼公国塔利亚",
+      "keySkill": 1206002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1321,
+      "otherIds": [],
+      "name": "大丽花",
+      "aliases": [],
+      "build": "虚无 · 大丽花",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": 160,
+          "required": true
+        },
+        {
+          "stat": "击破特攻",
+          "value": [
+            200,
+            250
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": 67,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23050,
+          "name": "勿忘她的火焰",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21015,
+          "name": "决心如汗珠般闪耀",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "50-72-93-105"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/the-dahlia"
+      ],
+      "traces": [
+        {
+          "id": 1321001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1321002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1321003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1321004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "荡除蠹灾的铁骑",
+      "planarSet": "亚空异容所",
+      "keySkill": 1321004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1401,
+      "otherIds": [],
+      "name": "大黑塔",
+      "aliases": [],
+      "build": "智识 · 大黑塔",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2500,
+            2900
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            90,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            100,
+            120
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23037,
+          "name": "向着不可追问处",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21034,
+          "name": "今日亦是和平的一日",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "23-64-106-117"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/the-herta"
+      ],
+      "traces": [
+        {
+          "id": 1401001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1401002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1401003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1401004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "识海迷坠的学者",
+      "planarSet": "出云显世与高天神国",
+      "keySkill": 1401004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1202,
+      "otherIds": [],
+      "name": "停云",
+      "aliases": [],
+      "build": "同谐 · 停云",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2400,
+            2600
+          ],
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23034,
+          "name": "回到大地的飞行",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21018,
+          "name": "舞！舞！舞！",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "63-68-102-108"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/tingyun"
+      ],
+      "traces": [
+        {
+          "id": 1202001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1202002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1202003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1202004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "重循苦旅的司铎",
+      "planarSet": "生命的翁瓦克",
+      "keySkill": 1202002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1225,
+      "otherIds": [],
+      "name": "忘归人",
+      "aliases": [],
+      "build": "虚无 · 忘归人",
+      "targets": [
+        {
+          "stat": "击破特攻",
+          "value": 190,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": 67,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": [
+            142,
+            160
+          ],
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23035,
+          "name": "长路终有归途",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21015,
+          "name": "决心如汗珠般闪耀",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "72-89-105-109"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/tingyun-fugue"
+      ],
+      "traces": [
+        {
+          "id": 1225001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1225002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1225003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1225004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "荡除蠹灾的铁骑",
+      "planarSet": "亚空异容所",
+      "keySkill": 1225004,
+      "note": "优先培养天赋。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1112,
+      "otherIds": [],
+      "name": "托帕&账账",
+      "aliases": [],
+      "build": "巡猎 · 托帕&账账",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2100,
+            2800
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            80,
+            90
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            150,
+            170
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23016,
+          "name": "烦恼着，幸福着",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21010,
+          "name": "论剑",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "30-49-91-110"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/topaz"
+      ],
+      "traces": [
+        {
+          "id": 1112001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1112002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1112003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1112004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "毁烬焚骨的大公",
+      "planarSet": "奔狼的都蓝王朝",
+      "keySkill": 1112002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 8001,
+      "otherIds": [
+        8002
+      ],
+      "name": "开拓者·毁灭",
+      "aliases": [],
+      "build": "毁灭 · 开拓者·毁灭",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2000,
+            2800
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            65,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            120,
+            130
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 24000,
+          "name": "记一位星神的陨落",
+          "stars": 5,
+          "rarity": 5
+        },
+        {
+          "id": 21012,
+          "name": "秘密誓心",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "28-83-108-112"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/trailblazer-destruction"
+      ],
+      "traces": [
+        {
+          "id": 8001001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 8001002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 8001003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 8001004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "识海迷坠的学者",
+      "planarSet": "繁星竞技场",
+      "keySkill": 8001002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 8009,
+      "otherIds": [
+        8010
+      ],
+      "name": "开拓者·欢愉",
+      "aliases": [],
+      "build": "欢愉 · 开拓者·欢愉",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": 2200,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 160,
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            80,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 100,
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23054,
+          "name": "当她决定看见",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21064,
+          "name": "菇菇嘎嘎历险记",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "85-99-113-122"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/trailblazer-elation"
+      ],
+      "traces": [
+        {
+          "id": 8009001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 8009002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 8009003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 8009004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 8009420,
+          "name": "欢愉技",
+          "goal": 8
+        }
+      ],
+      "relicSet": "戏梦点星的伶人",
+      "planarSet": "生命的翁瓦克",
+      "keySkill": 8009003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 8005,
+      "otherIds": [
+        8006
+      ],
+      "name": "开拓者·同谐",
+      "aliases": [],
+      "build": "同谐 · 开拓者·同谐",
+      "targets": [
+        {
+          "stat": "速度",
+          "value": [
+            134,
+            145
+          ],
+          "required": true
+        },
+        {
+          "stat": "击破特攻",
+          "value": [
+            150,
+            250
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23019,
+          "name": "镜中故我",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21018,
+          "name": "舞！舞！舞！",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "50-53-93-114"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/trailblazer-harmony"
+      ],
+      "traces": [
+        {
+          "id": 8005001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 8005002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 8005003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 8005004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "机心戏梦的钟表匠",
+      "planarSet": "亚空异容所",
+      "keySkill": 8005003,
+      "note": "击破特攻按终结技生效前的面板查看。"
+    },
+    {
+      "id": 8003,
+      "otherIds": [
+        8004
+      ],
+      "name": "开拓者·存护",
+      "aliases": [],
+      "build": "存护 · 开拓者·存护",
+      "targets": [
+        {
+          "stat": "防御力",
+          "value": 3000,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 134,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23005,
+          "name": "制胜的瞬间",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21009,
+          "name": "朗道的选择",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "20-67-86-115"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/trailblazer-preservation",
+        "https://www.icy-veins.com/honkai-star-rail/preservation-trailblazer-guide-best-builds"
+      ],
+      "traces": [
+        {
+          "id": 8003001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 8003002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 8003003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 8003004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "净庭教宗的圣骑士",
+      "planarSet": "折断的龙骨",
+      "keySkill": 8003003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 8007,
+      "otherIds": [
+        8008
+      ],
+      "name": "开拓者·记忆",
+      "aliases": [],
+      "build": "记忆 · 开拓者·记忆",
+      "targets": [
+        {
+          "stat": "暴击伤害",
+          "value": [
+            180,
+            220
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": 160,
+          "referenceOnly": true,
+          "condition": "配速参考"
+        }
+      ],
+      "engines": [
+        {
+          "id": 23052,
+          "name": "爱如此刻永恒",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 22006,
+          "name": "飞向粉色的明天",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "38-64-116-117"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/trailblazer-remembrance"
+      ],
+      "traces": [
+        {
+          "id": 8007001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 8007002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 8007003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 8007004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 8007301,
+          "name": "忆灵技",
+          "goal": 5
+        },
+        {
+          "id": 8007302,
+          "name": "忆灵天赋",
+          "goal": 5
+        }
+      ],
+      "relicSet": "再创天地的救世主",
+      "planarSet": "永恒之地翁法罗斯",
+      "keySkill": 8007301,
+      "note": "优先培养忆灵技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1403,
+      "otherIds": [],
+      "name": "缇宝",
+      "aliases": [],
+      "build": "同谐 · 缇宝",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            4000,
+            6000
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            80,
+            90
+          ],
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            160,
+            180
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23038,
+          "name": "如果时间是一朵花",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21018,
+          "name": "舞！舞！舞！",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "23-64-106-117"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/tribbie"
+      ],
+      "traces": [
+        {
+          "id": 1403001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1403002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1403003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1403004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "哀歌覆国的诗人",
+      "planarSet": "谧宁拾骨地",
+      "keySkill": 1403002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1004,
+      "otherIds": [],
+      "name": "瓦尔特",
+      "aliases": [],
+      "build": "虚无 · 瓦尔特",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2200,
+            2600
+          ],
+          "required": true
+        },
+        {
+          "stat": "效果命中",
+          "value": [
+            70,
+            80
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23043,
+          "name": "谎言在风中飘扬",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21061,
+          "name": "假日浴场大冒险",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "20-30-67-118"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/welt"
+      ],
+      "traces": [
+        {
+          "id": 1004001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1004002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1004003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1004004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 11004001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 11004002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 11004003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 11004004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "晨昏交界的翔鹰",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1004002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1214,
+      "otherIds": [],
+      "name": "雪衣",
+      "aliases": [],
+      "build": "毁灭 · 雪衣",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2000,
+            2400
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            60,
+            70
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            120,
+            140
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "击破特攻",
+          "value": [
+            100,
+            150
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 21042,
+          "name": "铭记于心的约定",
+          "stars": 5,
+          "rarity": 4
+        },
+        {
+          "id": 24000,
+          "name": "记一位星神的陨落",
+          "stars": 5,
+          "rarity": 5
+        }
+      ],
+      "teamIds": [
+        "53-93-114-120"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/xueyi"
+      ],
+      "traces": [
+        {
+          "id": 1214001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1214002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1214003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1214004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "繁星璀璨的天才",
+      "planarSet": "盗贼公国塔利亚",
+      "keySkill": 1214002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1209,
+      "otherIds": [],
+      "name": "彦卿",
+      "aliases": [],
+      "build": "巡猎 · 彦卿",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            2500,
+            2900
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": 20,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            160,
+            200
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23001,
+          "name": "于夜色中",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21010,
+          "name": "论剑",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "54-86-108-121"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/yanqing"
+      ],
+      "traces": [
+        {
+          "id": 1209001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1209002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1209003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1209004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "识海迷坠的学者",
+      "planarSet": "苍穹战线格拉默",
+      "keySkill": 1209002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1502,
+      "otherIds": [],
+      "name": "爻光",
+      "aliases": [],
+      "build": "欢愉 · 爻光",
+      "targets": [
+        {
+          "stat": "暴击率",
+          "value": 100,
+          "percent": true,
+          "referenceOnly": true,
+          "condition": "条件参考"
+        },
+        {
+          "stat": "暴击伤害",
+          "value": 100,
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "速度",
+          "value": [
+            160,
+            200
+          ],
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23054,
+          "name": "当她决定看见",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 21064,
+          "name": "菇菇嘎嘎历险记",
+          "stars": 5,
+          "rarity": 4
+        }
+      ],
+      "teamIds": [
+        "85-99-113-122"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/yao-guang"
+      ],
+      "traces": [
+        {
+          "id": 1502001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1502002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1502003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1502004,
+          "name": "天赋",
+          "goal": 8
+        },
+        {
+          "id": 1502420,
+          "name": "欢愉技",
+          "goal": 8
+        }
+      ],
+      "relicSet": "应天涉远的卜者",
+      "planarSet": "沉陆海域露莎卡",
+      "keySkill": 1502002,
+      "note": "优先培养战技。条件参考项不计入养成检查。"
+    },
+    {
+      "id": 1207,
+      "otherIds": [],
+      "name": "驭空",
+      "aliases": [],
+      "build": "同谐 · 驭空",
+      "targets": [
+        {
+          "stat": "生命值",
+          "value": [
+            3700,
+            4500
+          ],
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 21004,
+          "name": "记忆中的模样",
+          "stars": 5,
+          "rarity": 4
+        },
+        {
+          "id": 20012,
+          "name": "轮契",
+          "stars": 5,
+          "rarity": 3
+        }
+      ],
+      "teamIds": [
+        "44-74-100-123"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/yukong"
+      ],
+      "traces": [
+        {
+          "id": 1207001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1207002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1207003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1207004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "骇域漫游的信使（2 件混搭）",
+      "planarSet": "折断的龙骨",
+      "keySkill": 1207002,
+      "note": "注意调节行动顺序，让输出角色吃到增益。"
+    },
+    {
+      "id": 1221,
+      "otherIds": [],
+      "name": "云璃",
+      "aliases": [],
+      "build": "毁灭 · 云璃",
+      "targets": [
+        {
+          "stat": "攻击力",
+          "value": [
+            3200,
+            3400
+          ],
+          "required": true
+        },
+        {
+          "stat": "暴击率",
+          "value": [
+            90,
+            100
+          ],
+          "percent": true,
+          "required": true
+        },
+        {
+          "stat": "暴击伤害",
+          "value": [
+            100,
+            120
+          ],
+          "percent": true,
+          "required": true
+        }
+      ],
+      "engines": [
+        {
+          "id": 23030,
+          "name": "落日时起舞",
+          "stars": 1,
+          "rarity": 5
+        },
+        {
+          "id": 23044,
+          "name": "黎明恰如此燃烧",
+          "stars": 1,
+          "rarity": 5
+        }
+      ],
+      "teamIds": [
+        "63-91-108-124"
+      ],
+      "sources": [
+        "https://www.prydwen.gg/star-rail/characters/yunli"
+      ],
+      "traces": [
+        {
+          "id": 1221001,
+          "name": "普攻",
+          "goal": 5
+        },
+        {
+          "id": 1221002,
+          "name": "战技",
+          "goal": 8
+        },
+        {
+          "id": 1221003,
+          "name": "终结技",
+          "goal": 8
+        },
+        {
+          "id": 1221004,
+          "name": "天赋",
+          "goal": 8
+        }
+      ],
+      "relicSet": "风举云飞的勇烈",
+      "planarSet": "停转的萨尔索图",
+      "keySkill": 1221003,
+      "note": "优先培养终结技。条件参考项不计入养成检查。"
+    }
+  ]
+}

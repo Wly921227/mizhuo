@@ -498,6 +498,7 @@ fn equipment_details(game: &str, row: &Value, properties: &Value) -> Value {
             .unwrap_or_else(|| key.to_string());
         let name = properties[&key]["name"]
             .as_str()
+            .or_else(|| p["info"]["name"].as_str())
             .or_else(|| p["property_name"].as_str())
             .or_else(|| p["name"].as_str())?;
         let value = ["value", "final", "base"]
@@ -521,7 +522,16 @@ fn equipment_details(game: &str, row: &Value, properties: &Value) -> Value {
                 .into_iter()
                 .flatten(),
             )
-            .filter_map(stat)
+            .filter_map(|property| {
+                let mut sub = stat(property)?;
+                if game == "zz" {
+                    let add = &property["add"];
+                    if let Some(count) = add.as_u64().or_else(|| add.as_str()?.parse().ok()) {
+                        sub["upgrades"] = json!(count);
+                    }
+                }
+                Some(sub)
+            })
             .collect();
         let main = item["main_properties"]
             .as_array()
@@ -572,6 +582,28 @@ fn equipment_details(game: &str, row: &Value, properties: &Value) -> Value {
     .flatten()
     .filter_map(stat)
     .collect();
+    if game == "sr" {
+        let skills: Vec<_> = [&row["skills"], &row["servant_detail"]["servant_skills"]]
+            .into_iter()
+            .filter_map(Value::as_array)
+            .flatten()
+            .filter_map(|s| {
+                let id = s["point_id"].as_u64().or_else(|| s["point_id"].as_str()?.parse().ok())?;
+                Some(json!({"type":id,"level":s["level"].as_u64()?}))
+            })
+            .collect();
+        let empty = row["equip"]["id"].as_u64() == Some(0);
+        return json!({"weapon":weapon,"weaponEmpty":empty,"relics":relics,"stats":stats,"skills":skills});
+    }
+    if game == "zz" {
+        let skills: Vec<_> = row["skills"].as_array()
+            .or_else(|| row["skill_list"].as_array())
+            .into_iter().flatten().filter_map(|s| {
+                Some(json!({"type":s["skill_type"].as_u64()?, "level":s["level"].as_u64()?}))
+            }).collect();
+        let empty = row.get("weapon").is_some_and(|w| w["id"].as_u64() == Some(0));
+        return json!({"weapon":weapon,"weaponEmpty":empty,"relics":relics,"stats":stats,"skills":skills});
+    }
     let skills: Vec<_> = row["skill_list"].as_array().into_iter().flatten().filter_map(|s|{
         Some(json!({"group":s["group"].as_u64()?,"level":s["level"].as_u64()?,"name":s["name"].as_str()}))
     }).collect();
@@ -644,7 +676,19 @@ fn summarize(game: &str, role: &Value, index: &Value, list: &Value) -> Value {
             };
             let mut c = json!({"id":character_id(item),"name":name,"icon":icon,"level":item["level"].as_u64(),"rank":rank,
                 "rarity":rarity(item),"friendship":item["fetter"].as_u64(),"element":item["element"].as_str(),"elementType":item["element_type"].as_u64()});
-            if game=="sr" && ["equip","relics","ornaments"].iter().any(|k|item.get(*k).is_some()) {
+            if game == "zz" {
+                if let Some(url) = item["hollow_icon_path"].as_str().filter(|s| s.starts_with("https://")) {
+                    c["listIcon"] = json!(url);
+                }
+                if let Some(url) = ["role_square_url", "square_icon", "avatar_icon", "icon"]
+                    .iter()
+                    .filter_map(|key| item[*key].as_str())
+                    .find(|url| url.starts_with("https://"))
+                {
+                    c["portraitIcon"] = json!(url);
+                }
+            }
+            if game=="sr" && ["equip","relics","ornaments","properties","skills"].iter().any(|k|item.get(*k).is_some()) {
                 c["detail"] = equipment_details(game,item,&list["property_info"]);
             }
             Some(c)
@@ -846,6 +890,8 @@ pub async fn profile(window: &WebviewWindow, game: &str, roles: &[Value]) -> Rep
 fn starrail_includes_planar_ornaments_and_light_cone() {
     let list = json!({"property_info":{"5":{"name":"速度"}},"avatar_list":[{
         "id":1001,"name":"测试","properties":[{"property_type":5,"final":"141"}],
+        "skills":[{"point_id":"1001002","level":8}],
+        "servant_detail":{"servant_skills":[{"point_id":1407301,"level":5}]},
         "equip":{"name":"光锥","rank":3,"icon":"https://a.mihoyo.com/cone.png"},
         "relics":[{"pos":1,"name":"头","properties":[{"property_type":5,"value":"2"}]}],
         "ornaments":[{"pos":6,"name":"绳","main_property":{"property_name":"攻击力","value":"43%"}}]
@@ -856,6 +902,7 @@ fn starrail_includes_planar_ornaments_and_light_cone() {
     assert_eq!(d["weapon"]["icon"], "https://a.mihoyo.com/cone.png");
     assert_eq!(d["stats"][0]["value"], "141");
     assert_eq!(d["relics"][0]["subs"][0]["name"], "速度");
+    assert_eq!(d["skills"],json!([{"type":1001002,"level":8},{"type":1407301,"level":5}]));
     assert_eq!(d["relics"][1]["slot"], "连结绳");
     assert_eq!(d["relics"][1]["main"]["value"], "43%");
 }
@@ -864,10 +911,13 @@ fn starrail_includes_planar_ornaments_and_light_cone() {
 fn zzz_agent_and_discs_preserve_official_fields() {
     let row = json!({"name_mi18n":"代理人","id":123,"rarity":"S","role_square_url":"https://a.mihoyo.com/head",
       "properties":[{"property_name":"攻击力","base":"10","final":"12"}],
+      "skills":[{"skill_type":0,"level":10},{"level":3}],
       "weapon":{"name":"音擎","rarity":"A","star":4},
       "equip":[{"equipment_type":5,"name":"驱动盘","equip_suit":{"name":"套装"},
         "main_properties":[{"property_name":"生命值","base":"12%"}],
-        "properties":[{"property_name":"防御力","base":"8"}]}]});
+        "properties":[{"property_name":"防御力","base":"8","level":1},
+          {"property_name":"攻击力","base":"19","add":0},
+          {"property_name":"暴击率","base":"7.2%","add":"2"}]}]});
     let p = summarize(
         "zz",
         &Value::Null,
@@ -876,12 +926,17 @@ fn zzz_agent_and_discs_preserve_official_fields() {
     );
     assert_eq!(p["characters"][0]["icon"], "https://a.mihoyo.com/head");
     let d = equipment_details("zz", &row, &Value::Null);
+    assert_eq!(d["skills"], json!([{"type":0,"level":10}]));
     assert_eq!(d["weapon"]["rarity"], "A");
     assert_eq!(d["weapon"]["refinement"], 4);
     assert_eq!(d["stats"][0]["value"], "12");
     assert_eq!(d["relics"][0]["slot"], "5 号位");
     assert_eq!(d["relics"][0]["main"]["value"], "12%");
     assert_eq!(d["relics"][0]["subs"][0]["value"], "8");
+    let subs = &d["relics"][0]["subs"];
+    assert!(subs[0]["upgrades"].is_null());
+    assert_eq!(subs[1]["upgrades"], 0);
+    assert_eq!(subs[2]["upgrades"], 2);
     assert_eq!(d["relics"][0]["set"], "套装");
 }
 
@@ -900,6 +955,16 @@ fn matches_equipment_by_id_and_resolves_stats() {
     assert_eq!(detail["relics"][0]["main"]["name"], "暴击率");
     assert_eq!(detail["relics"][0]["subs"][0]["value"], "2%");
     assert!(!detail.to_string().contains("private"));
+}
+
+#[test]
+fn zenless_portrait_keeps_detail_art() {
+    let data = json!({"list":[{"name":"示例","hollow_icon_path":"https://example.com/art",
+        "square_icon":"https://example.com/face"}]});
+    let p = summarize("zz", &Value::Null, &Value::Null, &data);
+    assert_eq!(p["characters"][0]["icon"], "https://example.com/art");
+    assert_eq!(p["characters"][0]["listIcon"], "https://example.com/art");
+    assert_eq!(p["characters"][0]["portraitIcon"], "https://example.com/face");
 }
 
 #[test]

@@ -34,15 +34,19 @@ const roster = guide("sr")(sr+"list"+query,{is_login:true,avatars:[
 assert.equal(roster.list.length,1);
 assert.equal(roster.list[0].rank,0);
 const character = guide("sr",7);
-const build = {is_login:true,equipment:{equipment:{item_name:"实装"},own_recommend_equips:["推荐"]},
+const build = {is_login:true,equipment:{equipment:{item_id:"23024",item_name:"实装",rank:"2"},own_recommend_equips:["推荐"]},
   relics_v2:{dress_relics:[{body_type:"ROPE",item_name:"连结绳"}]}};
 assert.equal(character(sr+"recommend"+query+"&item_id=8",build),null);
 const detail = character(sr+"recommend"+query+"&item_id=7",build).avatar_list[0];
 assert.equal(detail.equip.name,"实装");
 assert.equal(detail.relics[0].pos,6);
+assert.equal(detail.equip.id,23024);
+assert.equal(detail.equip.rank,2);
 const zz = api+"nap_cultivate_tool/user/";
 const agent = guide("zz",5);
-const batch = {list:[{avatar:{id:3}},{avatar:{id:5},weapon:{name:"音擎"},equip:[]}]};
+const batch = {list:[{avatar:{id:3}},{avatar:{id:5,skills:[{skill_type:0,level:10}]},weapon:{name:"音擎"},equip:[]}]};
 assert.equal(agent(zz+"batch_avatar_detail_v2?uid=123&region=other",batch),null);
 assert.equal(agent(zz+"batch_avatar_detail_v2?uid=123&region=cn",batch).avatar_list[0].weapon.name,"音擎");
+const withSkills=guide("zz",5);
+assert.equal(withSkills(zz+"batch_avatar_detail_v2?uid=123&region=cn",batch).avatar_list[0].skills[0].level,10);
 console.log("Official guide checks passed");
