@@ -31,7 +31,7 @@ const { pathToFileURL } = require("node:url");
            detail:game==="gi" ? {stats:[{name:"攻击力",value:"1234"}],
              weapon:{name:"测试剑",level:90,refinement:2,subs:[],icon:"https://example.org/bad.png"},
              relics:[{name:"测试花",slot:"生之花",level:20,set:"测试套装",
-               main:{name:"生命值",value:"4780"},subs:[{name:"暴击率",value:"7%"}],
+               main:{name:"生命值",value:"4780"},subs:[{name:"暴击率",value:"7%",upgrades:2}],
                icon:"https://launcher-webstatic.mihoyo.com/flower.png"}]} : {
                 stats:[],weapon:{name:"示例装备",refinement:3,subs:[],icon:"https://launcher-webstatic.mihoyo.com/gear.png"},
                 relics:game==="sr" ? [{name:"示例部件",slot:"位面球",subs:[]}] : [
@@ -135,10 +135,15 @@ const { pathToFileURL } = require("node:url");
     await page.click(".submenu [data-act=characters]");
     assert.match(await page.textContent("#detail"),/本机读屏/);
     assert.match(await page.textContent("#detail"),/生命值4,780/);
-    assert.match(await page.textContent("#detail"),/暴击率\+9%/);
+    assert.match(await page.textContent("#detail"),/暴击率\s+\+9%/);
+    {
+      const row = page.locator("#detail table tbody tr").first();
+      assert.equal(await row.locator("th").textContent(), "暴击率");
+      assert.equal(await row.locator("td").first().textContent(), "+9%");
+    }
     assert.match(await page.textContent("#detail"),/攻击力 1234/);
     await page.evaluate(()=>receive("refresh","",{...structuredClone(window.sampleProfile),uid:"456"}));
-    assert.doesNotMatch(await page.textContent("#detail"),/本机读屏|暴击率\+9%/);
+    assert.doesNotMatch(await page.textContent("#detail"),/本机读屏|暴击率\s+\+9%/);
     await page.evaluate(()=>{
       const p=structuredClone(window.sampleProfile);
       p.characters[0].detail.relics[0].id++;
@@ -152,6 +157,26 @@ const { pathToFileURL } = require("node:url");
     });
     assert.match(await page.textContent("#detail"),/暴击率 3.5%/);
     assert.doesNotMatch(await page.textContent("#detail"),/暴击率\+9%/);
+    await page.evaluate(()=>{
+      const p=structuredClone(window.sampleProfile);
+      p.characters[0].detail.relics[0].subs=[{name:"",value:"防御力+23"}];
+      receive("refresh","",p);
+    });
+    {
+      const row = page.locator("#detail table tbody tr").first();
+      assert.equal(await row.locator("th").textContent(), "防御力");
+      assert.equal(await row.locator("td").first().textContent(), "+23");
+    }
+    await page.evaluate(()=>{
+      const p=structuredClone(window.sampleProfile);
+      p.characters[0].detail.relics[0].subs=[{name:"攻击力+16",value:""}];
+      receive("refresh","",p);
+    });
+    {
+      const row = page.locator("#detail table tbody tr").first();
+      assert.equal(await row.locator("th").textContent(), "攻击力");
+      assert.equal(await row.locator("td").first().textContent(), "+16");
+    }
     assert.deepEqual(errors,[]);
     console.log("Dashboard checks passed");
   } finally {await browser.close();}

@@ -140,13 +140,34 @@ function restoreScans(profile) {
       if (!slot || !r.id || !old || old.slot !== slot || old.base !== itemKey(r) ||
           old.level !== r.level || r.main || r.subs.length) continue;
       if (old.screenMain && old.screenMain !== "未识别主词条") r.main = {name:"主词条",value:old.screenMain};
-      r.subs = (old.screenSubs || []).map(value=>({name:"",value}));
+      r.subs = (old.screenSubs || []).map(value =>
+        value && typeof value === "object" ? normalizeSub(value) : parseScannedSub(value));
       r.local = !!(r.main || r.subs.length);
     }
   }
 }
 function statLine(p) {
   return `<span>${esc(p.name)} <b>${esc(p.value)}</b></span>`;
+}
+
+function parseScannedSub(value) {
+  const text = String(value ?? "").replace(/[\u200b\uFEFF]/g, "").trim();
+  const names = ["元素充能效率", "暴击伤害", "暴击率", "元素精通", "防御力", "攻击力", "生命值"];
+  const name = names.find(n=>text.startsWith(n));
+  return name ? {name, value:text.slice(name.length).trim() || "—"} : {name:"", value:text};
+}
+
+function normalizeSub(sub) {
+  const base = {...sub};
+  const name = String(base.name ?? "").replace(/[\u200b\uFEFF]/g, "").trim();
+  const value = String(base.value ?? "").replace(/[\u200b\uFEFF]/g, "").trim();
+  // GI scan/cache data has appeared in both shapes: {name:"", value:"攻击力+16"}
+  // and {name:"攻击力+16", value:""}. Always split the complete stat before render.
+  for (const raw of [value, name]) {
+    const parsed = parseScannedSub(raw);
+    if (parsed.name && parsed.value !== "—") return {...base, ...parsed};
+  }
+  return {...base, name, value};
 }
 
 const gearNames = {
@@ -167,14 +188,14 @@ function equipment(item, weapon = false) {
 }
 
 function relicCard(item) {
-  const subs = item.subs || [];
+  const subs = (item.subs || []).map(normalizeSub);
   const meta = [item.slot || "槽位未知", rarityLabel(item.rarity)].filter(Boolean);
   const main = item.main;
   const rows = subs.map(s=>{
     const count = s.upgrades;
     const known = Number.isInteger(count) && count >= 0 && count <= 5;
     const label = known ? (count ? "+"+count : "0") : "—";
-    return `<tr><th scope="row">${esc(s.name)}</th><td>${esc(s.value)}</td>
+    return `<tr><th scope="row" class="disc-name" style="text-align:left">${esc(s.name)}</th> <td>${esc(s.value)}</td>
       ${game==="sr" ? "" : `<td><span class="disc-count${known && count ? " raised" : ""}" title="${known ? "强化 "+count+" 次" : "未返回强化次数"}">${label}</span></td>`}</tr>`;
   }).join("");
   return `<article class="gear disc">
@@ -182,7 +203,7 @@ function relicCard(item) {
       <small>${meta.map(esc).join(" · ")}</small>
       <strong title="${esc(item.name)}">${esc(item.set || item.name)}</strong></div>
       ${item.level != null ? `<span class="item-level">Lv. ${esc(item.level)}</span>` : ""}</div>
-    ${main || rows ? `<div class="disc-main"><span>${esc(main?.name || "主词条未返回")}</span><strong>${esc(main?.value ?? "—")}</strong></div>
+    ${main || rows ? `<div class="disc-main"><span>${esc(main?.name || "主词条未返回")}</span> <strong>${esc(main?.value ?? "—")}</strong></div>
       ${rows ? `<table><thead><tr><th>副词条</th><th>数值</th>${game==="sr" ? "" : "<th>强化</th>"}</tr></thead><tbody>${rows}</tbody></table>` :
         "<small>副词条未返回</small>"}` : ""}
   </article>`;
@@ -203,14 +224,24 @@ function railRelics(items) {
   }).join("")+(rest.length ? "<h4>槽位未知</h4>"+grid(rest) : "");
 }
 
+function relicCards(items, {empty, order, missingLabel}) {
+  if (!items) return `<p>未返回${empty}信息</p>`;
+  if (!items.length) return `<p>未装备${empty}</p>`;
+  const sorted = [...items].sort((a,b)=>(order(a.slot)||9)-(order(b.slot)||9));
+  const missing = missingLabel?.slots.filter(slot=>!items.some(r=>missingLabel.matches(r.slot,slot))) || [];
+  const incomplete = items.some(r=>!r.main && !(r.subs||[]).length);
+  return `${incomplete && empty==="圣遗物" ? "<small>部分装备详情未返回</small>" : ""}<div class="disc-grid">${sorted.map(relicCard).join("")}</div>
+    ${missing.length ? `<small>${missing.join("、")}${missingLabel.text}</small>` : ""}`;
+}
+
 function driveDiscs(discs) {
-  if (!discs) return "<p>未返回驱动盘信息</p>";
-  if (!discs.length) return "<p>未装备驱动盘</p>";
-  const slot = disc => Number(/^([1-6])\s*号位$/.exec(disc.slot)?.[1] || 7);
-  const sorted = [...discs].sort((a,b)=>slot(a)-slot(b));
-  const missing = [1,2,3,4,5,6].filter(n=>!discs.some(d=>slot(d)===n));
-  return `<div class="disc-grid">${sorted.map(relicCard).join("")}</div>
-    ${missing.length ? `<small>${missing.join("、")} 号位未返回装备信息</small>` : ""}`;
+  const slot = disc => Number(/^([1-6])\s*号位$/.exec(disc)?.[1] || 7);
+  return relicCards(discs,{empty:"驱动盘",order:slot,missingLabel:{slots:[1,2,3,4,5,6],matches:(value,n)=>slot(value)===n,text:" 号位未返回装备信息"}});
+}
+
+function genshinRelics(items) {
+  const order = {"生之花":1,"死之羽":2,"时之沙":3,"空之杯":4,"理之冠":5};
+  return relicCards(items,{empty:"圣遗物",order:slot=>order[slot],missingLabel:{slots:Object.keys(order),matches:(value,slot)=>value===slot,text:"未返回装备信息"}});
 }
 
 const favorites = new Set(load("star",[]));
@@ -270,6 +301,7 @@ function relicSection(items,name,cached) {
   const count=items ? items.length+" / "+(game==="gi" ? 5 : 6) : "";
   const title=`<div class="title"><h3>${name} <small>${count}</small></h3><small>${note}</small></div>`;
   if (game==="zz") return title+driveDiscs(items);
+  if (game==="gi") return title+genshinRelics(items);
   const cards=items?.length ? items.map(r=>equipment(r)).join("") :
     `<p>${items ? "未装备"+name : "未返回"+name+"信息"}</p>`;
   return title+`<div class="grid">${cards}</div>`;
@@ -278,7 +310,7 @@ function relicSection(items,name,cached) {
 function showCharacter(c, error = "") {
   const [weapon,pieces] = gearNames[game];
   const d = c.detail;
-  const guides = game==="sr" ? window.railGuides : game==="zz" ? window.agentGuides : null;
+  const guides = game==="sr" ? window.railGuides : game==="zz" ? window.agentGuides : game==="gi" ? window.genshinGuides : null;
   const guide = guides?.match(c);
   const report = d && guides?.report ? guides.report(c) : "";
   let html = hero(c) + report + (guide ? '<div id="guide-view"></div>' : "");

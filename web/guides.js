@@ -8,6 +8,7 @@ function createGuideBook(elementId) {
     return {match:()=>null};
   }
   const rail=book.game==="sr";
+  const genshin=book.game==="gi";
   const byId=new Map();
   for (const g of book.guides) {
     byId.set(g.id,g);
@@ -17,8 +18,11 @@ function createGuideBook(elementId) {
       byId.set(id,{...g,id,keySkill:g.keySkill+offset,traces:g.traces.map(t=>({...t,id:t.id+offset}))});
     }
   }
-  const match = c => c.id ? byId.get(Number(c.id))
-    : book.guides.find(g=>g.name===c.name || g.aliases.includes(c.name));
+  const match = c => {
+    const found = c.id ? byId.get(Number(c.id)) : book.guides.find(g=>g.name===c.name || g.aliases.includes(c.name));
+    // 原神战绩接口的角色 ID 会随版本变化；通用模板仍可给出可执行的基础目标。
+    return found || (genshin && c.id && c.name ? {...book.guides[0], name:c.name, aliases:[c.name]} : null);
+  };
 
   function compareMetric(target,stats,engine) {
     const {stat:name,value,percent=false,requires,referenceOnly,limit} = target;
@@ -77,7 +81,7 @@ function createGuideBook(elementId) {
         <div class="rail-set">位面饰品 <strong>${esc(g.planarSet)}</strong></div>` : ""}
       <h4>推荐配队</h4>
       ${g.teamIds.map(id=>`<div class="guide-team">${book.teams[id].map(name=>`<span class="${name===g.name ? "self" : ""}">${esc(name)}</span>`).join(" + ")}</div>`).join("")}
-      <footer>${rail ? "星穹铁道" : "绝区零"} ${book.gameVersion} · 攻略 v${book.revision} · ${g.sources.map(url=>esc(new URL(url).hostname.replace(/^www\./,""))).join(" / ")}</footer>
+      <footer>${rail ? "星穹铁道" : genshin ? "原神" : "绝区零"} ${book.gameVersion} · 攻略 v${book.revision} · ${g.sources.map(url=>esc(new URL(url).hostname.replace(/^www\./,""))).join(" / ")}</footer>
     </section>`;
   }
 
@@ -114,7 +118,7 @@ function createGuideBook(elementId) {
     return `<h4>行迹等级</h4><div class="rail-traces">${cards.join("")}</div>`;
   }
 
-  const labels = rail ? {engine:"光锥",disc:"遗器",skill:"行迹",panel:"面板"} : {engine:"音擎",disc:"驱动盘",skill:"技能",panel:"面板"};
+  const labels = rail ? {engine:"光锥",disc:"遗器",skill:"行迹",panel:"面板"} : genshin ? {engine:"武器",disc:"圣遗物",skill:"天赋",panel:"面板"} : {engine:"音擎",disc:"驱动盘",skill:"技能",panel:"面板"};
   const skillNames = {0:"普通攻击",1:"特殊技",2:"闪避",3:"连携技",6:"支援技"};
   const {engineLevel,discLevel,skillLevel} = book.checks;
   const railSlots=["头部","手部","躯干","脚部","位面球","连结绳"];
@@ -205,3 +209,4 @@ function createGuideBook(elementId) {
 }
 window.agentGuides=createGuideBook("guide-data");
 window.railGuides=createGuideBook("rail-data");
+window.genshinGuides=createGuideBook("genshin-data");

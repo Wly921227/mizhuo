@@ -712,6 +712,9 @@ h3 {
 .disc-main strong { font-size:17px; white-space:nowrap; }
 .disc table { width:100%; border-collapse:collapse; font-size:13px; }
 .disc :is(th,td) { padding:4px 5px; text-align:right; font-weight:550; white-space:nowrap; }
+.disc th { text-align:left; }
+.disc tbody th { text-align:left !important; }
+.disc .disc-name { text-align:left !important; }
 .disc th:first-child { text-align:left; white-space:normal; font-weight:400; }
 .disc thead th { font-size:12px; color:var(--muted); }
 .disc tr > :last-child { width:54px; text-align:center; }

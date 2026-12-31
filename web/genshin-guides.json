@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "game": "gi",
+  "gameVersion": "通用参考",
+  "revision": 1,
+  "level": 90,
+  "checks": {"engineLevel": 90, "discLevel": 20, "skillLevel": 8},
+  "ratingEnabled": true,
+  "teams": {"generic": ["通用原神角色", "元素反应队友", "增伤/生存位"]},
+  "guides": [{
+    "id": 1, "name": "通用原神角色", "aliases": [], "build": "通用养成参考",
+    "keySkill": 1,
+    "engines": [
+      {"id": 9001, "name": "适配角色定位的五星武器", "stars": 5, "secondary": "暴击/元素充能/攻击力"},
+      {"id": 9002, "name": "适配角色定位的四星武器", "stars": 4, "secondary": "暴击/元素充能/攻击力"}
+    ],
+    "targets": [
+      {"name": "暴击率", "stat": "暴击率", "value": 50, "percent": true, "required": true},
+      {"name": "暴击伤害", "stat": "暴击伤害", "value": 100, "percent": true, "required": true},
+      {"name": "元素充能效率", "stat": "元素充能效率", "value": 120, "percent": true, "required": false, "referenceOnly": true}
+    ],
+    "note": "这是未区分角色定位的基础线；具体角色应优先按其技能机制调整主词条、充能与配队。",
+    "teamIds": ["generic"],
+    "sources": ["https://wiki.hoyolab.com/pc/genshin/home"]
+  }]
+}

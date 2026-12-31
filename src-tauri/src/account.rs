@@ -524,9 +524,13 @@ fn equipment_details(game: &str, row: &Value, properties: &Value) -> Value {
             )
             .filter_map(|property| {
                 let mut sub = stat(property)?;
-                if game == "zz" {
-                    let add = &property["add"];
-                    if let Some(count) = add.as_u64().or_else(|| add.as_str()?.parse().ok()) {
+                if game == "zz" || game == "gi" {
+                    // 原神养成接口使用 times，部分版本/读屏缓存使用 add 或 count。
+                    let count = ["times", "add", "count", "level_up_count"]
+                        .iter()
+                        .map(|key| &property[*key])
+                        .find_map(|value| value.as_u64().or_else(|| value.as_str()?.parse().ok()));
+                    if let Some(count) = count {
                         sub["upgrades"] = json!(count);
                     }
                 }

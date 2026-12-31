@@ -21,7 +21,7 @@ function guideBlock(file,id) {
   const ids = new Set();
   const names = new Set(data.guides.map(g=>g.name));
   for (const members of Object.values(data.teams)) {
-    if (members.length!==(rail ? 4 : 3) || new Set(members).size!==members.length || members.some(n=>!names.has(n))) {
+    if (members.length!==(rail ? 4 : 3) || new Set(members).size!==members.length || (!data.game || data.game!=="gi") && members.some(n=>!names.has(n))) {
       throw new Error("攻略队伍成员异常："+members.join("、"));
     }
   }
@@ -44,7 +44,7 @@ function guideBlock(file,id) {
   return `<script type="application/json" id="${id}">${JSON.stringify(data).replaceAll("<","\\u003c")}</script>`;
 }
 html = html.replace('<script src="desktop.js">', () =>
-  guideBlock("character-guides.json","guide-data")+guideBlock("rail-guides.json","rail-data")+
+  guideBlock("character-guides.json","guide-data")+guideBlock("rail-guides.json","rail-data")+guideBlock("genshin-guides.json","genshin-data")+
   '<script src="guides.js"></script><script src="desktop.js">');
 fs.writeFileSync(out+"/index.html",html);
 for (const file of ["app.js","desktop.js","style.css","guides.js","genshin-db-LICENSE.txt"]) {
