@@ -47,6 +47,18 @@ impl Database {
             .map_err(|_| DB_ERROR)?;
         Ok(())
     }
+    fn clear_cache(&self) -> Reply<()> {
+        self.0
+            .lock()
+            .map_err(|_| DB_ERROR)?
+            .execute(
+                "DELETE FROM settings WHERE key IN ('snapshot','giArtifacts','giScreenStats',
+             'giScanOwner','day','signedDay','reminderDay','signFailed')",
+                [],
+            )
+            .map_err(|_| DB_ERROR)?;
+        Ok(())
+    }
     fn read(&self) -> Reply<BTreeMap<String, Value>> {
         let db = self.0.lock().map_err(|_| DB_ERROR)?;
         let mut query = db
@@ -118,10 +130,12 @@ async fn desktop(
                 app.exit(0);
             }
             let (resume, id) = account::identity(&window);
+            let name = account::nickname(id.as_deref()).await;
             Ok(json!({"msg":"","payload":{
                 "version":app.package_info().version.to_string(),
                 "resume":resume,
                 "accountId":id,
+                "accountName":name,
                 "startup":app.autolaunch().is_enabled().ok()
             }}))
         }
@@ -140,7 +154,8 @@ async fn desktop(
             Ok(json!({"msg":"","payload":{"startup":enabled}}))
         }
         "logout" => {
-            account::logout(&window)?;
+            app.state::<Database>().clear_cache()?;
+            account::logout(&window).await?;
             *session = account::Session::default();
             Ok(json!({"msg":"已退出米游社","payload":{"loggedOut":true}}))
         }
@@ -208,5 +223,9 @@ mod tests {
         db.put("star", &json!(["gi-1"])).unwrap();
         db.put("snapshot", &json!({"角色列表":[]})).unwrap();
         assert_eq!(db.read().unwrap().len(), 1);
+        db.put("giScanOwner", &json!("123")).unwrap();
+        db.clear_cache().unwrap();
+        assert_eq!(db.read().unwrap()["star"], json!(["gi-1"]));
+        assert!(!db.read().unwrap().contains_key("giScanOwner"));
     }
 }

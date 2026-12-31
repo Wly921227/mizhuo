@@ -154,6 +154,17 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
         break
       }
     }
+    if signedIn, let id = state["accountId"] as? String,
+      let url = URL(string: "https://bbs-api.mihoyo.com/user/wapi/getUserFullInfo?uid=\(id)") {
+      let session = URLSession(configuration: .ephemeral)
+      defer { session.invalidateAndCancel() }
+      if let (bytes, _) = try? await session.data(for: URLRequest(url: url, timeoutInterval: 4)),
+        let result = try? JSONSerialization.jsonObject(with: bytes) as? Obj,
+        let user = data(result)?["user_info"] as? Obj, user["uid"] as? String == id,
+        let name = user["nickname"] as? String {
+        state["accountName"] = name.trimmingCharacters(in: .whitespacesAndNewlines)
+      }
+    }
     if #available(macOS 13.0, *) { state["startup"] = SMAppService.mainApp.status == .enabled }
     return state
   }
@@ -197,7 +208,15 @@ final class Desktop: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
       if cmd == "logout" {
         login.orderOut(nil)
         web.stopLoading()
-        let store = web.configuration.websiteDataStore.httpCookieStore
+        web.loadHTMLString("", baseURL: nil)
+        attempted.removeAll()
+        let siteData = web.configuration.websiteDataStore
+        let types = WKWebsiteDataStore.allWebsiteDataTypes()
+        let records = await siteData.dataRecords(ofTypes: types)
+        await siteData.removeData(ofTypes: types, for: records.filter {
+          ["mihoyo.com", "miyoushe.com"].contains($0.displayName)
+        })
+        let store = siteData.httpCookieStore
         for cookie in await store.allCookies() {
           if ["mihoyo.com","miyoushe.com"].contains(where: { cookie.domain == $0 || cookie.domain.hasSuffix("." + $0) }) {
             await store.deleteCookie(cookie)

@@ -15,6 +15,7 @@
       },
       async postMessage(cmd) {
         try {
+          if (cmd === "logout") await writes;
           const reply = await invoke("desktop", {cmd, game: window.currentGame(), selected: window.activeGames().split(",")});
           window.receive(cmd, reply.msg, reply.payload);
         } catch (error) {

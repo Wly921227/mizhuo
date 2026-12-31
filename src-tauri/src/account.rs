@@ -85,9 +85,11 @@ pub async fn login(main: &WebviewWindow, switching: bool) -> Reply<Value> {
                 popup.destroy().map_err(|_| "请关闭登录窗口后刷新")?;
             }
             let _ = main.set_focus();
-            return Ok(
-                json!({"msg":"","payload":{"authenticated":true,"accountId":identity(main).1}}),
-            );
+            let id = identity(main).1;
+            let name = nickname(id.as_deref()).await;
+            return Ok(json!({"msg":"","payload":{
+                "authenticated":true,"accountId":id,"accountName":name
+            }}));
         }
         if popup.is_none() || app.get_webview_window("login").is_none() {
             return Err(last_error);
@@ -217,26 +219,57 @@ fn public_id(header: &str) -> Option<&str> {
         })
 }
 
+pub async fn nickname(id: Option<&str>) -> Option<String> {
+    let id = id?;
+    let client = reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::none())
+        .timeout(Duration::from_secs(4))
+        .build()
+        .ok()?;
+    let result = client
+        .get("https://bbs-api.mihoyo.com/user/wapi/getUserFullInfo")
+        .query(&[("uid", id)])
+        .send()
+        .await
+        .ok()?
+        .error_for_status()
+        .ok()?
+        .json::<Value>()
+        .await
+        .ok()?;
+    let user = &result["data"]["user_info"];
+    if result["retcode"] != 0 || user["uid"] != id {
+        return None;
+    }
+    let name = user["nickname"].as_str()?.trim();
+    (!name.is_empty()).then(|| name.to_owned())
+}
+
 fn is_account_domain(domain: &str) -> bool {
     ["mihoyo.com", "miyoushe.com"]
         .iter()
         .any(|root| domain == *root || domain.ends_with(&format!(".{root}")))
 }
 
-pub fn logout(w: &WebviewWindow) -> Reply<()> {
+pub async fn logout(w: &WebviewWindow) -> Reply<()> {
     if w.app_handle().get_webview_window("login").is_some() {
         return Err("请先关闭登录窗口");
     }
     let error = "未能清除本机米游社登录，请重试";
-    for cookie in w.cookies().map_err(|_| error)? {
-        if cookie.domain().is_some_and(is_account_domain) {
-            w.delete_cookie(cookie).map_err(|_| error)?;
+    // WebKit and WebView2 schedule the profile wipe asynchronously.
+    w.clear_all_browsing_data().map_err(|_| error)?;
+    for _ in 0..30 {
+        tokio::time::sleep(Duration::from_millis(100)).await;
+        let cookies = w.cookies().map_err(|_| error)?;
+        if !cookies
+            .iter()
+            .any(|c| c.domain().is_some_and(is_account_domain))
+            && !identity(w).0
+        {
+            return Ok(());
         }
     }
-    if identity(w).0 {
-        return Err(error);
-    }
-    Ok(())
+    Err(error)
 }
 
 #[test]
@@ -546,6 +579,7 @@ fn equipment_details(game: &str, row: &Value, properties: &Value) -> Value {
 }
 
 fn merge_details(roster: &mut [Value], data: &Value) -> usize {
+    let mut matched = HashSet::new();
     for row in data["list"].as_array().into_iter().flatten() {
         let base = row.get("base").unwrap_or(row);
         let Some(id) = character_id(base) else {
@@ -557,9 +591,20 @@ fn merge_details(roster: &mut [Value], data: &Value) -> usize {
         if c["icon"].is_null() {
             c["icon"] = json!(base["icon"].as_str());
         }
-        c["detail"] = equipment_details("gi", row, &data["property_map"]);
+        let mut detail = equipment_details("gi", row, &data["property_map"]);
+        if let Some(previous) = c["detail"].as_object() {
+            for key in ["weapon", "relics", "stats", "skills"] {
+                if detail[key].is_null() || detail[key].as_array().is_some_and(Vec::is_empty) {
+                    if let Some(value) = previous.get(key) {
+                        detail[key] = value.clone();
+                    }
+                }
+            }
+        }
+        c["detail"] = detail;
+        matched.insert(id);
     }
-    roster.iter().filter(|c| c["detail"].is_object()).count()
+    matched.len()
 }
 
 fn summarize(game: &str, role: &Value, index: &Value, list: &Value) -> Value {
@@ -756,7 +801,9 @@ pub async fn profile(window: &WebviewWindow, game: &str, roles: &[Value]) -> Rep
     }
     if game == "gi" && from_page {
         merge_details(payload["characters"].as_array_mut().unwrap(), &list);
-    } else if game == "gi" {
+    }
+    // Calculator IDs can still be used when character/list is unavailable.
+    if game == "gi" {
         let roster = payload["characters"].as_array_mut().unwrap();
         let ids: Vec<_> = roster.iter().filter_map(character_id).collect();
         if !ids.is_empty() {

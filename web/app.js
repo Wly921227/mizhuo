@@ -53,7 +53,7 @@ let game = enabled[0], page = "home", busy = false, timer;
 const profiles = {};
 const syncErrors = {};
 let requestedGame;
-let loggedIn = false, accountId = "", startup, version;
+let loggedIn = false, accountId = "", accountName = "", startup, version;
 const badges = {gi:"原",zz:"绝",sr:"星"};
 // display.icon.url from the official MiHoYo launcher getGames catalog.
 const gameIcons = {
@@ -85,11 +85,11 @@ function nav() {
 
 function drawAccount() {
   const b = $("[data-act=account]");
-  const title = !bridge ? "离线版" : loggedIn ? "米游社账号" : "登录米游社";
+  const title = !bridge ? "离线版" : loggedIn ? accountName || "米游社账号" : "登录米游社";
   const subtitle = loggedIn ? (accountId ? "ID "+accountId : "已登录") : "";
   b.title = [title,subtitle].filter(Boolean).join(" · ");
   b.setAttribute("aria-label",b.title);
-  b.innerHTML = `<i class="user-icon">${icon("user")}</i><span>${title}${subtitle ? `<small>${esc(subtitle)}</small>` : ""}</span>`;
+  b.innerHTML = `<i class="user-icon">${icon("user")}</i><span>${esc(title)}${subtitle ? `<small>${esc(subtitle)}</small>` : ""}</span>`;
 }
 
 function officialImage(link) {
@@ -219,6 +219,10 @@ function showCharacter(c, error = "") {
   let html = hero(c);
   if (d) {
     const cached = d.relics?.filter(r=>r.local).length;
+    if (game === "gi" && profiles.gi.detailError && (!d.stats.length || !d.relics?.length ||
+        d.relics.some(r=>!r.main || !r.subs.length))) {
+      html += `<p role="alert">${esc(profiles.gi.detailError)}，可刷新米游社重试。</p>`;
+    }
     html += `${attributes(d)}
       ${talents(d.skills)}
       <div class="title"><h3>${weapon}</h3></div>${d.weapon ? equipment(d.weapon,true) : `<p>未返回${weapon}信息</p>`}
@@ -234,7 +238,7 @@ function showCharacter(c, error = "") {
   } else {
     html += `<p>${esc(error || profiles[game].detailError || "米游社未返回该角色的装备详情")}，可刷新米游社重试。</p>`;
   }
-  if (d && profiles[game].source === "guide") html += "<small>装备清单来自官方养成工具。</small>";
+  if (d && profiles[game].source === "guide") html += game === "gi" ? "<small>角色名单来自官方养成计算器。</small>" : "<small>装备清单来自官方养成工具。</small>";
   $("#detail").innerHTML = html;
   $("#pin").onclick = () => {
     if (pinned(c)) favorites.delete(favoriteKey(c));
@@ -403,6 +407,7 @@ window.receive = (cmd, msg, payload) => {
     version = payload?.version;
     startup = payload?.startup;
     loggedIn = !!payload?.resume;
+    accountName = loggedIn ? payload.accountName || "" : "";
     accountId = loggedIn ? payload.accountId || "" : "";
     drawAccount();
     updateSignBadge();
@@ -410,12 +415,22 @@ window.receive = (cmd, msg, payload) => {
   }
   if (payload?.loggedOut || (["login","switch"].includes(cmd) && payload?.authenticated)) {
     loggedIn = !payload.loggedOut;
+    accountName = loggedIn ? payload.accountName || "" : "";
     accountId = payload.accountId || "";
     for (const k of Object.keys(profiles)) delete profiles[k];
     for (const k of Object.keys(selection)) delete selection[k];
     for (const k of Object.keys(syncErrors)) delete syncErrors[k];
     pendingAgent = null;
-    resetSignDays();
+    if (loggedIn) resetSignDays();
+    else {
+      pendingDay = undefined;
+      for (const key of ["snapshot","giArtifacts","giScreenStats","giScanOwner","day","signedDay","reminderDay","signFailed"]) {
+        if (window.desktop) delete window.desktop.values[key];
+        try { localStorage.removeItem("mz." + key); } catch {}
+      }
+      $("#panel").replaceChildren();
+      updateSignBadge();
+    }
     page="home";
     render();
     if (loggedIn) setTimeout(() => request("refresh"), 0);
@@ -499,7 +514,7 @@ function action(a) {
     if (!bridge) return toast("请在桌面应用中登录米游社");
     if (!loggedIn) return request("login");
     modal("米游社账号",`<div class="account-actions">
-      <div><i class="user-icon">${icon("user")}</i><b>${accountId ? "ID "+esc(accountId) : "已登录米游社"}</b></div>
+      <div><i class="user-icon">${icon("user")}</i><b>${accountName ? esc(accountName)+"<br>" : ""}${accountId ? "ID "+esc(accountId) : "已登录米游社"}</b></div>
       <button data-native="switch">${icon("switch")}切换账号</button>
       <button data-native="logout">${icon("logout")}退出登录</button>
       <small>退出仅清除米桌的登录状态，本机收藏和成就记录会保留。</small>

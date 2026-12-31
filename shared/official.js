@@ -13,12 +13,14 @@
     zz:"https://act-api-takumi.mihoyo.com/event/nap_cultivate_tool/user/" + (agent ? "batch_avatar_detail_v2" : "avatar_basic_list"),
   }[game];
   const rows = new Map();
+  const propertyMap = {};
   let total, result, stage = 0;
 
   function genshin(data) {
     if (!Array.isArray(data?.list) || !Number.isInteger(data.total) || data.total <= 0) return;
     if (total != null && total !== data.total) { result = {incomplete:true}; return; }
     total = data.total;
+    Object.assign(propertyMap, data.property_map);
     const gear = e => e && ({
       id:e.id, name:e.name, icon:e.icon, level:e.level_current,
       rarity:e.reliquary_level ?? e.weapon_level, affix_level:e.affix_level,
@@ -29,10 +31,11 @@
       if (!a.id || !a.name || !(a.constellation_num >= 0 && a.constellation_num <= 6)) continue;
       rows.set(String(a.id), {id:a.id,name:a.name,icon:a.icon,
         level:a.level_current,actived_constellation_num:a.constellation_num,
+        selected_properties:a.selected_properties,
         rarity:a.avatar_level,fetter:a.fetter_level,
         skill_list:a.skill_list?.map(s=>({group:s.group_id,name:s.name,level:s.level_current})),weapon:gear(a.weapon),relics:a.reliquary_list?.map(gear)});
     }
-    if (rows.size === total) result = {list:Array.from(rows.values())};
+    if (rows.size === total) result = {list:Array.from(rows.values()),property_map:propertyMap};
   }
 
   function starRail(data) {

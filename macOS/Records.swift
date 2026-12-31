@@ -157,21 +157,28 @@ extension Desktop {
       if info.isEmpty { summary["warning"] = "角色已通过官方养成工具同步，部分账号统计暂不可用" }
     }
     if game == "gi", !ids.isEmpty {
-      let details: Obj
-      if fromGuide {
-        details = list
-      } else {
       let response = await call(base + "character/detail", "",
         ["role_id": uid, "server": region, "character_ids": ids])
-        details = data(response) ?? [:]
+      let details = data(response) ?? [:]
+      let sources = fromGuide ? [list, details] : [details]
+      for source in sources {
+        for row in source["list"] as? [Obj] ?? [] {
+          let info = row["base"] as? Obj ?? row
+          guard let id = recordID(info), let index = characters.firstIndex(where: { recordID($0) == id }) else { continue }
+          var detail = equipmentDetails(game, row, source["property_map"] as? Obj ?? [:])
+          if let previous = characters[index]["detail"] as? Obj {
+            for key in ["weapon","relics","stats","skills"] {
+              if detail[key] == nil || (detail[key] as? [Obj])?.isEmpty == true {
+                detail[key] = previous[key]
+              }
+            }
+          }
+          characters[index]["detail"] = detail
+          if characters[index]["icon"] == nil { characters[index]["icon"] = info["icon"] }
+        }
       }
-      for row in details["list"] as? [Obj] ?? [] {
-        let info = row["base"] as? Obj ?? row
-        guard let id = recordID(info), let index = characters.firstIndex(where: { recordID($0) == id }) else { continue }
-        characters[index]["detail"] = equipmentDetails(game, row, details["property_map"] as? Obj ?? [:])
-        if characters[index]["icon"] == nil { characters[index]["icon"] = info["icon"] }
-      }
-      if characters.contains(where: { $0["detail"] == nil }) {
+      let returned = Set((details["list"] as? [Obj] ?? []).compactMap { recordID($0["base"] as? Obj ?? $0) })
+      if !Set(ids).isSubset(of: returned) {
         summary["detailError"] = "米游社未返回完整角色详情"
       }
     }
